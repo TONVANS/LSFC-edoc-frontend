@@ -316,7 +316,7 @@ export default function DashboardOverviewView() {
     <div className="w-full flex flex-col gap-6 font-lao pb-10">
       {/* ── Top Header & Live Status Bar ── */}
       <SlideIn direction="down" duration={0.4}>
-        <div className="flex flex-col gap-4 bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[28px] shadow-[0_8px_32px_rgba(31,38,135,0.04)]">
+        <div className="flex flex-col gap-4 p-5 sm:p-6 surface-card">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
               <div className="flex items-center gap-2.5">
@@ -419,7 +419,7 @@ export default function DashboardOverviewView() {
         <StaggerItem>
           <div
             onClick={() => router.push('/dashboard/documents')}
-            className="group relative bg-white/40 backdrop-blur-2xl border border-white/70 p-5 rounded-[26px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden"
+            className="group relative p-5 cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden surface-card"
           >
             <div className="flex items-start justify-between">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-inner">
@@ -455,7 +455,7 @@ export default function DashboardOverviewView() {
         <StaggerItem>
           <div
             onClick={() => router.push('/dashboard/warehouses')}
-            className="group relative bg-white/40 backdrop-blur-2xl border border-white/70 p-5 rounded-[26px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden"
+            className="group relative p-5 cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden surface-card"
           >
             <div className="flex items-start justify-between">
               <div className="w-12 h-12 rounded-2xl bg-teal-500/10 text-primary-light flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-inner">
@@ -502,7 +502,7 @@ export default function DashboardOverviewView() {
         <StaggerItem>
           <div
             onClick={() => router.push('/dashboard/tracking')}
-            className="group relative bg-white/40 backdrop-blur-2xl border border-white/70 p-5 rounded-[26px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden"
+            className="group relative p-5 cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden surface-card"
           >
             <div className="flex items-start justify-between">
               <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-700 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-inner">
@@ -542,7 +542,7 @@ export default function DashboardOverviewView() {
         <StaggerItem>
           <div
             onClick={() => router.push('/dashboard/shelves')}
-            className="group relative bg-white/40 backdrop-blur-2xl border border-white/70 p-5 rounded-[26px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden"
+            className="group relative p-5 cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden surface-card"
           >
             <div className="flex items-start justify-between">
               <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-700 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-inner">
@@ -579,7 +579,7 @@ export default function DashboardOverviewView() {
       {/* ── Main Analytics Row 1: Monthly Growth Trend & Storage Structure Deep Dive ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left (7 cols): Monthly Growth Area Chart */}
-        <div className="lg:col-span-7 bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col justify-between">
+        <div className="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between surface-card">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
@@ -653,7 +653,7 @@ export default function DashboardOverviewView() {
         </div>
 
         {/* Right (5 cols): Physical Storage Structure & Capacity */}
-        <div className="lg:col-span-5 bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col justify-between">
+        <div className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between surface-card">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-teal-500/10 text-primary-light flex items-center justify-center">
@@ -751,7 +751,7 @@ export default function DashboardOverviewView() {
       </div>
 
       {/* ── Main Analytics Row 2: Department & Division Distribution ── */}
-      <div className="bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)]">
+      <div className="p-5 sm:p-6 surface-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
@@ -960,7 +960,7 @@ export default function DashboardOverviewView() {
       {/* ── Main Analytics Row 3: Document Types Distribution & Retention Lifecycle ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left (6 cols): Document Types Donut Chart */}
-        <div className="lg:col-span-6 bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col justify-between">
+        <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between surface-card">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center">
@@ -1049,7 +1049,7 @@ export default function DashboardOverviewView() {
         </div>
 
         {/* Right (6 cols): Retention Lifecycle & Borrow Alerts */}
-        <div className="lg:col-span-6 bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col justify-between">
+        <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between surface-card">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center">
@@ -1142,7 +1142,7 @@ export default function DashboardOverviewView() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           <div
             onClick={() => router.push('/dashboard/documents')}
-            className="p-4 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/70 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group"
+            className="p-4 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group surface-card"
           >
             <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
               <FileText size={18} />
@@ -1155,7 +1155,7 @@ export default function DashboardOverviewView() {
 
           <div
             onClick={() => router.push('/dashboard/scan')}
-            className="p-4 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/70 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group"
+            className="p-4 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group surface-card"
           >
             <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-primary-light flex items-center justify-center group-hover:scale-110 transition-transform">
               <QrCode size={18} />
@@ -1168,7 +1168,7 @@ export default function DashboardOverviewView() {
 
           <div
             onClick={() => router.push('/dashboard/warehouses')}
-            className="p-4 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/70 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group"
+            className="p-4 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group surface-card"
           >
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center group-hover:scale-110 transition-transform">
               <Warehouse size={18} />
@@ -1181,7 +1181,7 @@ export default function DashboardOverviewView() {
 
           <div
             onClick={() => router.push('/dashboard/tracking')}
-            className="p-4 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/70 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group"
+            className="p-4 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group surface-card"
           >
             <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-700 flex items-center justify-center group-hover:scale-110 transition-transform">
               <Clock size={18} />

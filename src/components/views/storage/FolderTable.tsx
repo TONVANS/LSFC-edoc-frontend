@@ -183,7 +183,7 @@ export default function FolderTable({
       {contextHolder}
       {messageContextHolder}
 
-      <header className="flex flex-col gap-5 bg-white/40 backdrop-blur-xl p-5 rounded-3xl shadow-glass border border-white/60">
+      <header className="flex flex-col gap-5 p-5 surface-card">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Input
             prefix={<Search size={18} className="text-slate-400 mr-1" />}
@@ -330,7 +330,7 @@ export default function FolderTable({
         </div>
       )}
 
-      <div className="w-full bg-white/30 backdrop-blur-2xl border border-white/50 p-6 rounded-3xl shadow-glass overflow-x-auto">
+      <div className="w-full p-6 overflow-x-auto surface-card">
         <div className="min-w-260">
           {/* Table Header */}
           <div className="bg-table-header text-white grid grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase items-center">
@@ -373,11 +373,7 @@ export default function FolderTable({
                 return (
                   <div
                     key={item.id}
-                    className={`group bg-white/50 backdrop-blur-lg border grid grid-cols-12 gap-4 items-center py-5 px-8 rounded-[22px] shadow-sm transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${
-                      isSelected
-                        ? 'border-primary bg-teal-50/40'
-                        : 'border-white/80'
-                    }`}
+                    className={`group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${ isSelected ? 'border-primary bg-teal-50/40' : 'border-white/80' } surface-card`}
                     onClick={() => onManage?.(item)}
                   >
                     <div className="col-span-1 flex items-center" onClick={(e) => e.stopPropagation()}>

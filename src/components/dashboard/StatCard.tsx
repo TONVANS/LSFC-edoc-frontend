@@ -10,7 +10,7 @@ const ICONS = {
 
 export default function StatCard({ stat }: { stat: StatItem }) {
   return (
-    <div className="group flex flex-col justify-between bg-white/40 backdrop-blur-2xl border border-white/60 p-5 sm:p-6 rounded-[28px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] transition-all duration-300 cursor-pointer hover:bg-white/55 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(31,38,135,0.08)]">
+    <div className="group flex flex-col justify-between p-5 sm:p-6 transition-all duration-300 cursor-pointer hover:bg-white/55 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(31,38,135,0.08)] surface-card">
       <div className="flex items-start justify-between mb-5">
         <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-[18px] flex items-center justify-center ${stat.iconBg} ${stat.iconColor} transition-transform duration-300 group-hover:scale-110`}>
           {ICONS[stat.iconName]}

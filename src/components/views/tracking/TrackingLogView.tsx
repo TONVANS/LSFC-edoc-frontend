@@ -214,7 +214,7 @@ export default function TrackingLogView() {
       </div>
 
       {/* Filter / Search Bar */}
-      <div className="bg-white/40 backdrop-blur-2xl border border-white/60 p-4 sm:p-5 rounded-2xl shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col sm:flex-row flex-wrap gap-4 items-center justify-between">
+      <div className="p-4 sm:p-5 flex flex-col sm:flex-row flex-wrap gap-4 items-center justify-between surface-card">
         <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-center w-full">
           <Input 
             placeholder="ຄົ້ນຫາລະຫັດເອກະສານ, ຜູ້ຢືມ..." 
@@ -276,7 +276,7 @@ export default function TrackingLogView() {
       </div>
 
       {/* Layer 1 Glass Container */}
-      <div className="w-full bg-white/40 backdrop-blur-2xl border border-white/60 p-4 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)]">
+      <div className="w-full p-4 sm:p-6 surface-card">
         <div>
           {/* Desktop Header */}
           <div className="hidden xl:grid bg-table-header text-white grid-cols-12 gap-4 py-4 px-6 rounded-2xl shadow-sm mb-4 text-sm font-medium tracking-wide">
@@ -290,12 +290,12 @@ export default function TrackingLogView() {
           
           {/* Rows Layer 2 Glass */}
           {isLoading ? (
-            <div className="flex flex-col justify-center items-center py-24 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] animate-pulse">
+            <div className="flex flex-col justify-center items-center py-24 animate-pulse surface-card">
               <div className="w-12 h-12 rounded-full border-4 border-primary/20 border-t-primary animate-spin mb-4"></div>
               <span className="text-slate-500 font-bold tracking-wide">ກຳລັງໂຫຼດຂໍ້ມູນ...</span>
             </div>
           ) : filteredLogs.length === 0 ? (
-            <div className="flex flex-col justify-center items-center py-24 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)]">
+            <div className="flex flex-col justify-center items-center py-24 surface-card">
               <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4 shadow-inner">
                 <Search className="w-8 h-8 text-gray-400" />
               </div>

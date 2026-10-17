@@ -20,7 +20,7 @@ export default function ProfileView() {
         </div>
       </div>
 
-      <div className="bg-white/40 backdrop-blur-2xl border border-white/60 p-8 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] relative overflow-hidden">
+      <div className="p-8 relative overflow-hidden surface-card">
         {/* Background Decorative element */}
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-linear-to-br from-primary/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 

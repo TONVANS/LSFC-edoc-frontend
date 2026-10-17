@@ -83,7 +83,7 @@ export default function SlideshowBanner({
 
   return (
     <div
-      className={`relative w-full rounded-3xl overflow-hidden shadow-sm border border-white/60 bg-white/40 backdrop-blur-2xl ${className}`}
+      className={`relative w-full overflow-hidden ${className} surface-card`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

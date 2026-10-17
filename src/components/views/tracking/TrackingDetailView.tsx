@@ -88,7 +88,7 @@ export default function TrackingDetailView() {
 
   if (isLoading || !log) {
     return (
-      <div className="flex flex-col justify-center items-center py-32 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)]">
+      <div className="flex flex-col justify-center items-center py-32 surface-card">
         <Spin size="large" />
         <span className="text-slate-500 font-bold tracking-wide mt-4">ກຳລັງໂຫຼດຂໍ້ມູນ...</span>
       </div>

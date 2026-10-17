@@ -289,7 +289,7 @@ function FolderPageContent() {
       </div>
 
       {/* Main Content Area */}
-      <div className="bg-white/40 backdrop-blur-3xl rounded-3xl p-6 lg:p-8 border border-white/60 shadow-[0_8px_40px_rgba(0,0,0,0.03)] relative overflow-hidden">
+      <div className="p-6 lg:p-8 relative overflow-hidden surface-card">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
 
         <FolderTable 

@@ -86,7 +86,7 @@ export default function DocumentExpiredTable() {
       </header>
       
       {/* ── Tabs Area ── */}
-      <div className="bg-white/40 backdrop-blur-md rounded-2xl px-4 py-2 border border-white/60 shadow-sm">
+      <div className="px-4 py-2 surface-card">
         <Tabs 
           activeKey={activeTab} 
           onChange={handleTabChange} 
@@ -149,7 +149,7 @@ export default function DocumentExpiredTable() {
                 return (
                   <div 
                     key={item.id} 
-                    className="group bg-white/50 backdrop-blur-lg border border-white/80 grid grid-cols-12 gap-4 items-center py-4.5 px-6 rounded-[22px] shadow-sm transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-md"
+                    className="group grid grid-cols-12 gap-4 items-center py-4.5 px-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-md surface-card"
                   >
                     {/* Column 0: Checkbox */}
                     {activeTab === 'EXPIRED' && (

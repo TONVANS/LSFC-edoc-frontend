@@ -46,7 +46,7 @@ export default function WarehouseTable({
 
   return (
     <section className="w-full flex flex-col gap-6 font-lao" aria-label="ຕາຕະລາງຂໍ້ມູນສາງ">
-      <header className="flex flex-wrap items-center justify-between gap-4 bg-white/40 backdrop-blur-xl p-5 rounded-[24px] shadow-glass border border-white/60">
+      <header className="flex flex-wrap items-center justify-between gap-4 p-5 surface-card">
         <div className="flex flex-wrap items-center gap-4 flex-1 min-w-0">
           <Input
             prefix={<Search size={18} className="text-slate-400 mr-1" />}
@@ -123,7 +123,7 @@ export default function WarehouseTable({
                 return (
                   <div
                     key={item.id}
-                    className="group bg-white/50 backdrop-blur-lg border border-white/80 grid grid-cols-12 gap-4 items-center py-5 px-8 rounded-[22px] shadow-sm transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer"
+                    className="group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer surface-card"
                     onClick={() => onManage?.(item)}
                   >
                     <div className="col-span-1 min-w-0 flex items-center">

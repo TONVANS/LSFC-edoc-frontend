@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { transform } from './theme-codemod.mjs';
+import { transform, surfaceTransform } from './theme-codemod.mjs';
 
 const cases = [
   ['primary with opacity', 'bg-[#185C4D]/10', 'bg-primary/10'],
@@ -31,5 +31,35 @@ const cases = [
 for (const [name, input, expected] of cases) {
   test(name, () => {
     assert.equal(transform(input), expected);
+  });
+}
+
+const surfaceCases = [
+  ['glass card wrapper → surface-card',
+    'className="bg-white/40 backdrop-blur-2xl border border-white/60 p-3 sm:p-5 rounded-[28px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] overflow-x-auto"',
+    'className="p-3 sm:p-5 overflow-x-auto surface-card"'],
+  ['responsive radius removed too',
+    'className="relative bg-white/40 backdrop-blur-xl border border-white/60 rounded-[24px] md:rounded-[32px] shadow-sm"',
+    'className="relative surface-card"'],
+  ['template literal keeps interpolation',
+    'className={`bg-white/50 backdrop-blur-lg border border-white/80 rounded-3xl p-6 ${active ? "ring-2" : ""}`}',
+    'className={`p-6 ${active ? "ring-2" : ""} surface-card`}'],
+  ['hover variants kept',
+    'className="bg-white/60 backdrop-blur-md rounded-2xl hover:bg-white/80 hover:shadow-md"',
+    'className="hover:bg-white/80 hover:shadow-md surface-card"'],
+  ['small rounded element (pill/button) untouched',
+    'className="bg-white/60 backdrop-blur-lg border border-white/80 rounded-xl px-4 py-2"',
+    'className="bg-white/60 backdrop-blur-lg border border-white/80 rounded-xl px-4 py-2"'],
+  ['no blur → not a glass card, untouched',
+    'className="bg-white/40 rounded-[28px] p-4"',
+    'className="bg-white/40 rounded-[28px] p-4"'],
+  ['opaque-ish white overlay (80+) untouched',
+    'className="bg-white/80 backdrop-blur-xl rounded-2xl"',
+    'className="bg-white/80 backdrop-blur-xl rounded-2xl"'],
+];
+
+for (const [name, input, expected] of surfaceCases) {
+  test(`surface: ${name}`, () => {
+    assert.equal(surfaceTransform(input), expected);
   });
 }

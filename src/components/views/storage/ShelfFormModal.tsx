@@ -325,7 +325,7 @@ export default function ShelfFormModal({
                       {fields.map((field, index) => {
                         const { key, ...restField } = field;
                         return (
-                        <div key={key} className="p-6 bg-white/60 backdrop-blur-xl rounded-3xl border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative group transition-all duration-300 hover:shadow-primary-sm hover:border-white">
+                        <div key={key} className="p-6 relative group transition-all duration-300 hover:shadow-primary-sm hover:border-white surface-card">
                           <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100/80">
                             <h4 className="text-[14px] font-black text-primary flex items-center gap-2.5 bg-primary/5 px-3 py-1.5 rounded-lg">
                               <ShelfIcon size={16} />
@@ -410,7 +410,7 @@ export default function ShelfFormModal({
             {initialData && 'id' in initialData && (
               <div className="pt-2">
                 <Form.Item
-                  className="mb-0 p-5 bg-white/60 backdrop-blur-xl rounded-3xl border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
+                  className="mb-0 p-5 surface-card"
                   name="isActive"
                   valuePropName="checked"
                   label={<span className="flex items-center gap-1.5 text-[14px] font-black text-slate-700 ml-1"><Sparkles size={16} className="text-primary" /> ສະຖານະການນຳໃຊ້ (Status)</span>}

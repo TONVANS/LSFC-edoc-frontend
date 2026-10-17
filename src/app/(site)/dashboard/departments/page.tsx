@@ -79,7 +79,7 @@ export default function DepartmentsPage() {
         {contextHolder}
         <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-white/60 backdrop-blur-md shadow-sm border border-white/80 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 flex items-center justify-center shrink-0 surface-card">
               <Building2 className="text-primary w-6 h-6" />
             </div>
             <div>

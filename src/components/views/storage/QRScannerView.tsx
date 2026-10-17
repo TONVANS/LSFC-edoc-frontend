@@ -73,7 +73,7 @@ export default function QRScannerView() {
       </div>
 
       {/* Level 1 Glass - Scanner Container */}
-      <div className="w-full bg-white/40 backdrop-blur-2xl border border-white/60 p-8 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col items-center">
+      <div className="w-full p-8 flex flex-col items-center surface-card">
         
         {/* Scanner Window */}
         <div className="relative w-full max-w-sm aspect-square bg-ink rounded-3xl overflow-hidden shadow-inner mb-8 flex items-center justify-center">
@@ -112,7 +112,7 @@ export default function QRScannerView() {
       </div>
 
       {/* Manual Entry - Level 1 Glass */}
-      <div className="w-full max-w-sm bg-white/40 backdrop-blur-2xl border border-white/60 p-6 rounded-[24px] shadow-sm flex flex-col items-center gap-3 mt-4">
+      <div className="w-full max-w-sm p-6 flex flex-col items-center gap-3 mt-4 surface-card">
         <p className="text-sm font-medium text-ink-muted">ຫຼື ປ້ອນລະຫັດ QR ດ້ວຍຕົນເອງ</p>
         <div className="flex w-full gap-2">
           <input 

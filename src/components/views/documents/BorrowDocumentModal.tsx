@@ -70,7 +70,7 @@ export default function BorrowDocumentModal({
   const selectCls = cn(
     '[&_.ant-select-selector]:rounded-2xl! [&_.ant-select-selector]:bg-white/40! [&_.ant-select-selector]:backdrop-blur-md! [&_.ant-select-selector]:border-white/60! [&_.ant-select-selector]:shadow-sm! [&_.ant-select-selector]:h-12! [&_.ant-select-selection-item]:leading-[46px]! [&_.ant-select-selection-placeholder]:leading-[46px]! text-slate-800 font-medium'
   );
-  const inputCls = "rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm h-12 px-4 hover:bg-white focus:bg-white transition-all";
+  const inputCls = "h-12 px-4 hover:bg-white focus:bg-white transition-all surface-card";
 
   return (
     <Modal
@@ -249,14 +249,14 @@ export default function BorrowDocumentModal({
               name="purpose"
               rules={[{ required: true, message: 'ກະລຸນາປ້ອນຈຸດປະສົງ!' }]}
             >
-              <Input.TextArea placeholder="ປ້ອນຈຸດປະສົງ" autoSize={{ minRows: 2, maxRows: 4 }} className="rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm p-4 hover:bg-white focus:bg-white transition-all" />
+              <Input.TextArea placeholder="ປ້ອນຈຸດປະສົງ" autoSize={{ minRows: 2, maxRows: 4 }} className="p-4 hover:bg-white focus:bg-white transition-all surface-card" />
             </Form.Item>
 
             <Form.Item
               label={<span className="font-bold text-slate-700">ໝາຍເຫດ</span>}
               name="note"
             >
-              <Input.TextArea placeholder="ໝາຍເຫດເພີ່ມເຕີມ..." autoSize={{ minRows: 2, maxRows: 4 }} className="rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm p-4 hover:bg-white focus:bg-white transition-all" />
+              <Input.TextArea placeholder="ໝາຍເຫດເພີ່ມເຕີມ..." autoSize={{ minRows: 2, maxRows: 4 }} className="p-4 hover:bg-white focus:bg-white transition-all surface-card" />
             </Form.Item>
 
             <footer className="flex items-center justify-end gap-4 pt-6 border-t border-slate-100">

@@ -30,7 +30,7 @@ export default function DocumentTypeTable({
 
   return (
     <section className="w-full flex flex-col gap-6" aria-label="ຕາຕະລາງຂໍ້ມູນປະເພດເອກະສານ">
-      <header className="flex flex-wrap items-center justify-between gap-4 bg-white/40 backdrop-blur-xl p-5 rounded-[24px] shadow-glass border border-white/60">
+      <header className="flex flex-wrap items-center justify-between gap-4 p-5 surface-card">
         <div className="flex flex-wrap items-center gap-4 flex-1 min-w-0">
           <Input
             prefix={<Search size={18} className="text-slate-400 mr-1" />}
@@ -48,7 +48,7 @@ export default function DocumentTypeTable({
         </div>
       </header>
 
-      <div className="w-full bg-white/30 backdrop-blur-2xl border border-white/50 p-6 rounded-[32px] shadow-glass overflow-x-auto">
+      <div className="w-full p-6 overflow-x-auto surface-card">
         <div className="min-w-[900px]">
           <div className="bg-primary text-white grid grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
             <div className="col-span-2">ລະຫັດ</div>
@@ -78,7 +78,7 @@ export default function DocumentTypeTable({
                 return (
                   <div 
                     key={item.id} 
-                    className="group bg-white/50 backdrop-blur-lg border border-white/80 grid grid-cols-12 gap-4 items-center py-5 px-8 rounded-[22px] shadow-sm transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass"
+                    className="group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass surface-card"
                   >
                     <div className="col-span-2">
                       <span className="inline-flex items-center font-mono font-bold text-[13px] text-slate-600 bg-white/60 border border-slate-200/50 px-3 py-1.5 rounded-xl shadow-sm">

@@ -266,7 +266,7 @@ export default function DocumentTable({
     <section className="w-full flex flex-col gap-6" aria-label="ຕາຕະລາງຂໍ້ມູນເອກະສານ">
       {contextHolder}
       {/* ── Filter / Search Bar ── */}
-      <header className="flex flex-wrap items-center justify-between gap-4 bg-white/40 backdrop-blur-xl p-5 rounded-3xl shadow-glass border border-white/60">
+      <header className="flex flex-wrap items-center justify-between gap-4 p-5 surface-card">
         <div className="flex flex-wrap items-center gap-4 flex-1 min-w-0">
           {/* Search */}
           <Input
@@ -465,7 +465,7 @@ export default function DocumentTable({
                 return (
                   <div
                     key={item.id}
-                    className="group bg-white/50 backdrop-blur-lg border border-white/80 grid grid-cols-12 gap-4 items-center py-4.5 px-6 rounded-[22px] shadow-sm transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass"
+                    className="group grid grid-cols-12 gap-4 items-center py-4.5 px-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass surface-card"
                   >
                     {/* Column 1: Document Number */}
                     <div className="col-span-2">

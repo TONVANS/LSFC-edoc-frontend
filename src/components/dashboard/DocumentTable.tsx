@@ -17,7 +17,7 @@ export default function DocumentTable({ documents }: { documents: DocumentItem[]
       </div>
 
       {/* Level 1 Glass wrapper */}
-      <div className="bg-white/40 backdrop-blur-2xl border border-white/60 p-3 sm:p-5 rounded-[28px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] overflow-x-auto">
+      <div className="p-3 sm:p-5 overflow-x-auto surface-card">
         <div className="min-w-[700px]">
 
           {/* Header */}

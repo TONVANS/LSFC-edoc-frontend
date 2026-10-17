@@ -55,6 +55,33 @@ export function transform(source) {
   return RULES.reduce((out, [pattern, replacement]) => out.replace(pattern, replacement), source);
 }
 
+// Glass card containers (translucent white + blur + large radius) → `surface-card` utility.
+const GLASS_BG = /^bg-white\/(30|40|50|60)$/;
+const BLUR = /^backdrop-blur(-\w+|-\[[^\]]+\])?$/;
+const BIG_RADIUS = /^(?:[a-z]+:)?rounded-(2xl|3xl|\[(2\d|3\d|40)px\])$/;
+const CARD_CHROME = [GLASS_BG, BLUR, BIG_RADIUS, /^border$/, /^border-white\/\d+$/,
+  /^shadow(-sm|-md|-lg|-xl|-glass|-soft|-\[[^\]]+\])?$/];
+
+function toSurfaceCard(classes) {
+  const parts = classes.trim().split(/\s+/);
+  const isCard = parts.some((c) => GLASS_BG.test(c)) && parts.some((c) => BLUR.test(c))
+    && parts.some((c) => BIG_RADIUS.test(c));
+  if (!isCard) return classes;
+  return [...parts.filter((c) => !CARD_CHROME.some((re) => re.test(c))), 'surface-card'].join(' ');
+}
+
+export function surfaceTransform(source) {
+  return source
+    .replace(/"([^"\n]*)"/g, (match, classes) => {
+      const next = toSurfaceCard(classes);
+      return next === classes ? match : `"${next}"`;
+    })
+    .replace(/`([^`]*)`/g, (match, classes) => {
+      const next = toSurfaceCard(classes);
+      return next === classes ? match : `\`${next}\``;
+    });
+}
+
 function* walk(path) {
   if (statSync(path).isDirectory()) {
     for (const entry of readdirSync(path)) yield* walk(join(path, entry));
@@ -73,7 +100,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let total = 0;
   for (const file of walk(process.argv[2] ?? 'src')) {
     const before = readFileSync(file, 'utf8');
-    const after = transform(before);
+    const after = surfaceTransform(transform(before));
     if (after !== before) {
       writeFileSync(file, after);
       const n = countChanges(before, after);
