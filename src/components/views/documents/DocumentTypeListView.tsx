@@ -101,7 +101,7 @@ export default function DocumentTypeListView() {
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div className="flex items-center gap-5">
-          <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-[#185C4D] to-[#25705a] flex items-center justify-center shadow-lg shadow-[#185C4D]/20 shrink-0 relative group">
+          <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-primary to-primary-light flex items-center justify-center shadow-lg shadow-primary/20 shrink-0 relative group">
             <FileText className="text-white w-7 h-7" strokeWidth={2.5} />
             <Sparkles className="w-4 h-4 text-emerald-200 absolute -top-1 -right-1 animate-pulse" />
           </div>
@@ -120,7 +120,7 @@ export default function DocumentTypeListView() {
           size="large"
           icon={<Plus size={20} strokeWidth={3} />}
           onClick={handleCreate}
-          className="group rounded-[16px] bg-linear-to-r from-[#185C4D] to-[#25705a] hover:from-[#0f3d31] hover:to-[#185C4D] border-none shadow-[0_8px_20px_rgba(24,92,77,0.2)] hover:shadow-[0_12px_28px_rgba(24,92,77,0.3)] hover:-translate-y-1 transition-all duration-300 px-8 h-[52px] font-bold text-base flex items-center gap-2"
+          className="group rounded-[16px] bg-linear-to-r from-primary to-primary-light hover:from-primary-dark hover:to-primary border-none shadow-primary-md hover:shadow-primary-lg hover:-translate-y-1 transition-all duration-300 px-8 h-[52px] font-bold text-base flex items-center gap-2"
         >
           ເພີ່ມປະເພດເອກະສານ
         </Button>

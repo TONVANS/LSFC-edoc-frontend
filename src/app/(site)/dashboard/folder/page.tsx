@@ -257,9 +257,9 @@ function FolderPageContent() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 w-full">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-5 mt-2">
-              <div className="w-16 h-16 rounded-[20px] bg-linear-to-br from-white/90 to-white/50 backdrop-blur-2xl shadow-[0_8px_32px_rgba(24,92,77,0.08)] border border-white flex items-center justify-center shrink-0 transition-all hover:scale-105 hover:rotate-3 duration-500 ease-out relative group">
-                <div className="absolute inset-0 bg-[#185C4D]/5 rounded-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <FolderIcon className="text-[#185C4D] w-8 h-8 relative z-10" strokeWidth={2.5} />
+              <div className="w-16 h-16 rounded-[20px] bg-linear-to-br from-white/90 to-white/50 backdrop-blur-2xl shadow-primary-sm border border-white flex items-center justify-center shrink-0 transition-all hover:scale-105 hover:rotate-3 duration-500 ease-out relative group">
+                <div className="absolute inset-0 bg-primary/5 rounded-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <FolderIcon className="text-primary w-8 h-8 relative z-10" strokeWidth={2.5} />
               </div>
               <div className="flex flex-col justify-center">
                 <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
@@ -278,7 +278,7 @@ function FolderPageContent() {
             size="large" 
             icon={<Plus size={20} strokeWidth={3} className="transition-transform group-hover:rotate-90 duration-300" />}
             onClick={handleOpenCreateModal}
-            className="group rounded-[18px] bg-linear-to-r from-[#185C4D] to-[#25705a] hover:from-[#0f3d31] hover:to-[#185C4D] border-none shadow-[0_8px_20px_rgba(24,92,77,0.25)] hover:shadow-[0_12px_28px_rgba(24,92,77,0.35)] hover:-translate-y-1 transition-all duration-300 px-8 h-14 font-bold text-base flex items-center gap-2 overflow-hidden relative"
+            className="group rounded-[18px] bg-linear-to-r from-primary to-primary-light hover:from-primary-dark hover:to-primary border-none shadow-primary-md hover:shadow-primary-lg hover:-translate-y-1 transition-all duration-300 px-8 h-14 font-bold text-base flex items-center gap-2 overflow-hidden relative"
           >
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
             <span className="relative z-10">
@@ -290,7 +290,7 @@ function FolderPageContent() {
 
       {/* Main Content Area */}
       <div className="bg-white/40 backdrop-blur-3xl rounded-3xl p-6 lg:p-8 border border-white/60 shadow-[0_8px_40px_rgba(0,0,0,0.03)] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#185C4D]/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
 
         <FolderTable 
           data={folders} 
@@ -413,7 +413,7 @@ export default function FolderPage() {
   return (
     <Suspense fallback={
       <div className="flex justify-center items-center py-20 min-h-screen">
-        <div className="w-10 h-10 border-4 border-[#185C4D]/20 border-t-[#185C4D] rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
       </div>
     }>
       <FolderPageContent />

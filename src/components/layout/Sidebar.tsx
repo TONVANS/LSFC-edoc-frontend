@@ -143,7 +143,7 @@ export default function Sidebar({ isMobile, onClose }: SidebarProps) {
         style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}
       >
         <div
-          className="flex items-center justify-center shrink-0 text-[#185C4D] font-black text-[15px] rounded-[12px] bg-white shadow-sm"
+          className="flex items-center justify-center shrink-0 text-primary font-black text-[15px] rounded-[12px] bg-white shadow-sm"
           style={{ width: 40, height: 40 }}
         >
           ED
@@ -191,7 +191,7 @@ export default function Sidebar({ isMobile, onClose }: SidebarProps) {
             }}
           >
             <div
-              className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-[#185C4D] text-[13px] font-bold bg-white"
+              className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-primary text-[13px] font-bold bg-white"
             >
               {user ? `${user.firstNameLa.charAt(0)}${user.lastNameLa.charAt(0)}`.toUpperCase() : 'AU'}
             </div>

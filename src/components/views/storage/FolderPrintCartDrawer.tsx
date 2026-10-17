@@ -45,7 +45,7 @@ export default function FolderPrintCartDrawer({ isOpen, onClose }: FolderPrintCa
           <div className="flex items-center justify-between font-lao py-1">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-teal-50 flex items-center justify-center border border-teal-100 shadow-xs">
-                <Printer size={20} className="text-[#185C4D]" />
+                <Printer size={20} className="text-primary" />
               </div>
               <div className="flex flex-col">
                 <span className="font-bold text-slate-800 text-lg">ກະຕ່າພິມ Tag ແຟ້ມ</span>
@@ -89,7 +89,7 @@ export default function FolderPrintCartDrawer({ isOpen, onClose }: FolderPrintCa
             <div className="flex items-center justify-between gap-4 p-2 font-lao bg-slate-50 rounded-2xl border border-slate-200/60">
               <div className="flex flex-col pl-2">
                 <span className="text-xs text-slate-500">ຈຳນວນ A4 layout</span>
-                <span className="text-sm font-bold text-[#185C4D]">
+                <span className="text-sm font-bold text-primary">
                   {pageCount} ໜ້າ (4 Tag/ໜ້າ)
                 </span>
               </div>
@@ -104,7 +104,7 @@ export default function FolderPrintCartDrawer({ isOpen, onClose }: FolderPrintCa
                   type="primary"
                   icon={<Printer size={18} />}
                   onClick={handlePrint}
-                  className="rounded-xl h-11 px-6 bg-linear-to-r from-[#185C4D] to-[#25705a] hover:from-[#0f3d31] hover:to-[#185C4D] border-none font-bold text-sm shadow-md hover:shadow-lg transition-all"
+                  className="rounded-xl h-11 px-6 bg-linear-to-r from-primary to-primary-light hover:from-primary-dark hover:to-primary border-none font-bold text-sm shadow-md hover:shadow-lg transition-all"
                 >
                   ສັ່ງພິມ Tag ທັງໝົດ ({totalTags})
                 </Button>
@@ -131,7 +131,7 @@ export default function FolderPrintCartDrawer({ isOpen, onClose }: FolderPrintCa
                 onClick={() => setActiveTab('list')}
                 className={`flex-1 py-2 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                   activeTab === 'list'
-                    ? 'bg-white text-[#185C4D] shadow-xs'
+                    ? 'bg-white text-primary shadow-xs'
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
@@ -142,7 +142,7 @@ export default function FolderPrintCartDrawer({ isOpen, onClose }: FolderPrintCa
                 onClick={() => setActiveTab('preview')}
                 className={`flex-1 py-2 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                   activeTab === 'preview'
-                    ? 'bg-white text-[#185C4D] shadow-xs'
+                    ? 'bg-white text-primary shadow-xs'
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
@@ -157,15 +157,15 @@ export default function FolderPrintCartDrawer({ isOpen, onClose }: FolderPrintCa
                 {items.map((item, idx) => (
                   <div
                     key={item.id}
-                    className="group bg-white border border-slate-200/80 hover:border-[#185C4D]/40 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs hover:shadow-md transition-all duration-300"
+                    className="group bg-white border border-slate-200/80 hover:border-primary/40 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs hover:shadow-md transition-all duration-300"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-teal-50 text-[#185C4D] font-bold text-xs flex items-center justify-center shrink-0 border border-teal-100">
+                      <div className="w-8 h-8 rounded-xl bg-teal-50 text-primary font-bold text-xs flex items-center justify-center shrink-0 border border-teal-100">
                         {idx + 1}
                       </div>
                       <div className="flex flex-col min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-[#185C4D] bg-teal-50 px-2 py-0.5 rounded-lg border border-teal-100/60">
+                          <span className="font-mono text-xs font-bold text-primary bg-teal-50 px-2 py-0.5 rounded-lg border border-teal-100/60">
                             {item.code}
                           </span>
                           <span className="font-bold text-slate-800 text-sm truncate">

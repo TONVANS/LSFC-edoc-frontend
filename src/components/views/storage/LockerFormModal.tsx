@@ -124,7 +124,7 @@ export default function LockerFormModal({
   };
 
   const inputCls =
-    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-[#185C4D]/50 focus:bg-white focus:border-[#185C4D] focus:shadow-[0_0_0_4px_rgba(24,92,77,0.1)] text-slate-800 font-medium px-5 h-12';
+    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-primary/50 focus:bg-white focus:border-primary focus:shadow-primary-sm text-slate-800 font-medium px-5 h-12';
 
   const selectCls = cn(
     '[&_.ant-select-selector]:rounded-2xl! [&_.ant-select-selector]:bg-white/40! [&_.ant-select-selector]:backdrop-blur-md! [&_.ant-select-selector]:border-white/60! [&_.ant-select-selector]:shadow-sm! [&_.ant-select-selector]:h-12! [&_.ant-select-selection-item]:leading-[46px]! [&_.ant-select-selection-placeholder]:leading-[46px]! text-slate-800 font-medium'
@@ -152,7 +152,7 @@ export default function LockerFormModal({
       <div className="bg-white/70 backdrop-blur-3xl rounded-[32px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.12)] border border-white/60 relative flex flex-col">
         
         {/* ══ HEADER ══════════════════════════════════════════ */}
-        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66]">
+        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
           
           <button
@@ -189,7 +189,7 @@ export default function LockerFormModal({
             className="space-y-6"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Form.Item label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><Building2 size={14} className="text-[#185C4D]" /> ເລືອກຝ່າຍ (Department)</span>}>
+              <Form.Item label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><Building2 size={14} className="text-primary" /> ເລືອກຝ່າຍ (Department)</span>}>
                 <Select
                   placeholder="ເລືອກຝ່າຍ (ຖ້າມີ)"
                   className={selectCls}
@@ -201,7 +201,7 @@ export default function LockerFormModal({
                 />
               </Form.Item>
 
-              <Form.Item label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><GitBranch size={14} className="text-[#185C4D]" /> ເລືອກພະແນກ (Division)</span>}>
+              <Form.Item label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><GitBranch size={14} className="text-primary" /> ເລືອກພະແນກ (Division)</span>}>
                 <Select
                   placeholder="ເລືອກພະແນກ (ຖ້າມີ)"
                   className={selectCls}
@@ -216,7 +216,7 @@ export default function LockerFormModal({
             </div>
 
             <Form.Item
-              label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><WarehouseIcon size={14} className="text-[#185C4D]" /> ເລືອກສາງ (Warehouse) <span className="text-rose-500">*</span></span>}
+              label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><WarehouseIcon size={14} className="text-primary" /> ເລືອກສາງ (Warehouse) <span className="text-rose-500">*</span></span>}
               name="warehouseId"
               rules={[{ required: true, message: 'ກະລຸນາເລືອກສາງ!' }]}
             >
@@ -269,7 +269,7 @@ export default function LockerFormModal({
                 type="primary"
                 htmlType="submit"
                 loading={isLoading}
-                className="h-12 px-10 rounded-2xl bg-linear-to-r from-[#185C4D] to-[#206E5B] font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2"
+                className="h-12 px-10 rounded-2xl bg-linear-to-r from-primary to-primary-light font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2"
               >
                 ບັນທຶກຂໍ້ມູນ <ArrowRight size={18} strokeWidth={2.5} />
               </Button>

@@ -35,7 +35,7 @@ export default function DivisionListView({ data, isLoading, onEdit, onDelete }: 
       render: (text) => (
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 border border-emerald-100">
-            <GitBranch size={16} className="text-[#185C4D]" />
+            <GitBranch size={16} className="text-primary" />
           </div>
           <span className="font-medium text-slate-800">{text}</span>
         </div>

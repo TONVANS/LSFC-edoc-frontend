@@ -192,7 +192,7 @@ export default function FolderTable({
             onChange={(e) => onSearchChange(e.target.value)}
             size="large"
             allowClear
-            className="flex-1 min-w-70 max-w-125 rounded-3xl bg-white/70 border-white hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-[#185C4D]/30 focus-within:shadow-md h-12"
+            className="flex-1 min-w-70 max-w-125 rounded-3xl bg-white/70 border-white hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-primary/30 focus-within:shadow-md h-12"
           />
 
           <div className="flex items-center gap-3">
@@ -201,14 +201,14 @@ export default function FolderTable({
               onClick={() => setIsPrintCartDrawerOpen(true)}
               className={`h-12 px-5 rounded-2xl border font-bold flex items-center gap-2.5 transition-all duration-300 shadow-sm ${
                 printCartItems.length > 0
-                  ? 'bg-[#185C4D] text-white border-[#185C4D] hover:bg-[#0f3d31]! hover:text-white!'
-                  : 'bg-white/70 border-white text-slate-700 hover:bg-white hover:border-[#185C4D]/30'
+                  ? 'bg-primary text-white border-primary hover:bg-primary-dark! hover:text-white!'
+                  : 'bg-white/70 border-white text-slate-700 hover:bg-white hover:border-primary/30'
               }`}
             >
-              <Printer size={18} className={printCartItems.length > 0 ? 'text-teal-200' : 'text-[#185C4D]'} />
+              <Printer size={18} className={printCartItems.length > 0 ? 'text-teal-200' : 'text-primary'} />
               <span>ກະຕ່າພິມ Tag</span>
               {printCartItems.length > 0 && (
-                <span className="ml-1 px-2 py-0.5 bg-white text-[#185C4D] text-xs font-black rounded-full shadow-xs">
+                <span className="ml-1 px-2 py-0.5 bg-white text-primary text-xs font-black rounded-full shadow-xs">
                   {printCartItems.length}
                 </span>
               )}
@@ -216,12 +216,12 @@ export default function FolderTable({
 
             <div className="flex items-center gap-3 text-[14px] font-medium bg-white/70 backdrop-blur-md px-5 py-2.5 rounded-2xl border border-white shadow-sm shrink-0 hover:bg-white transition-colors duration-300">
               <div className="flex items-center gap-2 text-slate-500">
-                <FolderIcon size={16} className="text-[#185C4D]" />
+                <FolderIcon size={16} className="text-primary" />
                 <span>ລາຍການແຟ້ມທັງໝົດ</span>
               </div>
               <div className="h-5 w-px bg-slate-200"></div>
               <div className="flex items-center gap-1.5">
-                <span className="text-lg font-black text-[#185C4D] leading-none">{total}</span>
+                <span className="text-lg font-black text-primary leading-none">{total}</span>
                 <span className="text-slate-500 text-[13px]">ແຟ້ມ</span>
               </div>
             </div>
@@ -231,8 +231,8 @@ export default function FolderTable({
         {!hideFilters && (
           <div className="flex flex-col gap-3.5">
             <div className="flex items-center gap-2.5 px-1">
-              <div className="w-7 h-7 rounded-full bg-linear-to-br from-[#185C4D]/10 to-[#185C4D]/5 flex items-center justify-center shrink-0 border border-[#185C4D]/10">
-                <SlidersHorizontal size={14} className="text-[#185C4D]" />
+              <div className="w-7 h-7 rounded-full bg-linear-to-br from-primary/10 to-primary/5 flex items-center justify-center shrink-0 border border-primary/10">
+                <SlidersHorizontal size={14} className="text-primary" />
               </div>
               <span className="text-[14px] font-bold text-slate-700">ຕົວກອງຂໍ້ມູນ</span>
               <div className="h-px flex-1 bg-linear-to-r from-slate-200/80 via-slate-200/40 to-transparent ml-2"></div>
@@ -244,14 +244,14 @@ export default function FolderTable({
                 onChange={onFilterDepartmentChange}
                 options={[{ value: 'all', label: 'ທັງໝົດ (ຝ່າຍ)' }, ...departmentOptions]}
                 size="large"
-                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-[#185C4D]/30!"
+                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-primary/30!"
               />
               <Select
                 value={filterDivision || 'all'}
                 onChange={onFilterDivisionChange}
                 options={[{ value: 'all', label: 'ທັງໝົດ (ພະແນກ)' }, ...divisionOptions]}
                 size="large"
-                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-[#185C4D]/30!"
+                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-primary/30!"
                 disabled={divisionOptions.length === 0 && !!filterDepartment && filterDepartment !== 'all'}
               />
               <Select
@@ -259,7 +259,7 @@ export default function FolderTable({
                 onChange={onFilterWarehouseChange}
                 options={[{ value: 'all', label: 'ທັງໝົດ (ສາງ)' }, ...warehouseOptions]}
                 size="large"
-                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-[#185C4D]/30!"
+                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-primary/30!"
                 disabled={warehouseOptions.length === 0 && !!filterDivision && filterDivision !== 'all'}
               />
               <Select
@@ -267,7 +267,7 @@ export default function FolderTable({
                 onChange={onFilterLockerChange}
                 options={[{ value: 'all', label: 'ທັງໝົດ (ຕູ້)' }, ...lockerOptions]}
                 size="large"
-                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-[#185C4D]/30!"
+                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-primary/30!"
                 disabled={lockerOptions.length === 0 && !!filterWarehouse && filterWarehouse !== 'all'}
               />
               <Select
@@ -275,7 +275,7 @@ export default function FolderTable({
                 onChange={onFilterShelfChange}
                 options={shelfOptions}
                 size="large"
-                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-[#185C4D]/30!"
+                className="w-full [&_.ant-select-selector]:rounded-2xl! shadow-xs [&_.ant-select-selector]:h-11! [&_.ant-select-selection-item]:leading-10.5! [&_.ant-select-selector]:bg-white/70! [&_.ant-select-selector]:border-white! hover:[&_.ant-select-selector]:border-primary/30!"
                 showSearch
                 filterOption={(input, option) =>
                   (option?.label as string ?? '').toLowerCase().includes(input.toLowerCase())
@@ -315,7 +315,7 @@ export default function FolderTable({
               type="primary"
               onClick={handleBatchPrintNow}
               icon={<Sparkles size={16} />}
-              className="rounded-xl h-10 bg-linear-to-r from-[#185C4D] to-[#25705a] hover:from-[#0f3d31] hover:to-[#185C4D] border-none font-bold text-xs shadow-md"
+              className="rounded-xl h-10 bg-linear-to-r from-primary to-primary-light hover:from-primary-dark hover:to-primary border-none font-bold text-xs shadow-md"
             >
               ພິມ Tag ທີ່ເລືອກທັນທີ
             </Button>
@@ -353,7 +353,7 @@ export default function FolderTable({
           {isLoading ? (
             <div className="flex justify-center items-center py-20 bg-white/20 rounded-2xl">
               <div className="flex flex-col items-center gap-3">
-                <div className="w-10 h-10 border-4 border-[#185C4D]/20 border-t-[#185C4D] rounded-full animate-spin" />
+                <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
                 <span className="text-slate-500 font-bold">ກຳລັງໂຫຼດຂໍ້ມູນ...</span>
               </div>
             </div>
@@ -375,7 +375,7 @@ export default function FolderTable({
                     key={item.id}
                     className={`group bg-white/50 backdrop-blur-lg border grid grid-cols-12 gap-4 items-center py-5 px-8 rounded-[22px] shadow-sm transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${
                       isSelected
-                        ? 'border-[#185C4D] bg-teal-50/40'
+                        ? 'border-primary bg-teal-50/40'
                         : 'border-white/80'
                     }`}
                     onClick={() => onManage?.(item)}
@@ -384,7 +384,7 @@ export default function FolderTable({
                       <Checkbox
                         checked={isSelected}
                         onChange={() => handleToggleSelect(item.id)}
-                        className="[&_.ant-checkbox-inner]:border-slate-300 [&_.ant-checkbox-checked_.ant-checkbox-inner]:bg-[#185C4D] [&_.ant-checkbox-checked_.ant-checkbox-inner]:border-[#185C4D]"
+                        className="[&_.ant-checkbox-inner]:border-slate-300 [&_.ant-checkbox-checked_.ant-checkbox-inner]:bg-primary [&_.ant-checkbox-checked_.ant-checkbox-inner]:border-primary"
                       />
                     </div>
 
@@ -403,7 +403,7 @@ export default function FolderTable({
 
                     <div className="col-span-2 flex justify-center">
                       <div className="inline-flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/50 shadow-inner">
-                        <QrCode className="w-4 h-4 text-[#185C4D]" strokeWidth={2.5} />
+                        <QrCode className="w-4 h-4 text-primary" strokeWidth={2.5} />
                         <span className="text-slate-700 text-[13px] font-mono font-bold">{item.qrCode}</span>
                       </div>
                     </div>
@@ -464,20 +464,20 @@ export default function FolderTable({
                           items: [
                             {
                               key: 'manage',
-                              icon: <ChevronRight size={18} className="text-[#185C4D]" />,
-                              label: <span className="text-[#185C4D] font-bold text-[15px]">ຈັດການເອກະສານ</span>,
+                              icon: <ChevronRight size={18} className="text-primary" />,
+                              label: <span className="text-primary font-bold text-[15px]">ຈັດການເອກະສານ</span>,
                               onClick: () => onManage?.(item),
                             },
                             {
                               key: 'upload',
-                              icon: <FileUp size={18} className="text-[#185C4D]" />,
-                              label: <span className="text-[#185C4D] font-bold text-[15px]">ອັບໂຫຼດເອກະສານ</span>,
+                              icon: <FileUp size={18} className="text-primary" />,
+                              label: <span className="text-primary font-bold text-[15px]">ອັບໂຫຼດເອກະສານ</span>,
                               onClick: () => onUploadDocument?.(item),
                             },
                             {
                               key: 'move',
-                              icon: <ArrowRightLeft size={18} className="text-[#185C4D]" />,
-                              label: <span className="text-[#185C4D] font-bold text-[15px]">ຍ້າຍຊັ້ນວາງ</span>,
+                              icon: <ArrowRightLeft size={18} className="text-primary" />,
+                              label: <span className="text-primary font-bold text-[15px]">ຍ້າຍຊັ້ນວາງ</span>,
                               onClick: () => onMove?.(item),
                             },
                             {
@@ -511,8 +511,8 @@ export default function FolderTable({
                             },
                             {
                               key: 'printSingle',
-                              icon: <QrCode size={18} className="text-[#185C4D]" />,
-                              label: <span className="text-[#185C4D] font-bold text-[15px]">ພິມ Tag ທັນທີ</span>,
+                              icon: <QrCode size={18} className="text-primary" />,
+                              label: <span className="text-primary font-bold text-[15px]">ພິມ Tag ທັນທີ</span>,
                               onClick: () => {
                                 addToPrintCart(buildFolderPrintItem(item));
                                 setIsPrintCartDrawerOpen(true);
@@ -543,11 +543,11 @@ export default function FolderTable({
                       >
                         <Button
                           type="text"
-                          className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#185C4D]/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-[#185C4D]/30 group/btn"
+                          className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-primary/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-primary/30 group/btn"
                           icon={
                             <MoreVertical
                               size={18}
-                              className="text-slate-400 group-hover/btn:text-[#185C4D] transition-colors"
+                              className="text-slate-400 group-hover/btn:text-primary transition-colors"
                             />
                           }
                         />

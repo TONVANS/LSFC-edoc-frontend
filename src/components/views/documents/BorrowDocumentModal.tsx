@@ -94,7 +94,7 @@ export default function BorrowDocumentModal({
       <div className="bg-white/70 backdrop-blur-3xl rounded-[32px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.12)] border border-white/60 relative flex flex-col">
         
         {/* Header */}
-        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66]">
+        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
           
           <button
@@ -126,16 +126,16 @@ export default function BorrowDocumentModal({
           {/* Document Preview Card */}
           {document && (
             <div className="bg-white/60 border border-white/80 rounded-2xl p-4 mb-6 shadow-xs flex items-start gap-3">
-              <div className="p-2.5 bg-[#185C4D]/10 rounded-xl text-[#185C4D]">
+              <div className="p-2.5 bg-primary/10 rounded-xl text-primary">
                 <FileText size={20} />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="text-[10px] text-[#185C4D] font-bold uppercase tracking-wider">ເອກະສານທີ່ຈະຢືມ</div>
+                <div className="text-[10px] text-primary font-bold uppercase tracking-wider">ເອກະສານທີ່ຈະຢືມ</div>
                 <div className="font-bold text-slate-700 text-sm truncate mt-0.5" title={document.title}>
                   {document.title}
                 </div>
                 <div className="flex items-center gap-4 mt-1.5 text-xs text-slate-500">
-                  <span className="bg-[#185C4D]/5 text-[#185C4D] px-2 py-0.5 rounded font-mono font-bold">No: {document.docNo}</span>
+                  <span className="bg-primary/5 text-primary px-2 py-0.5 rounded font-mono font-bold">No: {document.docNo}</span>
                   {document.folderId && (
                     <span className="flex items-center gap-1 text-slate-400">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -162,7 +162,7 @@ export default function BorrowDocumentModal({
                 className={cn(
                   "p-4 rounded-2xl border text-center transition-all duration-300 flex flex-col items-center gap-2 cursor-pointer outline-hidden",
                   borrowType === 'INTERNAL'
-                    ? "bg-[#185C4D]/10 border-[#185C4D] text-[#185C4D] shadow-md shadow-[#185C4D]/5"
+                    ? "bg-primary/10 border-primary text-primary shadow-md shadow-primary/5"
                     : "bg-white/40 border-white/60 text-slate-500 hover:bg-white/60 hover:text-slate-700"
                 )}
               >
@@ -175,7 +175,7 @@ export default function BorrowDocumentModal({
                 className={cn(
                   "p-4 rounded-2xl border text-center transition-all duration-300 flex flex-col items-center gap-2 cursor-pointer outline-hidden",
                   borrowType === 'EXTERNAL'
-                    ? "bg-[#185C4D]/10 border-[#185C4D] text-[#185C4D] shadow-md shadow-[#185C4D]/5"
+                    ? "bg-primary/10 border-primary text-primary shadow-md shadow-primary/5"
                     : "bg-white/40 border-white/60 text-slate-500 hover:bg-white/60 hover:text-slate-700"
                 )}
               >
@@ -271,7 +271,7 @@ export default function BorrowDocumentModal({
                 type="primary"
                 htmlType="submit"
                 loading={isLoading}
-                className="h-12 px-10 rounded-2xl bg-linear-to-r from-[#185C4D] to-[#206E5B] font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2 cursor-pointer text-white"
+                className="h-12 px-10 rounded-2xl bg-linear-to-r from-primary to-primary-light font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2 cursor-pointer text-white"
               >
                 ບັນທຶກການຢືມ <ArrowRight size={18} strokeWidth={2.5} />
               </Button>

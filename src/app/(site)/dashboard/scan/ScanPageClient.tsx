@@ -60,7 +60,7 @@ export default function ScanPageClient() {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
-        <Loader2 className="w-10 h-10 animate-spin text-[#185C4D]" />
+        <Loader2 className="w-10 h-10 animate-spin text-primary" />
         <p className="text-slate-500 font-bold">ກຳລັງໂຫຼດຂໍ້ມູນ...</p>
       </div>
     );

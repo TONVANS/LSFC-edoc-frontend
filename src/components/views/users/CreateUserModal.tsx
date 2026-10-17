@@ -75,7 +75,7 @@ export default function CreateUserModal({ open, onClose }: CreateUserModalProps)
           <Button onClick={onClose} disabled={loading}>
             ຍົກເລີກ
           </Button>
-          <Button type="primary" htmlType="submit" loading={loading} className="bg-[#185C4D]">
+          <Button type="primary" htmlType="submit" loading={loading} className="bg-primary">
             ສ້າງຜູ້ໃຊ້
           </Button>
         </div>

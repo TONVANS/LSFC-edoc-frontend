@@ -58,7 +58,7 @@ export default function MobileNav({ onMenuClick }: MobileNavProps) {
               <div key="center-scan" className="relative -top-6 px-2">
                 <Link
                   href={item.href || '#'}
-                  className="flex items-center justify-center w-[64px] h-[64px] rounded-full bg-linear-to-tr from-[#185C4D] to-[#398270] !text-white shadow-xl shadow-[#185C4D]/30 border-4 border-white hover:scale-105 active:scale-95 transition-all duration-300"
+                  className="flex items-center justify-center w-[64px] h-[64px] rounded-full bg-linear-to-tr from-primary to-primary-light !text-white shadow-xl shadow-primary/30 border-4 border-white hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   <Icon size={28} strokeWidth={2.5} />
                 </Link>
@@ -72,13 +72,13 @@ export default function MobileNav({ onMenuClick }: MobileNavProps) {
                 key={index}
                 onClick={item.onClick}
                 className={`flex flex-col items-center justify-center w-14 gap-1 transition-all duration-300 ${
-                  item.isActive ? '!text-[#185C4D]' : '!text-[#737373] hover:!text-[#1C1C1E]'
+                  item.isActive ? '!text-primary' : '!text-ink-muted hover:!text-ink'
                 }`}
               >
-                <div className={`p-1.5 rounded-xl transition-all duration-300 ${item.isActive ? 'bg-[#185C4D]/10' : ''}`}>
+                <div className={`p-1.5 rounded-xl transition-all duration-300 ${item.isActive ? 'bg-primary/10' : ''}`}>
                   <Icon size={22} strokeWidth={item.isActive ? 2.5 : 2} />
                 </div>
-                <span className={`text-[10px] font-bold ${item.isActive ? '!text-[#185C4D]' : 'font-medium'}`}>
+                <span className={`text-[10px] font-bold ${item.isActive ? '!text-primary' : 'font-medium'}`}>
                   {item.label}
                 </span>
               </button>
@@ -90,13 +90,13 @@ export default function MobileNav({ onMenuClick }: MobileNavProps) {
               key={index}
               href={item.href || '#'}
               className={`flex flex-col items-center justify-center w-14 gap-1 transition-all duration-300 ${
-                item.isActive ? '!text-[#185C4D]' : '!text-[#737373] hover:!text-[#1C1C1E]'
+                item.isActive ? '!text-primary' : '!text-ink-muted hover:!text-ink'
               }`}
             >
-              <div className={`p-1.5 rounded-xl transition-all duration-300 ${item.isActive ? 'bg-[#185C4D]/10' : ''}`}>
+              <div className={`p-1.5 rounded-xl transition-all duration-300 ${item.isActive ? 'bg-primary/10' : ''}`}>
                 <Icon size={22} strokeWidth={item.isActive ? 2.5 : 2} />
               </div>
-              <span className={`text-[10px] font-bold ${item.isActive ? 'text-[#185C4D]' : 'font-medium'}`}>
+              <span className={`text-[10px] font-bold ${item.isActive ? 'text-primary' : 'font-medium'}`}>
                 {item.label}
               </span>
             </Link>

@@ -68,21 +68,21 @@ export default function QRScannerView() {
   return (
     <div className="w-full max-w-3xl mx-auto flex flex-col gap-6 items-center justify-center min-h-[70vh]">
       <div className="text-center mb-4">
-        <h1 className="text-2xl font-bold text-[#1C1C1E] tracking-tight">ສະແກນ QR Code</h1>
-        <p className="text-[#737373] text-sm mt-1">ສະແກນ QR ຂອງເອກະສານ ຫຼື ແຟ້ມເອກະສານ ເພື່ອເບິ່ງລາຍລະອຽດ.</p>
+        <h1 className="text-2xl font-bold text-ink tracking-tight">ສະແກນ QR Code</h1>
+        <p className="text-ink-muted text-sm mt-1">ສະແກນ QR ຂອງເອກະສານ ຫຼື ແຟ້ມເອກະສານ ເພື່ອເບິ່ງລາຍລະອຽດ.</p>
       </div>
 
       {/* Level 1 Glass - Scanner Container */}
       <div className="w-full bg-white/40 backdrop-blur-2xl border border-white/60 p-8 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col items-center">
         
         {/* Scanner Window */}
-        <div className="relative w-full max-w-sm aspect-square bg-[#1C1C1E] rounded-3xl overflow-hidden shadow-inner mb-8 flex items-center justify-center">
+        <div className="relative w-full max-w-sm aspect-square bg-ink rounded-3xl overflow-hidden shadow-inner mb-8 flex items-center justify-center">
           
           <div id="qr-reader" className="w-full h-full object-cover" style={{ display: isScanning ? 'block' : 'none' }}></div>
           
           {isScanning ? (
-            <div className="absolute inset-0 border-4 border-[#185C4D]/50 rounded-3xl animate-pulse pointer-events-none">
-              <div className="w-full h-1 bg-[#185C4D] shadow-[0_0_15px_#185C4D] animate-[scan_2s_ease-in-out_infinite]" />
+            <div className="absolute inset-0 border-4 border-primary/50 rounded-3xl animate-pulse pointer-events-none">
+              <div className="w-full h-1 bg-primary shadow-[0_0_15px_var(--color-primary)] animate-[scan_2s_ease-in-out_infinite]" />
             </div>
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center text-white/40 gap-3 pointer-events-none z-10">
@@ -93,7 +93,7 @@ export default function QRScannerView() {
           
           {isLoading && (
             <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white gap-3 z-20">
-              <Loader2 className="w-10 h-10 animate-spin text-[#185C4D]" />
+              <Loader2 className="w-10 h-10 animate-spin text-primary" />
               <p className="font-bold text-sm">ກຳລັງຄົ້ນຫາຂໍ້ມູນ...</p>
             </div>
           )}
@@ -102,7 +102,7 @@ export default function QRScannerView() {
         <Button 
           type="primary" 
           size="large"
-          className="w-full max-w-sm h-14 text-base font-bold tracking-wide rounded-xl shadow-[0_4px_20px_rgba(24,92,77,0.35)] hover:shadow-[0_6px_28px_rgba(24,92,77,0.5)] transition-all"
+          className="w-full max-w-sm h-14 text-base font-bold tracking-wide rounded-xl shadow-primary-lg hover:shadow-primary-lg transition-all"
           onClick={() => setIsScanning(!isScanning)}
           icon={isScanning ? <FileText size={20} /> : <QrCode size={20} />}
           disabled={isLoading}
@@ -113,7 +113,7 @@ export default function QRScannerView() {
 
       {/* Manual Entry - Level 1 Glass */}
       <div className="w-full max-w-sm bg-white/40 backdrop-blur-2xl border border-white/60 p-6 rounded-[24px] shadow-sm flex flex-col items-center gap-3 mt-4">
-        <p className="text-sm font-medium text-[#737373]">ຫຼື ປ້ອນລະຫັດ QR ດ້ວຍຕົນເອງ</p>
+        <p className="text-sm font-medium text-ink-muted">ຫຼື ປ້ອນລະຫັດ QR ດ້ວຍຕົນເອງ</p>
         <div className="flex w-full gap-2">
           <input 
             type="text" 
@@ -125,7 +125,7 @@ export default function QRScannerView() {
                 handleCodeSubmit(manualCode);
               }
             }}
-            className="flex-1 bg-white/60 border border-white/80 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#185C4D]/50 transition-all text-[#1C1C1E] font-medium"
+            className="flex-1 bg-white/60 border border-white/80 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-ink font-medium"
             disabled={isLoading || isScanning}
           />
           <Button 

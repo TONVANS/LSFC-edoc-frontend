@@ -52,9 +52,9 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
 
     return {
       title: isLast ? (
-        <span className="font-bold text-[#1C1C1E] tracking-tight">{label}</span>
+        <span className="font-bold text-ink tracking-tight">{label}</span>
       ) : (
-        <Link href={href} className="text-[#737373] hover:text-[#185C4D] transition-colors font-medium">
+        <Link href={href} className="text-ink-muted hover:text-primary transition-colors font-medium">
           {label}
         </Link>
       ),
@@ -74,8 +74,8 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
     { type: 'divider' },
     {
       key: 'logout',
-      icon: <LogOut size={15} className="text-[#B83131]" />,
-      label: <span className="text-[#B83131] font-medium">Logout</span>,
+      icon: <LogOut size={15} className="text-status-danger-fg" />,
+      label: <span className="text-status-danger-fg font-medium">Logout</span>,
     },
   ];
 
@@ -88,19 +88,19 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
       <div className={`flex items-center gap-4 transition-all duration-300 ${searchOpen ? 'opacity-0 w-0 md:opacity-100 md:w-auto overflow-hidden' : 'w-full md:w-auto'}`}>
         <button
           onClick={onMobileMenuToggle}
-          className="md:hidden flex items-center justify-center w-10 h-10 rounded-[14px] bg-white/60 border border-white/80 text-[#737373] hover:text-[#185C4D] hover:bg-white/80 transition-all shrink-0 active:scale-95 shadow-sm"
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded-[14px] bg-white/60 border border-white/80 text-ink-muted hover:text-primary hover:bg-white/80 transition-all shrink-0 active:scale-95 shadow-sm"
         >
           <Menu size={20} />
         </button>
 
         <div className="min-w-0">
-          <p className="md:hidden text-[18px] font-bold text-[#1C1C1E] truncate tracking-tight">
+          <p className="md:hidden text-[18px] font-bold text-ink truncate tracking-tight">
             {currentLabel}
           </p>
           <div className="hidden md:block">
             <Breadcrumb
               items={breadcrumbItems}
-              separator={<span className="text-[#C0B8AC] font-medium px-1">/</span>}
+              separator={<span className="text-slate-300 font-medium px-1">/</span>}
               className="text-[14px]"
             />
           </div>
@@ -119,19 +119,19 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
           onClick={() => !searchOpen && setSearchOpen(true)}
           style={{ height: searchOpen ? '42px' : undefined, padding: '0 14px' }}
         >
-          <Search size={16} className={`shrink-0 transition-colors ${searchOpen ? 'text-[#185C4D]' : 'text-[#9CA3AF] m-auto md:m-0'}`} />
+          <Search size={16} className={`shrink-0 transition-colors ${searchOpen ? 'text-primary' : 'text-[#9CA3AF] m-auto md:m-0'}`} />
 
           <input
             ref={searchInputRef}
             placeholder="Search documents..."
-            className={`bg-transparent outline-none text-[14px] text-[#1C1C1E] placeholder:text-[#9CA3AF] font-medium h-full w-full transition-all duration-300 
+            className={`bg-transparent outline-none text-[14px] text-ink placeholder:text-[#9CA3AF] font-medium h-full w-full transition-all duration-300 
               ${searchOpen ? 'opacity-100 ml-2.5' : 'opacity-0 md:opacity-100 md:ml-2.5 w-0 md:w-full'}
             `}
           />
 
           {searchOpen && (
             <button
-              className="md:hidden ml-2 text-[#9CA3AF] hover:text-[#737373] p-1 bg-gray-100/50 rounded-full"
+              className="md:hidden ml-2 text-[#9CA3AF] hover:text-ink-muted p-1 bg-gray-100/50 rounded-full"
               onClick={(e) => { e.stopPropagation(); setSearchOpen(false); }}
             >
               <X size={16} />
@@ -142,13 +142,13 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
         {/* Action Icons */}
         <div className={`flex items-center gap-2 transition-opacity duration-300 ${searchOpen ? 'hidden md:flex' : 'flex'}`}>
           <Tooltip title="Notifications" placement="bottom">
-            <button className="relative flex items-center justify-center w-10 h-10 rounded-[14px] bg-white/60 border border-white/80 text-[#737373] hover:text-[#185C4D] hover:bg-white/80 hover:-translate-y-0.5 transition-all shadow-sm active:scale-95">
+            <button className="relative flex items-center justify-center w-10 h-10 rounded-[14px] bg-white/60 border border-white/80 text-ink-muted hover:text-primary hover:bg-white/80 hover:-translate-y-0.5 transition-all shadow-sm active:scale-95">
               <Bell size={18} />
-              <span className="absolute rounded-full bg-[#B83131] border-2 border-white" style={{ width: 10, height: 10, top: 8, right: 8 }}></span>
+              <span className="absolute rounded-full bg-status-danger-fg border-2 border-white" style={{ width: 10, height: 10, top: 8, right: 8 }}></span>
             </button>
           </Tooltip>
 
-          <div className="hidden md:block w-px h-6 mx-2 bg-linear-to-b from-transparent via-[#C0B8AC]/50 to-transparent" />
+          <div className="hidden md:block w-px h-6 mx-2 bg-linear-to-b from-transparent via-slate-300/50 to-transparent" />
 
           {/* User Dropdown */}
           <Dropdown menu={{ items: userMenu, onClick: handleMenuClick }} placement="bottomRight" trigger={['click']}>
@@ -160,10 +160,10 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
                 AU
               </div>
               <div className="hidden md:flex flex-col leading-tight">
-                <span className="text-[13px] font-bold text-[#1C1C1E]">
+                <span className="text-[13px] font-bold text-ink">
                   {user ? `${user.firstNameLa} ${user.lastNameLa}` : 'Admin User'}
                 </span>
-                <span className="text-[11px] font-medium text-[#737373]">{user?.empCode ?? 'admin'}</span>
+                <span className="text-[11px] font-medium text-ink-muted">{user?.empCode ?? 'admin'}</span>
               </div>
             </div>
           </Dropdown>

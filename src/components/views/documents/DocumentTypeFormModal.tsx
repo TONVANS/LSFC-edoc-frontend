@@ -65,7 +65,7 @@ export default function DocumentTypeFormModal({
   };
 
   const inputCls =
-    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-[#185C4D]/50 focus:bg-white focus:border-[#185C4D] focus:shadow-[0_0_0_4px_rgba(24,92,77,0.1)] text-slate-800 font-medium px-5 h-12';
+    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-primary/50 focus:bg-white focus:border-primary focus:shadow-primary-sm text-slate-800 font-medium px-5 h-12';
 
   return (
     <Modal
@@ -88,7 +88,7 @@ export default function DocumentTypeFormModal({
       <div className="bg-white/70 backdrop-blur-3xl rounded-[32px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.12)] border border-white/60 relative flex flex-col">
         
         {/* ══ HEADER ══════════════════════════════════════════ */}
-        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66]">
+        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-pulse" />
 
@@ -155,7 +155,7 @@ export default function DocumentTypeFormModal({
                 type="primary"
                 htmlType="submit"
                 loading={isLoading}
-                className="h-12 px-10 rounded-2xl bg-linear-to-r from-[#185C4D] to-[#206E5B] font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2"
+                className="h-12 px-10 rounded-2xl bg-linear-to-r from-primary to-primary-light font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2"
               >
                 ບັນທຶກຂໍ້ມູນ <ArrowRight size={18} strokeWidth={2.5} />
               </Button>

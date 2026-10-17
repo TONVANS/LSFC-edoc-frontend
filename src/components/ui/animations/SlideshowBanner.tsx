@@ -115,7 +115,7 @@ export default function SlideshowBanner({
               <>
                 <div className="flex items-start gap-4 max-w-2xl">
                   {currentSlide.icon && (
-                    <div className="w-12 h-12 rounded-2xl bg-[#185C4D]/10 text-[#185C4D] flex items-center justify-center shrink-0 shadow-inner">
+                    <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0 shadow-inner">
                       {currentSlide.icon}
                     </div>
                   )}
@@ -123,17 +123,17 @@ export default function SlideshowBanner({
                     {currentSlide.badge && (
                       <span
                         className={`inline-block self-start text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
-                          currentSlide.badgeBg || 'bg-[#185C4D]/15 text-[#185C4D]'
+                          currentSlide.badgeBg || 'bg-primary/15 text-primary'
                         }`}
                       >
                         {currentSlide.badge}
                       </span>
                     )}
-                    <h3 className="text-lg sm:text-xl font-bold text-[#1C1C1E] tracking-tight">
+                    <h3 className="text-lg sm:text-xl font-bold text-ink tracking-tight">
                       {currentSlide.title}
                     </h3>
                     {currentSlide.subtitle && (
-                      <p className="text-xs sm:text-sm text-[#737373] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                         {currentSlide.subtitle}
                       </p>
                     )}
@@ -143,7 +143,7 @@ export default function SlideshowBanner({
                 {currentSlide.onAction && currentSlide.actionText && (
                   <button
                     onClick={currentSlide.onAction}
-                    className="cursor-pointer font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl bg-[#185C4D] text-white hover:bg-[#124539] transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-[#185C4D]/20 self-end sm:self-center"
+                    className="cursor-pointer font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl bg-primary text-white hover:bg-primary-dark transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/20 self-end sm:self-center"
                   >
                     {currentSlide.actionText}
                   </button>
@@ -165,7 +165,7 @@ export default function SlideshowBanner({
                 aria-label={`Go to slide ${index + 1}`}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                   index === activeIndex
-                    ? 'w-6 bg-[#185C4D]'
+                    ? 'w-6 bg-primary'
                     : 'w-2 bg-slate-300 hover:bg-slate-400'
                 }`}
               />

@@ -122,7 +122,7 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
         mask={{ closable: true }}
       >
         <div className="flex flex-col items-center text-center pt-4 pb-2">
-          <div className="w-16 h-16 bg-[#E1F2E8] text-[#1A7A44] rounded-full flex items-center justify-center mb-4">
+          <div className="w-16 h-16 bg-status-success-bg text-status-success-fg rounded-full flex items-center justify-center mb-4">
             <CheckCircle size={32} />
           </div>
           <h2 className="text-xl font-bold text-slate-800 mb-2">ຢືນຢັນອະນຸມັດຜູ້ໃຊ້?</h2>
@@ -138,10 +138,10 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
                 value={selectedRole}
                 onChange={setSelectedRole}
                 options={[
-                  { value: 'SUPER_ADMIN', label: <div className="flex items-center gap-2"><Shield size={14} className="text-[#B83131]"/> Super Admin</div> },
+                  { value: 'SUPER_ADMIN', label: <div className="flex items-center gap-2"><Shield size={14} className="text-status-danger-fg"/> Super Admin</div> },
                   { value: 'HQ_ADMIN', label: <div className="flex items-center gap-2"><UserCog size={14} className="text-[#3B82F6]"/> HQ Admin</div> },
                   { value: 'BRANCH_ADMIN', label: <div className="flex items-center gap-2"><UserCog size={14} className="text-[#10B981]"/> Branch Admin</div> },
-                  { value: 'USER', label: <div className="flex items-center gap-2"><UserCog size={14} className="text-[#737373]"/> User</div> },
+                  { value: 'USER', label: <div className="flex items-center gap-2"><UserCog size={14} className="text-ink-muted"/> User</div> },
                 ]}
               />
             </div>
@@ -182,7 +182,7 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
             <Button className="flex-1 h-11 rounded-xl text-slate-500 bg-slate-50 border-slate-200 hover:bg-slate-100" onClick={onClose}>
               ຍົກເລີກ
             </Button>
-            <Button type="primary" className="flex-1 h-11 rounded-xl bg-[#1A7A44] hover:bg-[#125a31] border-none" onClick={handleApprove} loading={loading}>
+            <Button type="primary" className="flex-1 h-11 rounded-xl bg-status-success-fg hover:bg-[#125a31] border-none" onClick={handleApprove} loading={loading}>
               ຢືນຢັນອະນຸມັດ
             </Button>
           </div>
@@ -194,7 +194,7 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
         open={action === 'updateRole'}
         onCancel={onClose}
         title={
-          <div className="flex items-center gap-2 text-lg font-bold text-[#185C4D]">
+          <div className="flex items-center gap-2 text-lg font-bold text-primary">
             <Edit size={20} />
             <span>ປ່ຽນສິດທິຜູ້ໃຊ້</span>
           </div>
@@ -207,7 +207,7 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
       >
         <div className="py-4">
           <div className="mb-6 p-4 bg-slate-50 rounded-xl border border-slate-100 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#185C4D] font-bold shadow-sm border border-slate-100">
+            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary font-bold shadow-sm border border-slate-100">
               {user.firstNameLa?.charAt(0) || 'U'}
             </div>
             <div>
@@ -223,10 +223,10 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
               value={selectedRole}
               onChange={setSelectedRole}
               options={[
-                { value: 'SUPER_ADMIN', label: <div className="flex items-center gap-2"><Shield size={14} className="text-[#B83131]"/> Super Admin</div> },
+                { value: 'SUPER_ADMIN', label: <div className="flex items-center gap-2"><Shield size={14} className="text-status-danger-fg"/> Super Admin</div> },
                 { value: 'HQ_ADMIN', label: <div className="flex items-center gap-2"><UserCog size={14} className="text-[#3B82F6]"/> HQ Admin</div> },
                 { value: 'BRANCH_ADMIN', label: <div className="flex items-center gap-2"><UserCog size={14} className="text-[#10B981]"/> Branch Admin</div> },
-                { value: 'USER', label: <div className="flex items-center gap-2"><UserCog size={14} className="text-[#737373]"/> User</div> },
+                { value: 'USER', label: <div className="flex items-center gap-2"><UserCog size={14} className="text-ink-muted"/> User</div> },
               ]}
             />
           </div>
@@ -235,7 +235,7 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
             <Button className="h-10 px-6 rounded-xl text-slate-500 bg-slate-50 border-slate-200 hover:bg-slate-100" onClick={onClose}>
               ຍົກເລີກ
             </Button>
-            <Button type="primary" className="h-10 px-6 rounded-xl bg-[#185C4D] hover:bg-[#114237] border-none shadow-soft" onClick={handleUpdateRole} loading={loading}>
+            <Button type="primary" className="h-10 px-6 rounded-xl bg-primary hover:bg-[#114237] border-none shadow-soft" onClick={handleUpdateRole} loading={loading}>
               ບັນທຶກການປ່ຽນແປງ
             </Button>
           </div>

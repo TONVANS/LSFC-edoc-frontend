@@ -60,7 +60,7 @@ export default function FolderDetailModal({
       <div className="bg-white/75 backdrop-blur-3xl rounded-[32px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.12)] border border-white/60 relative flex flex-col max-h-[90vh]">
         
         {/* ══ HEADER ══════════════════════════════════════════ */}
-        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66] shrink-0">
+        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light shrink-0">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
           
           <button
@@ -93,7 +93,7 @@ export default function FolderDetailModal({
             {/* Left Column: Metadata details (2 cols) */}
             <div className="md:col-span-2 space-y-6">
               <div>
-                <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[14px] mb-3 border-b border-slate-100 pb-1.5">
+                <h3 className="flex items-center gap-2 text-primary font-bold text-[14px] mb-3 border-b border-slate-100 pb-1.5">
                   <Info size={15} /> ລາຍລະອຽດແຟ້ມເອກະສານ
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
@@ -126,20 +126,20 @@ export default function FolderDetailModal({
               </div>
 
               <div>
-                <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[14px] mb-3 border-b border-slate-100 pb-1.5">
+                <h3 className="flex items-center gap-2 text-primary font-bold text-[14px] mb-3 border-b border-slate-100 pb-1.5">
                   <MapPin size={15} /> ບ່ອນຈັດເກັບ
                 </h3>
                 <div className="grid grid-cols-1 gap-4">
                   <div>
                     <span className="text-[11px] font-bold text-slate-400 block uppercase">ສະຖານທີ່ຈັດເກັບ (ສາງ/ຕູ້/ຊັ້ນ)</span>
                     <span className="text-slate-700 font-bold text-[14px] flex items-center gap-1.5 mt-1">
-                      <MapPin size={14} className="text-[#185C4D]" /> {storageLocation}
+                      <MapPin size={14} className="text-primary" /> {storageLocation}
                     </span>
                   </div>
                   <div>
                     <span className="text-[11px] font-bold text-slate-400 block uppercase">ລະຫັດອ້າງອີງ (Code Ref)</span>
                     <span className="text-slate-700 font-bold text-[14px] flex items-center gap-1.5 mt-1">
-                      <AlignLeft size={14} className="text-[#185C4D]" /> {folder.locationRef || '-'}
+                      <AlignLeft size={14} className="text-primary" /> {folder.locationRef || '-'}
                     </span>
                   </div>
                 </div>
@@ -181,14 +181,14 @@ export default function FolderDetailModal({
                   router.push(`/dashboard/folder/${folder.id}`);
                   onClose();
               }}
-              className="h-11 px-6 rounded-2xl font-bold border-slate-200 text-slate-600 hover:text-[#185C4D] hover:border-[#185C4D] flex items-center gap-2"
+              className="h-11 px-6 rounded-2xl font-bold border-slate-200 text-slate-600 hover:text-primary hover:border-primary flex items-center gap-2"
             >
               ເຂົ້າເບິ່ງເອກະສານໃນແຟ້ມ <ArrowRight size={16} />
             </Button>
             <Button 
               type="primary" 
               onClick={onClose} 
-              className="h-11 px-8 rounded-2xl bg-linear-to-r from-[#185C4D] to-[#206E5B] border-none font-bold text-white shadow-md hover:shadow-lg transition-all cursor-pointer"
+              className="h-11 px-8 rounded-2xl bg-linear-to-r from-primary to-primary-light border-none font-bold text-white shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               ປິດໜ້າຕ່າງ
             </Button>

@@ -13,7 +13,7 @@ export default function PrintQRButton({ onClick, disabled }: PrintQRButtonProps)
       icon={<Printer size={16} />}
       onClick={onClick}
       disabled={disabled}
-      className="bg-[#185C4D] hover:bg-[#14483C]"
+      className="bg-primary hover:bg-[#14483C]"
     >
       Print QR Code
     </Button>

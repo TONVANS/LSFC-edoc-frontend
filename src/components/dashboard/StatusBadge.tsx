@@ -1,9 +1,9 @@
 import { StatusType } from '@/types/dashboard';
 
 const cls: Record<StatusType, string> = {
-  success: 'bg-[#E1F2E8] text-[#1A7A44] border-[#BEE4CE]',
-  warning: 'bg-[#FDF0D5] text-[#9B7016] border-[#FBE1A9]',
-  danger:  'bg-[#FCE4E4] text-[#B83131] border-[#F8CACA]',
+  success: 'bg-status-success-bg text-status-success-fg border-status-success-border',
+  warning: 'bg-status-warning-bg text-status-warning-fg border-status-warning-border',
+  danger:  'bg-status-danger-bg text-status-danger-fg border-status-danger-border',
 };
 
 export default function StatusBadge({

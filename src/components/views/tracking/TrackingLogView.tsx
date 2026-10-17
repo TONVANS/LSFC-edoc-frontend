@@ -199,14 +199,14 @@ export default function TrackingLogView() {
       {modalContextHolder}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#1C1C1E] tracking-tight">ຕິດຕາມປະຫວັດການຢືມເອກະສານ</h1>
-          <p className="text-[#737373] text-sm mt-1">ຕິດຕາມ, ຈັດການການເຄື່ອນໄຫວ, ການຢືມ, ແລະ ການສົ່ງຄືນເອກະສານ.</p>
+          <h1 className="text-2xl font-bold text-ink tracking-tight">ຕິດຕາມປະຫວັດການຢືມເອກະສານ</h1>
+          <p className="text-ink-muted text-sm mt-1">ຕິດຕາມ, ຈັດການການເຄື່ອນໄຫວ, ການຢືມ, ແລະ ການສົ່ງຄືນເອກະສານ.</p>
         </div>
         <Button 
           type="primary" 
           icon={<ScanLine size={16} />} 
           onClick={() => router.push('/dashboard/scan')}
-          className="bg-[#185C4D] border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer font-bold px-5 h-10 rounded-xl"
+          className="bg-primary border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer font-bold px-5 h-10 rounded-xl"
         >
           ສະແກນ QR ຕິດຕາມ
         </Button>
@@ -217,7 +217,7 @@ export default function TrackingLogView() {
         <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-center w-full">
           <Input 
             placeholder="ຄົ້ນຫາລະຫັດເອກະສານ, ຜູ້ຢືມ..." 
-            prefix={<Search size={16} className="text-[#737373]" />}
+            prefix={<Search size={16} className="text-ink-muted" />}
             className="w-full sm:max-w-xs rounded-xl bg-white/70 hover:bg-white focus:bg-white border-white/80 transition-all duration-300 [&>input]:h-[38px]"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -290,7 +290,7 @@ export default function TrackingLogView() {
           {/* Rows Layer 2 Glass */}
           {isLoading ? (
             <div className="flex flex-col justify-center items-center py-24 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] animate-pulse">
-              <div className="w-12 h-12 rounded-full border-4 border-[#185C4D]/20 border-t-[#185C4D] animate-spin mb-4"></div>
+              <div className="w-12 h-12 rounded-full border-4 border-primary/20 border-t-primary animate-spin mb-4"></div>
               <span className="text-slate-500 font-bold tracking-wide">ກຳລັງໂຫຼດຂໍ້ມູນ...</span>
             </div>
           ) : filteredLogs.length === 0 ? (
@@ -335,8 +335,8 @@ export default function TrackingLogView() {
                     {/* Header for mobile: Title & Status */}
                     <div className="xl:col-span-3 flex justify-between items-start gap-4">
                       <div className="flex flex-col">
-                        <span className="font-bold xl:font-semibold text-[#1C1C1E] text-base xl:text-sm line-clamp-2 transition-colors group-hover:text-[#185C4D]">{docTitle}</span>
-                        <span className="text-xs text-[#737373] mt-0.5">{docNo}</span>
+                        <span className="font-bold xl:font-semibold text-ink text-base xl:text-sm line-clamp-2 transition-colors group-hover:text-primary">{docTitle}</span>
+                        <span className="text-xs text-ink-muted mt-0.5">{docNo}</span>
                       </div>
                       <div className="xl:hidden shrink-0 mt-0.5">
                         <StatusBadge status={isReturned ? 'success' : isOverdue ? 'danger' : 'warning'}>
@@ -349,7 +349,7 @@ export default function TrackingLogView() {
                     <div className="w-full h-px bg-linear-to-r from-gray-200/40 via-gray-200 to-gray-200/40 xl:hidden my-1"></div>
 
                     {/* Borrower */}
-                    <div className="xl:col-span-2 flex flex-col justify-center gap-0.5 text-sm text-[#1C1C1E] font-medium">
+                    <div className="xl:col-span-2 flex flex-col justify-center gap-0.5 text-sm text-ink font-medium">
                       <div className="xl:hidden text-[10px] text-gray-400 uppercase tracking-wider font-bold mb-1 flex items-center gap-1"><User size={12}/> ຜູ້ຢືມ</div>
                       <span className="font-semibold text-slate-800">{log.borrower}</span>
                       {log.phone && (
@@ -369,19 +369,19 @@ export default function TrackingLogView() {
                     {/* Division/Purpose */}
                     <div className="xl:col-span-2 flex flex-col">
                       <div className="xl:hidden text-[10px] text-gray-400 uppercase tracking-wider font-bold mt-1 xl:mt-0 mb-1 flex items-center gap-1"><MapPin size={12}/> ພາກສ່ວນນຳໃຊ້</div>
-                      <span className="text-sm text-[#1C1C1E] font-medium xl:font-normal">
+                      <span className="text-sm text-ink font-medium xl:font-normal">
                         {departmentDropdown.find(d => d.id === log.toDivision?.departmentId)?.name 
                           ? `${departmentDropdown.find(d => d.id === log.toDivision?.departmentId)?.name} - ` 
                           : ''}
                         {log.toDivision?.name || log.toLocation || '—'}
                       </span>
-                      <span className="text-xs text-[#737373] truncate" title={log.purpose || ''}>{log.purpose || '—'}</span>
+                      <span className="text-xs text-ink-muted truncate" title={log.purpose || ''}>{log.purpose || '—'}</span>
                     </div>
 
                     {/* Date */}
                     <div className="xl:col-span-2 flex flex-col">
                       <div className="xl:hidden text-[10px] text-gray-400 uppercase tracking-wider font-bold mt-1 xl:mt-0 mb-1 flex items-center gap-1"><Calendar size={12}/> ເວລາ</div>
-                      <span className="text-sm text-[#1C1C1E] flex items-center gap-1.5"><ArrowRightLeft size={14} className="text-[#185C4D]" /> {dateBorrowed}</span>
+                      <span className="text-sm text-ink flex items-center gap-1.5"><ArrowRightLeft size={14} className="text-primary" /> {dateBorrowed}</span>
                       {log.dueDate && (
                         <span className={cn(
                           "text-xs flex items-center gap-1 mt-1 font-semibold px-2 py-0.5 rounded w-max",
@@ -396,7 +396,7 @@ export default function TrackingLogView() {
                         </span>
                       )}
                       {isReturned && (
-                        <span className="text-xs text-[#1A7A44] flex items-center gap-1.5 mt-1 font-medium bg-[#1A7A44]/5 w-max px-2 py-0.5 rounded"><Clock size={12} className="text-[#1A7A44]"/> ສົ່ງຄືນ: {dateReturned}</span>
+                        <span className="text-xs text-status-success-fg flex items-center gap-1.5 mt-1 font-medium bg-status-success-fg/5 w-max px-2 py-0.5 rounded"><Clock size={12} className="text-status-success-fg"/> ສົ່ງຄືນ: {dateReturned}</span>
                       )}
                     </div>
 
@@ -418,7 +418,7 @@ export default function TrackingLogView() {
                             setSelectedLog(log as any);
                             setIsModalVisible(true);
                           }}
-                          className="text-slate-500 hover:text-[#185C4D] hover:bg-[#185C4D]/10 rounded-lg flex items-center justify-center w-8 h-8 transition-colors cursor-pointer"
+                          className="text-slate-500 hover:text-primary hover:bg-primary/10 rounded-lg flex items-center justify-center w-8 h-8 transition-colors cursor-pointer"
                         />
                       </Tooltip>
                       
@@ -443,8 +443,8 @@ export default function TrackingLogView() {
                               content: 'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການໝາຍເອກະສານນີ້ວ່າສົ່ງຄືນແລ້ວ?',
                               okText: 'ຢືນຢັນ',
                               cancelText: 'ຍົກເລີກ',
-                              okButtonProps: { className: 'bg-[#185C4D] hover:!bg-[#14493d] border-none text-white shadow-none' },
-                              cancelButtonProps: { className: 'hover:!text-[#185C4D] hover:!border-[#185C4D] shadow-none' },
+                              okButtonProps: { className: 'bg-primary hover:!bg-primary-dark border-none text-white shadow-none' },
+                              cancelButtonProps: { className: 'hover:!text-primary hover:!border-primary shadow-none' },
                               onOk: () => handleReturn(log.id),
                               centered: true,
                               mask: { closable: true },
@@ -453,12 +453,12 @@ export default function TrackingLogView() {
                           size="small" 
                           type="primary" 
                           ghost 
-                          className="border-[#185C4D] text-[#185C4D] hover:bg-[#185C4D] hover:text-white! text-xs font-semibold rounded-lg shadow-none px-3 py-1.5 h-auto transition-all duration-300"
+                          className="border-primary text-primary hover:bg-primary hover:text-white! text-xs font-semibold rounded-lg shadow-none px-3 py-1.5 h-auto transition-all duration-300"
                         >
                           ໝາຍວ່າສົ່ງຄືນ
                         </Button>
                       ) : (
-                        <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-[#1A7A44]/10 rounded-lg text-[#1A7A44] text-xs font-semibold">
+                        <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 bg-status-success-fg/10 rounded-lg text-status-success-fg text-xs font-semibold">
                           <CheckCircle2 size={14} /> ສຳເລັດ
                         </div>
                       )}
@@ -522,7 +522,7 @@ export default function TrackingLogView() {
                   ? "from-emerald-700 via-emerald-600 to-teal-700" 
                   : isOverdue 
                     ? "from-rose-700 via-rose-600 to-red-700 animate-pulse"
-                    : "from-[#185C4D] via-[#1c6958] to-[#257c66]"
+                    : "from-primary via-primary-hover to-primary-light"
               )}>
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
                 
@@ -555,7 +555,7 @@ export default function TrackingLogView() {
                 
                 {/* Document Section */}
                 <div className="bg-white/60 border border-white/80 rounded-2xl p-4 shadow-xs">
-                  <h3 className="text-[10px] text-[#185C4D] font-black uppercase tracking-wider mb-2">ຂໍ້ມູນເອກະສານ/ແຟ້ມ</h3>
+                  <h3 className="text-[10px] text-primary font-black uppercase tracking-wider mb-2">ຂໍ້ມູນເອກະສານ/ແຟ້ມ</h3>
                   <div className="flex flex-col gap-3">
                     {selectedLog.items && selectedLog.items.length > 0 ? (
                       selectedLog.items.map((item, idx) => (
@@ -581,7 +581,7 @@ export default function TrackingLogView() {
                                     type="dashed" 
                                     icon={<Eye size={14} />} 
                                     onClick={() => handleViewFolderDocuments(item.folderId as string, item.folder?.name as string)}
-                                    className="text-xs text-[#185C4D] border-[#185C4D]/30 hover:border-[#185C4D] hover:text-[#185C4D]"
+                                    className="text-xs text-primary border-primary/30 hover:border-primary hover:text-primary"
                                   >
                                     ເບິ່ງເອກະສານໃນແຟ້ມນີ້
                                   </Button>
@@ -591,7 +591,7 @@ export default function TrackingLogView() {
                             {item.document?.attachments && item.document.attachments.length > 0 && (
                               <div className="mt-2.5 flex flex-col gap-1.5 border-t border-slate-100 pt-2.5">
                                 {item.document.attachments.map((att: any) => (
-                                  <div key={att.id} className="flex items-center justify-between bg-white/60 p-2 rounded-lg text-xs text-slate-600 border border-slate-100 hover:border-[#185C4D]/30 transition-colors">
+                                  <div key={att.id} className="flex items-center justify-between bg-white/60 p-2 rounded-lg text-xs text-slate-600 border border-slate-100 hover:border-primary/30 transition-colors">
                                     <span className="truncate flex-1 max-w-[200px] font-medium" title={att.fileName}>{att.fileName}</span>
                                     <Button 
                                       size="small" 
@@ -599,7 +599,7 @@ export default function TrackingLogView() {
                                       ghost 
                                       loading={loadingViewId === att.id}
                                       onClick={() => handleViewFile(att.id)}
-                                      className="text-[10px] h-6 px-2.5 rounded-md border-[#185C4D]/50 text-[#185C4D] hover:bg-[#185C4D] hover:text-white cursor-pointer"
+                                      className="text-[10px] h-6 px-2.5 rounded-md border-primary/50 text-primary hover:bg-primary hover:text-white cursor-pointer"
                                     >
                                       ເບິ່ງໄຟລ໌
                                     </Button>
@@ -626,7 +626,7 @@ export default function TrackingLogView() {
 
                 {/* Borrower Section */}
                 <div className="bg-white/60 border border-white/80 rounded-2xl p-4 shadow-xs space-y-3">
-                  <h3 className="text-[10px] text-[#185C4D] font-black uppercase tracking-wider">ຂໍ້ມູນຜູ້ຢືມ & ພາກສ່ວນ</h3>
+                  <h3 className="text-[10px] text-primary font-black uppercase tracking-wider">ຂໍ້ມູນຜູ້ຢືມ & ພາກສ່ວນ</h3>
                   <div className="grid grid-cols-2 gap-4 text-xs">
                     <div>
                       <span className="text-slate-400 block mb-0.5">ຜູ້ຢືມ:</span>
@@ -675,7 +675,7 @@ export default function TrackingLogView() {
 
                 {/* Timeline Section */}
                 <div className="bg-white/60 border border-white/80 rounded-2xl p-5 shadow-xs">
-                  <h3 className="text-[10px] text-[#185C4D] font-black uppercase tracking-wider mb-4">ຕິດຕາມສະຖານະການຢືມ</h3>
+                  <h3 className="text-[10px] text-primary font-black uppercase tracking-wider mb-4">ຕິດຕາມສະຖານະການຢືມ</h3>
                   <div className="relative pl-6 space-y-6 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
                     {/* Step 1: Borrowed */}
                     <div className="relative flex gap-3">
@@ -748,14 +748,14 @@ export default function TrackingLogView() {
                           content: 'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການໝາຍເອກະສານນີ້ວ່າສົ່ງຄືນແລ້ວ?',
                           okText: 'ຢືນຢັນ',
                           cancelText: 'ຍົກເລີກ',
-                          okButtonProps: { className: 'bg-[#185C4D] hover:!bg-[#14493d] border-none text-white shadow-none' },
-                          cancelButtonProps: { className: 'hover:!text-[#185C4D] hover:!border-[#185C4D] shadow-none' },
+                          okButtonProps: { className: 'bg-primary hover:!bg-primary-dark border-none text-white shadow-none' },
+                          cancelButtonProps: { className: 'hover:!text-primary hover:!border-primary shadow-none' },
                           onOk: () => handleReturn(selectedLog.id),
                           centered: true,
                           mask: { closable: true },
                         });
                       }}
-                      className="h-11 px-6 rounded-xl bg-linear-to-r from-[#185C4D] to-[#206E5B] font-black shadow-md hover:shadow-lg transition-all border-none text-white flex items-center gap-2 cursor-pointer"
+                      className="h-11 px-6 rounded-xl bg-linear-to-r from-primary to-primary-light font-black shadow-md hover:shadow-lg transition-all border-none text-white flex items-center gap-2 cursor-pointer"
                     >
                       ໝາຍວ່າສົ່ງຄືນແລ້ວ <CheckCircle2 size={16} />
                     </Button>
@@ -782,7 +782,7 @@ export default function TrackingLogView() {
         <div className="bg-white/80 backdrop-blur-3xl rounded-[32px] p-8 border border-white/60 shadow-glass flex flex-col items-center justify-center text-center">
           <div className="flex justify-between items-center w-full mb-4">
             <span className="text-slate-700 font-bold text-base flex items-center gap-1.5">
-              <QrCode size={18} className="text-[#185C4D]" /> QR Code ຕິດຕາມ
+              <QrCode size={18} className="text-primary" /> QR Code ຕິດຕາມ
             </span>
             <button 
               onClick={() => setIsQrModalOpen(false)} 
@@ -816,7 +816,7 @@ export default function TrackingLogView() {
             type="primary" 
             icon={<Download size={16} />} 
             onClick={downloadQRCode}
-            className="mt-5 bg-[#185C4D] border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer w-full rounded-xl h-11 font-bold"
+            className="mt-5 bg-primary border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer w-full rounded-xl h-11 font-bold"
           >
             ດາວໂຫຼດ QR Code
           </Button>
@@ -826,8 +826,8 @@ export default function TrackingLogView() {
       <Modal
         title={
           <div className="flex items-center gap-2">
-            <BookOpen className="text-[#185C4D]" size={20} />
-            <span className="text-[#185C4D] font-bold">ເອກະສານໃນແຟ້ມ: {selectedFolderName}</span>
+            <BookOpen className="text-primary" size={20} />
+            <span className="text-primary font-bold">ເອກະສານໃນແຟ້ມ: {selectedFolderName}</span>
           </div>
         }
         open={isFolderModalOpen}
@@ -850,8 +850,8 @@ export default function TrackingLogView() {
         ) : folderDocs.length > 0 ? (
           <div className="max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar flex flex-col gap-3">
             {folderDocs.map((doc: any, index: number) => (
-              <div key={doc.id || index} className="flex items-start gap-3 border border-slate-100 bg-white hover:border-[#185C4D]/30 transition-colors rounded-xl p-3 shadow-sm">
-                <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center text-[#185C4D] shrink-0">
+              <div key={doc.id || index} className="flex items-start gap-3 border border-slate-100 bg-white hover:border-primary/30 transition-colors rounded-xl p-3 shadow-sm">
+                <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center text-primary shrink-0">
                   <FileText size={20} />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -864,7 +864,7 @@ export default function TrackingLogView() {
                   {doc.attachments && doc.attachments.length > 0 && (
                     <div className="mt-2.5 flex flex-col gap-1.5 border-t border-slate-100 pt-2.5">
                       {doc.attachments.map((att: any) => (
-                        <div key={att.id} className="flex items-center justify-between bg-slate-50 p-2 rounded-lg text-xs text-slate-600 border border-slate-100 hover:border-[#185C4D]/30 transition-colors">
+                        <div key={att.id} className="flex items-center justify-between bg-slate-50 p-2 rounded-lg text-xs text-slate-600 border border-slate-100 hover:border-primary/30 transition-colors">
                           <span className="truncate flex-1 max-w-[200px] font-medium" title={att.fileName}>{att.fileName}</span>
                           <Button 
                             size="small" 
@@ -872,7 +872,7 @@ export default function TrackingLogView() {
                             ghost 
                             loading={loadingViewId === att.id}
                             onClick={() => handleViewFile(att.id)}
-                            className="text-[10px] h-6 px-2.5 rounded-md border-[#185C4D]/50 text-[#185C4D] hover:bg-[#185C4D] hover:text-white cursor-pointer"
+                            className="text-[10px] h-6 px-2.5 rounded-md border-primary/50 text-primary hover:bg-primary hover:text-white cursor-pointer"
                           >
                             ເບິ່ງໄຟລ໌
                           </Button>

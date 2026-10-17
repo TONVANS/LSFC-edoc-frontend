@@ -119,7 +119,7 @@ export default function TrackingDetailView() {
             ? "from-emerald-700 via-emerald-600 to-teal-700"
             : isOverdue
               ? "from-rose-700 via-rose-600 to-red-700 animate-pulse"
-              : "from-[#185C4D] via-[#1c6958] to-[#257c66]"
+              : "from-primary via-primary-hover to-primary-light"
         )}>
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
 
@@ -147,7 +147,7 @@ export default function TrackingDetailView() {
             <div className="lg:col-span-2 space-y-6">
               {/* Borrower Section */}
               <div className="bg-white/60 border border-white/80 rounded-2xl p-5 shadow-sm space-y-4">
-                <h3 className="text-[11px] text-[#185C4D] font-black uppercase tracking-wider flex items-center gap-1.5 border-b border-emerald-50 pb-2">
+                <h3 className="text-[11px] text-primary font-black uppercase tracking-wider flex items-center gap-1.5 border-b border-emerald-50 pb-2">
                   <User size={14} /> ຂໍ້ມູນຜູ້ຢືມ & ພາກສ່ວນ
                 </h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">
@@ -198,15 +198,15 @@ export default function TrackingDetailView() {
 
               {/* Items Section */}
               <div className="bg-white/60 border border-white/80 rounded-2xl p-5 shadow-sm space-y-4">
-                <h3 className="text-[11px] text-[#185C4D] font-black uppercase tracking-wider flex items-center gap-1.5 border-b border-emerald-50 pb-2">
+                <h3 className="text-[11px] text-primary font-black uppercase tracking-wider flex items-center gap-1.5 border-b border-emerald-50 pb-2">
                   <FileText size={14} /> ລາຍການເອກະສານ/ແຟ້ມ
                 </h3>
                 <div className="flex flex-col gap-3">
                   {log.items && log.items.length > 0 ? (
                     log.items.map((item, idx) => (
-                      <div key={item.id || idx} className="flex flex-col gap-2 p-4 bg-white/50 rounded-xl border border-slate-100 shadow-sm transition-hover hover:border-[#185C4D]/30">
+                      <div key={item.id || idx} className="flex flex-col gap-2 p-4 bg-white/50 rounded-xl border border-slate-100 shadow-sm transition-hover hover:border-primary/30">
                         <div className="flex items-start gap-3">
-                          <div className="p-2 bg-emerald-50 rounded-lg text-[#185C4D] shrink-0">
+                          <div className="p-2 bg-emerald-50 rounded-lg text-primary shrink-0">
                             {item.documentId ? <FileText size={18} /> : <BookOpen size={18} />}
                           </div>
                           <div className="min-w-0 flex-1">
@@ -226,7 +226,7 @@ export default function TrackingDetailView() {
                                     type="dashed" 
                                     icon={<Eye size={14} />} 
                                     onClick={() => handleViewFolderDocuments(item.folderId as string, item.folder?.name as string)}
-                                    className="text-xs text-[#185C4D] border-[#185C4D]/30 hover:border-[#185C4D] hover:text-[#185C4D]"
+                                    className="text-xs text-primary border-primary/30 hover:border-primary hover:text-primary"
                                   >
                                     ເບິ່ງເອກະສານໃນແຟ້ມນີ້
                                   </Button>
@@ -268,7 +268,7 @@ export default function TrackingDetailView() {
 
               {/* Timeline Section */}
               <div className="bg-white/60 border border-white/80 rounded-2xl p-5 shadow-sm">
-                <h3 className="text-[11px] text-[#185C4D] font-black uppercase tracking-wider mb-4 border-b border-emerald-50 pb-2 flex items-center gap-1.5">
+                <h3 className="text-[11px] text-primary font-black uppercase tracking-wider mb-4 border-b border-emerald-50 pb-2 flex items-center gap-1.5">
                   <Calendar size={14} /> ຕິດຕາມສະຖານະການຢືມ
                 </h3>
                 <div className="relative pl-6 space-y-6 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
@@ -332,8 +332,8 @@ export default function TrackingDetailView() {
       <Modal
         title={
           <div className="flex items-center gap-2">
-            <BookOpen className="text-[#185C4D]" size={20} />
-            <span className="text-[#185C4D] font-bold">ເອກະສານໃນແຟ້ມ: {selectedFolderName}</span>
+            <BookOpen className="text-primary" size={20} />
+            <span className="text-primary font-bold">ເອກະສານໃນແຟ້ມ: {selectedFolderName}</span>
           </div>
         }
         open={isFolderModalOpen}
@@ -355,8 +355,8 @@ export default function TrackingDetailView() {
         ) : folderDocs.length > 0 ? (
           <div className="max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar flex flex-col gap-3">
             {folderDocs.map((doc: any, index: number) => (
-              <div key={doc.id || index} className="flex items-start gap-3 border border-slate-100 bg-white hover:border-[#185C4D]/30 transition-colors rounded-xl p-3 shadow-sm">
-                <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center text-[#185C4D] shrink-0">
+              <div key={doc.id || index} className="flex items-start gap-3 border border-slate-100 bg-white hover:border-primary/30 transition-colors rounded-xl p-3 shadow-sm">
+                <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center text-primary shrink-0">
                   <FileText size={20} />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -369,7 +369,7 @@ export default function TrackingDetailView() {
                   {doc.attachments && doc.attachments.length > 0 && (
                     <div className="mt-2.5 flex flex-col gap-1.5 border-t border-slate-100 pt-2.5">
                       {doc.attachments.map((att: any) => (
-                        <div key={att.id} className="flex items-center justify-between bg-slate-50 p-2 rounded-lg text-xs text-slate-600 border border-slate-100 hover:border-[#185C4D]/30 transition-colors">
+                        <div key={att.id} className="flex items-center justify-between bg-slate-50 p-2 rounded-lg text-xs text-slate-600 border border-slate-100 hover:border-primary/30 transition-colors">
                           <span className="truncate flex-1 max-w-[200px] font-medium" title={att.fileName}>{att.fileName}</span>
                           <Button 
                             size="small" 
@@ -377,7 +377,7 @@ export default function TrackingDetailView() {
                             ghost 
                             loading={loadingViewId === att.id}
                             onClick={() => handleViewFile(att.id)}
-                            className="text-[10px] h-6 px-2.5 rounded-md border-[#185C4D]/50 text-[#185C4D] hover:bg-[#185C4D] hover:text-white cursor-pointer"
+                            className="text-[10px] h-6 px-2.5 rounded-md border-primary/50 text-primary hover:bg-primary hover:text-white cursor-pointer"
                           >
                             ເບິ່ງໄຟລ໌
                           </Button>

@@ -94,7 +94,7 @@ export default function DepartmentDetailPage({ params }: { params: Promise<{ dep
             className="hover:bg-slate-100 -ml-2"
           />
           <div className="w-12 h-12 rounded-2xl bg-white/60 backdrop-blur-md shadow-sm border border-white/80 flex items-center justify-center shrink-0">
-            <Building2 className="text-[#185C4D] w-6 h-6" />
+            <Building2 className="text-primary w-6 h-6" />
           </div>
           <div>
             <h1 className="text-2xl font-bold text-slate-800 tracking-tight">

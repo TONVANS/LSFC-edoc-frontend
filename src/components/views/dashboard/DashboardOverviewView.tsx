@@ -77,14 +77,14 @@ const GlassTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-white/95 backdrop-blur-md border border-white/80 p-3.5 rounded-2xl shadow-xl font-lao min-w-[150px]">
-        <p className="font-bold text-[#1C1C1E] text-xs mb-1.5 pb-1 border-b border-slate-100">{label}</p>
+        <p className="font-bold text-ink text-xs mb-1.5 pb-1 border-b border-slate-100">{label}</p>
         {payload.map((entry: any, index: number) => (
           <div key={index} className="flex items-center justify-between gap-3 text-xs py-0.5">
-            <span className="text-[#737373] flex items-center gap-1.5">
+            <span className="text-ink-muted flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: entry.color || entry.fill }} />
               {entry.name}:
             </span>
-            <span className="font-bold text-[#1C1C1E]">{entry.value}</span>
+            <span className="font-bold text-ink">{entry.value}</span>
           </div>
         ))}
       </div>
@@ -265,8 +265,8 @@ export default function DashboardOverviewView() {
         title: `ແຈ້ງເຕືອນການຢືມ: ${stats.borrowAlerts.overdueCount} ກາຍກຳນົດ, ${stats.borrowAlerts.upcomingDueCount} ໃກ້ຮອດກຳນົດ`,
         subtitle: 'ກວດສອບລາຍການເອກະສານທີ່ກາຍກຳນົດສົ່ງຄືນ ເພື່ອຕິດຕາມສະຖານະຢ່າງວ່ອງໄວ.',
         badge: 'ການຢືມ-ຄືນເອກະສານ',
-        badgeBg: 'bg-[#B83131]/15 text-[#B83131]',
-        icon: <AlertTriangle className="text-[#B83131]" size={24} />,
+        badgeBg: 'bg-status-danger-fg/15 text-status-danger-fg',
+        icon: <AlertTriangle className="text-status-danger-fg" size={24} />,
         actionText: 'ກວດສອບການຢືມ',
         onAction: () => router.push('/dashboard/tracking'),
       });
@@ -290,8 +290,8 @@ export default function DashboardOverviewView() {
       title: `ຄວາມຈຸສາງເກັບຮັກສາ: ໃຊ້ໄປແລ້ວ ${stats.storageCapacity?.usedCapacity || 0} ຈາກທັງໝົດ ${(stats.storageCapacity?.totalCapacity || 0).toLocaleString()} ໜ່ວຍ (${usagePercent}%)`,
       subtitle: `ລະບົບຮອງຮັບ ${stats.summary?.warehouses || 0} ສາງຫຼັກ, ${stats.summary?.lockers || 0} ຕູ້ເກັບ, ${stats.summary?.shelves || 0} ຊັ້ນວາງ ແລະ ${stats.summary?.folders || 0} ແຟ້ມ Kono.`,
       badge: 'ພື້ນທີ່ຈັດເກັບສາງ',
-      badgeBg: 'bg-[#185C4D]/15 text-[#185C4D]',
-      icon: <HardDrive className="text-[#185C4D]" size={24} />,
+      badgeBg: 'bg-primary/15 text-primary',
+      icon: <HardDrive className="text-primary" size={24} />,
       actionText: 'ຈັດການສາງ & ຕູ້ເກັບ',
       onAction: () => router.push('/dashboard/warehouses'),
     });
@@ -302,8 +302,8 @@ export default function DashboardOverviewView() {
       title: `ເອກະສານທັງໝົດ ${stats.summary?.documents || 0} ສະບັບ (${activeRetentionRate}% ຢູ່ໃນກຳນົດອາຍຸການເກັບຮັກສາ)`,
       subtitle: `ມີ ${stats.retentionStatus?.activeCount || 0} ເອກະສານມີຜົນບັງຄັບໃຊ້, ${stats.retentionStatus?.expiredCount || 0} ເອກະສານໝົດອາຍຸ, ${stats.retentionStatus?.contractBoundCount || 0} ເອກະສານຜູກພັນສັນຍາ.`,
       badge: 'ອາຍຸການເກັບຮັກສາ (Retention)',
-      badgeBg: 'bg-[#D4AF37]/20 text-[#9B7016]',
-      icon: <FileText className="text-[#9B7016]" size={24} />,
+      badgeBg: 'bg-[#D4AF37]/20 text-status-warning-fg',
+      icon: <FileText className="text-status-warning-fg" size={24} />,
       actionText: 'ຄົ້ນຫາເອກະສານ',
       onAction: () => router.push('/dashboard/documents'),
     });
@@ -320,25 +320,25 @@ export default function DashboardOverviewView() {
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs font-semibold text-[#185C4D] uppercase tracking-wider">
+                <span className="text-xs font-semibold text-primary uppercase tracking-wider">
                   EDL E-Document Live Intelligence
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#1C1C1E] tracking-tight mt-1">
+              <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight mt-1">
                 ພາບລວມລະບົບ E-Document
               </h1>
-              <p className="text-[#737373] text-xs sm:text-sm mt-0.5">
+              <p className="text-ink-muted text-xs sm:text-sm mt-0.5">
                 ລະບົບຕິດຕາມເອກະສານ, ຄວາມຈຸສາງເກັບຮັກສາ ແລະ ສະຖິຕິການເຄື່ອນໄຫວແບບ Real-Time ຈາກເຊີບເວີ
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 self-stretch md:self-auto justify-between md:justify-end">
               {/* Live Clock & Sync indicator */}
-              <div className="flex items-center gap-2 bg-white/60 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/80 shadow-xs text-xs text-[#1C1C1E]">
-                <Clock size={14} className="text-[#185C4D]" />
+              <div className="flex items-center gap-2 bg-white/60 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/80 shadow-xs text-xs text-ink">
+                <Clock size={14} className="text-primary" />
                 <span className="font-medium">{currentTime || '00:00:00'}</span>
                 {lastFetchedAt && (
-                  <span className="text-[10px] text-[#737373] hidden sm:inline border-l border-slate-200 pl-2">
+                  <span className="text-[10px] text-ink-muted hidden sm:inline border-l border-slate-200 pl-2">
                     ຊິງຄ໌ລ່າສຸດ {lastFetchedAt.toLocaleTimeString('lo-LA', { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 )}
@@ -347,10 +347,10 @@ export default function DashboardOverviewView() {
               {/* Refresh Button */}
               <Button
                 type="default"
-                icon={<RefreshCw size={15} className={isLoading ? 'animate-spin text-[#185C4D]' : 'text-[#185C4D]'} />}
+                icon={<RefreshCw size={15} className={isLoading ? 'animate-spin text-primary' : 'text-primary'} />}
                 onClick={() => fetchStats()}
                 loading={isLoading}
-                className="!h-10 !rounded-xl !bg-white/80 !border-white/90 hover:!bg-white !text-[#185C4D] !font-medium !shadow-xs"
+                className="!h-10 !rounded-xl !bg-white/80 !border-white/90 hover:!bg-white !text-primary !font-medium !shadow-xs"
               >
                 <span className="hidden sm:inline">ອັບເດດຂໍ້ມູນ</span>
               </Button>
@@ -358,7 +358,7 @@ export default function DashboardOverviewView() {
               {/* Create Doc Quick Button */}
               <button
                 onClick={() => router.push('/dashboard/documents')}
-                className="cursor-pointer font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl bg-[#185C4D] hover:bg-[#124539] text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-[#185C4D]/25 flex items-center gap-1.5"
+                className="cursor-pointer font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/25 flex items-center gap-1.5"
               >
                 <Plus size={16} />
                 <span>ເພີ່ມເອກະສານ</span>
@@ -369,11 +369,11 @@ export default function DashboardOverviewView() {
           {/* Department Filter Bar */}
           <div className="pt-3 border-t border-slate-100/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <div className="w-8 h-8 rounded-lg bg-[#185C4D]/10 text-[#185C4D] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
                 <Building2 size={16} />
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 flex-1">
-                <span className="text-xs font-bold text-[#1C1C1E] whitespace-nowrap">ກັ່ນຕອງຕາມຝ່າຍ:</span>
+                <span className="text-xs font-bold text-ink whitespace-nowrap">ກັ່ນຕອງຕາມຝ່າຍ:</span>
                 <Select
                   value={selectedDepartmentId ? String(selectedDepartmentId) : 'ALL'}
                   onChange={handleDepartmentChange}
@@ -421,7 +421,7 @@ export default function DashboardOverviewView() {
             className="group relative bg-white/40 backdrop-blur-2xl border border-white/70 p-5 rounded-[26px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden"
           >
             <div className="flex items-start justify-between">
-              <div className="w-12 h-12 rounded-2xl bg-[#185C4D]/10 text-[#185C4D] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-inner">
+              <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-inner">
                 <FileText size={22} />
               </div>
               <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/50 flex items-center gap-1">
@@ -430,20 +430,20 @@ export default function DashboardOverviewView() {
             </div>
 
             <div className="mt-4">
-              <p className="text-xs font-medium text-[#737373]">
+              <p className="text-xs font-medium text-ink-muted">
                 {selectedDepartmentId ? 'ເອກະສານຂອງຝ່າຍນີ້' : 'ເອກະສານທັງໝົດໃນລະບົບ'}
               </p>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="text-3xl font-extrabold text-[#1C1C1E] tracking-tight">
+                <span className="text-3xl font-extrabold text-ink tracking-tight">
                   {stats.summary?.documents || 0}
                 </span>
-                <span className="text-xs font-medium text-[#737373]">ສະບັບ</span>
+                <span className="text-xs font-medium text-ink-muted">ສະບັບ</span>
               </div>
             </div>
 
-            <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#737373]">
+            <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-ink-muted">
               <span>{stats.summary?.documentTypes || 0} ໝວດປະເພດ</span>
-              <span className="text-[#185C4D] font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+              <span className="text-primary font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
                 ເບິ່ງທັງໝົດ <ArrowRight size={12} />
               </span>
             </div>
@@ -457,7 +457,7 @@ export default function DashboardOverviewView() {
             className="group relative bg-white/40 backdrop-blur-2xl border border-white/70 p-5 rounded-[26px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] cursor-pointer transition-all duration-300 hover:bg-white/70 hover:-translate-y-1 hover:shadow-lg flex flex-col justify-between overflow-hidden"
           >
             <div className="flex items-start justify-between">
-              <div className="w-12 h-12 rounded-2xl bg-teal-500/10 text-[#25705A] flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-inner">
+              <div className="w-12 h-12 rounded-2xl bg-teal-500/10 text-primary-light flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-inner">
                 <HardDrive size={22} />
               </div>
               <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200/50">
@@ -466,12 +466,12 @@ export default function DashboardOverviewView() {
             </div>
 
             <div className="mt-4">
-              <p className="text-xs font-medium text-[#737373]">ຄວາມຈຸພື້ນທີ່ຈັດເກັບສາງ</p>
+              <p className="text-xs font-medium text-ink-muted">ຄວາມຈຸພື້ນທີ່ຈັດເກັບສາງ</p>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="text-3xl font-extrabold text-[#1C1C1E] tracking-tight">
+                <span className="text-3xl font-extrabold text-ink tracking-tight">
                   {stats.storageCapacity?.usedCapacity || 0}
                 </span>
-                <span className="text-xs font-medium text-[#737373]">
+                <span className="text-xs font-medium text-ink-muted">
                   / {(stats.storageCapacity?.totalCapacity || 0).toLocaleString()} ໜ່ວຍ
                 </span>
               </div>
@@ -485,11 +485,11 @@ export default function DashboardOverviewView() {
                 size={['100%', 6]}
                 showInfo={false}
               />
-              <div className="flex items-center justify-between text-[11px] text-[#737373] mt-1.5">
+              <div className="flex items-center justify-between text-[11px] text-ink-muted mt-1.5">
                 <span>
                   ຍັງວ່າງ {Math.max((stats.storageCapacity?.totalCapacity || 0) - (stats.storageCapacity?.usedCapacity || 0), 0).toLocaleString()}
                 </span>
-                <span className="text-[#185C4D] font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                <span className="text-primary font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
                   ຈັດການສາງ <ArrowRight size={12} />
                 </span>
               </div>
@@ -517,20 +517,20 @@ export default function DashboardOverviewView() {
             </div>
 
             <div className="mt-4">
-              <p className="text-xs font-medium text-[#737373]">ການຢືມເອກະສານ (Active)</p>
+              <p className="text-xs font-medium text-ink-muted">ການຢືມເອກະສານ (Active)</p>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="text-3xl font-extrabold text-[#1C1C1E] tracking-tight">
+                <span className="text-3xl font-extrabold text-ink tracking-tight">
                   {stats.summary?.borrows?.active || 0}
                 </span>
-                <span className="text-xs font-medium text-[#737373]">
+                <span className="text-xs font-medium text-ink-muted">
                   / ທັງໝົດ {stats.summary?.borrows?.total || 0}
                 </span>
               </div>
             </div>
 
-            <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#737373]">
+            <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-ink-muted">
               <span>ສົ່ງຄືນແລ້ວ {stats.summary?.borrows?.returned || 0}</span>
-              <span className="text-[#185C4D] font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+              <span className="text-primary font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
                 ຕິດຕາມ <ArrowRight size={12} />
               </span>
             </div>
@@ -553,21 +553,21 @@ export default function DashboardOverviewView() {
             </div>
 
             <div className="mt-4">
-              <p className="text-xs font-medium text-[#737373]">ຊັ້ນວາງ & ຕູ້ເກັບມ້ຽນ</p>
+              <p className="text-xs font-medium text-ink-muted">ຊັ້ນວາງ & ຕູ້ເກັບມ້ຽນ</p>
               <div className="flex items-baseline gap-2 mt-0.5">
-                <span className="text-3xl font-extrabold text-[#1C1C1E] tracking-tight">
+                <span className="text-3xl font-extrabold text-ink tracking-tight">
                   {stats.summary?.shelves || 0}
                 </span>
-                <span className="text-xs font-medium text-[#737373]">ຊັ້ນວາງ</span>
+                <span className="text-xs font-medium text-ink-muted">ຊັ້ນວາງ</span>
               </div>
             </div>
 
             {/* 4 Mini Pills */}
             <div className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-1.5 text-[11px]">
-              <span className="bg-slate-100/70 px-2 py-0.5 rounded-md text-[#1C1C1E] font-medium">
+              <span className="bg-slate-100/70 px-2 py-0.5 rounded-md text-ink font-medium">
                 {stats.summary?.warehouses || 0} ສາງ
               </span>
-              <span className="bg-slate-100/70 px-2 py-0.5 rounded-md text-[#1C1C1E] font-medium">
+              <span className="bg-slate-100/70 px-2 py-0.5 rounded-md text-ink font-medium">
                 {stats.summary?.lockers || 0} ຕູ້ເກັບ
               </span>
             </div>
@@ -581,20 +581,20 @@ export default function DashboardOverviewView() {
         <div className="lg:col-span-7 bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col justify-between">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#185C4D]/10 text-[#185C4D] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <TrendingUp size={18} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-[#1C1C1E]">
+                <h2 className="text-base font-bold text-ink">
                   ສະຖິຕິການເພີ່ມຂຶ້ນຂອງເອກະສານ (Monthly Inflow)
                 </h2>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-ink-muted">
                   ການບັນທຶກເອກະສານເຂົ້າສູ່ລະບົບແຕ່ລະເດືອນ
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#185C4D]/10 text-[#185C4D]">
+              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary">
                 Peak: {peakMonthlyCount} ສະບັບ
               </span>
             </div>
@@ -637,15 +637,15 @@ export default function DashboardOverviewView() {
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex items-center justify-center text-xs text-[#737373]">
+              <div className="h-full flex items-center justify-center text-xs text-ink-muted">
                 ບໍ່ມີຂໍ້ມູນການເຕີບໂຕລາຍເດືອນ
               </div>
             )}
           </ChartBox>
 
-          <div className="mt-4 pt-3 border-t border-slate-100/80 flex items-center justify-between text-xs text-[#737373]">
+          <div className="mt-4 pt-3 border-t border-slate-100/80 flex items-center justify-between text-xs text-ink-muted">
             <span>ສະຫຼຸບ 6 ເດືອນຫຼ້າສຸດ</span>
-            <span className="font-bold text-[#185C4D]">
+            <span className="font-bold text-primary">
               ລວມທັງໝົດ {stats.summary?.documents || 0} ສະບັບ
             </span>
           </div>
@@ -655,14 +655,14 @@ export default function DashboardOverviewView() {
         <div className="lg:col-span-5 bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-col justify-between">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-teal-500/10 text-[#25705A] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-teal-500/10 text-primary-light flex items-center justify-center">
                 <Database size={18} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-[#1C1C1E]">
+                <h2 className="text-base font-bold text-ink">
                   ໂຄງສ້າງ ແລະ ຄວາມຈຸສາງເກັບ
                 </h2>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-ink-muted">
                   Physical Storage Hierarchy & Capacity
                 </p>
               </div>
@@ -670,10 +670,10 @@ export default function DashboardOverviewView() {
           </div>
 
           {/* Storage Capacity Bar Highlight */}
-          <div className="bg-gradient-to-r from-[#185C4D]/10 via-[#25705A]/10 to-teal-500/10 border border-[#185C4D]/20 p-4 rounded-2xl mb-4">
+          <div className="bg-gradient-to-r from-primary/10 via-primary-light/10 to-teal-500/10 border border-primary/20 p-4 rounded-2xl mb-4">
             <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="font-bold text-[#185C4D]">ອັດຕາການນຳໃຊ້ພື້ນທີ່ (Usage Rate)</span>
-              <span className="font-extrabold text-[#1C1C1E]">{stats.storageCapacity?.usagePercentage || 0}%</span>
+              <span className="font-bold text-primary">ອັດຕາການນຳໃຊ້ພື້ນທີ່ (Usage Rate)</span>
+              <span className="font-extrabold text-ink">{stats.storageCapacity?.usagePercentage || 0}%</span>
             </div>
             <Progress
               percent={stats.storageCapacity?.usagePercentage || 0}
@@ -682,9 +682,9 @@ export default function DashboardOverviewView() {
               size={['100%', 10]}
               showInfo={false}
             />
-            <div className="flex items-center justify-between text-[11px] text-[#737373] mt-2">
-              <span>ໃຊ້ແລ້ວ: <strong className="text-[#1C1C1E]">{stats.storageCapacity?.usedCapacity || 0}</strong></span>
-              <span>ຄວາມຈຸທັງໝົດ: <strong className="text-[#1C1C1E]">{(stats.storageCapacity?.totalCapacity || 0).toLocaleString()}</strong></span>
+            <div className="flex items-center justify-between text-[11px] text-ink-muted mt-2">
+              <span>ໃຊ້ແລ້ວ: <strong className="text-ink">{stats.storageCapacity?.usedCapacity || 0}</strong></span>
+              <span>ຄວາມຈຸທັງໝົດ: <strong className="text-ink">{(stats.storageCapacity?.totalCapacity || 0).toLocaleString()}</strong></span>
             </div>
           </div>
 
@@ -695,13 +695,13 @@ export default function DashboardOverviewView() {
               onClick={() => router.push('/dashboard/warehouses')}
               className="p-3 rounded-2xl bg-white/60 border border-white hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer group"
             >
-              <div className="flex items-center justify-between text-xs text-[#737373]">
+              <div className="flex items-center justify-between text-xs text-ink-muted">
                 <span className="flex items-center gap-1">
-                  <Warehouse size={14} className="text-[#185C4D]" /> ສາງເກັບ
+                  <Warehouse size={14} className="text-primary" /> ສາງເກັບ
                 </span>
-                <ChevronRight size={14} className="text-[#737373] group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight size={14} className="text-ink-muted group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <p className="text-xl font-bold text-[#1C1C1E] mt-1">{stats.summary?.warehouses || 0} <span className="text-xs font-normal text-[#737373]">ແຫ່ງ</span></p>
+              <p className="text-xl font-bold text-ink mt-1">{stats.summary?.warehouses || 0} <span className="text-xs font-normal text-ink-muted">ແຫ່ງ</span></p>
             </div>
 
             {/* Lockers */}
@@ -709,13 +709,13 @@ export default function DashboardOverviewView() {
               onClick={() => router.push('/dashboard/locker')}
               className="p-3 rounded-2xl bg-white/60 border border-white hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer group"
             >
-              <div className="flex items-center justify-between text-xs text-[#737373]">
+              <div className="flex items-center justify-between text-xs text-ink-muted">
                 <span className="flex items-center gap-1">
-                  <Package size={14} className="text-[#25705A]" /> ຕູ້ເກັບ (Locker)
+                  <Package size={14} className="text-primary-light" /> ຕູ້ເກັບ (Locker)
                 </span>
-                <ChevronRight size={14} className="text-[#737373] group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight size={14} className="text-ink-muted group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <p className="text-xl font-bold text-[#1C1C1E] mt-1">{stats.summary?.lockers || 0} <span className="text-xs font-normal text-[#737373]">ຕູ້</span></p>
+              <p className="text-xl font-bold text-ink mt-1">{stats.summary?.lockers || 0} <span className="text-xs font-normal text-ink-muted">ຕູ້</span></p>
             </div>
 
             {/* Shelves */}
@@ -723,13 +723,13 @@ export default function DashboardOverviewView() {
               onClick={() => router.push('/dashboard/shelves')}
               className="p-3 rounded-2xl bg-white/60 border border-white hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer group"
             >
-              <div className="flex items-center justify-between text-xs text-[#737373]">
+              <div className="flex items-center justify-between text-xs text-ink-muted">
                 <span className="flex items-center gap-1">
                   <Layers size={14} className="text-indigo-600" /> ຊັ້ນວາງ (Shelf)
                 </span>
-                <ChevronRight size={14} className="text-[#737373] group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight size={14} className="text-ink-muted group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <p className="text-xl font-bold text-[#1C1C1E] mt-1">{stats.summary?.shelves || 0} <span className="text-xs font-normal text-[#737373]">ຊັ້ນ</span></p>
+              <p className="text-xl font-bold text-ink mt-1">{stats.summary?.shelves || 0} <span className="text-xs font-normal text-ink-muted">ຊັ້ນ</span></p>
             </div>
 
             {/* Folders */}
@@ -737,13 +737,13 @@ export default function DashboardOverviewView() {
               onClick={() => router.push('/dashboard/folder')}
               className="p-3 rounded-2xl bg-white/60 border border-white hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer group"
             >
-              <div className="flex items-center justify-between text-xs text-[#737373]">
+              <div className="flex items-center justify-between text-xs text-ink-muted">
                 <span className="flex items-center gap-1">
                   <Inbox size={14} className="text-amber-600" /> ແຟ້ມ (Kono)
                 </span>
-                <ChevronRight size={14} className="text-[#737373] group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight size={14} className="text-ink-muted group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <p className="text-xl font-bold text-[#1C1C1E] mt-1">{stats.summary?.folders || 0} <span className="text-xs font-normal text-[#737373]">ແຟ້ມ</span></p>
+              <p className="text-xl font-bold text-ink mt-1">{stats.summary?.folders || 0} <span className="text-xs font-normal text-ink-muted">ແຟ້ມ</span></p>
             </div>
           </div>
         </div>
@@ -753,14 +753,14 @@ export default function DashboardOverviewView() {
       <div className="bg-white/40 backdrop-blur-2xl border border-white/70 p-5 sm:p-6 rounded-[32px] shadow-[0_8px_32px_rgba(31,38,135,0.04)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#185C4D]/10 text-[#185C4D] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
               <Building2 size={20} />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#1C1C1E]">
+              <h2 className="text-lg font-bold text-ink">
                 ການແຈກຢາຍເອກະສານຕາມໂຄງຮ່າງການຈັດຕັ້ງ
               </h2>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-ink-muted">
                 Documents Distribution by Department & Division
               </p>
             </div>
@@ -775,7 +775,7 @@ export default function DashboardOverviewView() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="ຄົ້ນຫາຊື່ຝ່າຍ ຫຼື ພະແນກ..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white/80 border border-white/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#185C4D]/30 transition-all placeholder:text-slate-400"
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white/80 border border-white/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all placeholder:text-slate-400"
               />
             </div>
 
@@ -785,8 +785,8 @@ export default function DashboardOverviewView() {
                 onClick={() => setDistTab('department')}
                 className={`cursor-pointer px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   distTab === 'department'
-                    ? 'bg-[#185C4D] text-white shadow-xs'
-                    : 'text-[#737373] hover:text-[#1C1C1E]'
+                    ? 'bg-primary text-white shadow-xs'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 ຕາມຝ່າຍ ({(stats.documentsByDepartment || []).length})
@@ -795,8 +795,8 @@ export default function DashboardOverviewView() {
                 onClick={() => setDistTab('division')}
                 className={`cursor-pointer px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   distTab === 'division'
-                    ? 'bg-[#185C4D] text-white shadow-xs'
-                    : 'text-[#737373] hover:text-[#1C1C1E]'
+                    ? 'bg-primary text-white shadow-xs'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 ຕາມພະແນກ ({(stats.documentsByDivision || []).length})
@@ -809,7 +809,7 @@ export default function DashboardOverviewView() {
         {distTab === 'department' ? (
           <div className="flex flex-col gap-3">
             {filteredDepartments.length === 0 ? (
-              <div className="p-8 text-center text-xs text-[#737373]">
+              <div className="p-8 text-center text-xs text-ink-muted">
                 {searchQuery ? `ບໍ່ພົບຂໍ້ມູນຝ່າຍທີ່ກົງກັບ "${searchQuery}"` : 'ບໍ່ມີຂໍ້ມູນເອກະສານຂອງຝ່າຍ'}
               </div>
             ) : (
@@ -825,7 +825,7 @@ export default function DashboardOverviewView() {
                     key={dept.departmentId}
                     className={`p-3.5 sm:p-4 rounded-2xl border transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                       isSelected
-                        ? 'bg-emerald-50/90 border-[#185C4D] shadow-md ring-2 ring-[#185C4D]/20'
+                        ? 'bg-emerald-50/90 border-primary shadow-md ring-2 ring-primary/20'
                         : isTop
                         ? 'bg-white/70 border-white shadow-xs hover:bg-white hover:shadow-md'
                         : 'bg-white/30 border-white/50 opacity-70'
@@ -845,7 +845,7 @@ export default function DashboardOverviewView() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-xs sm:text-sm font-bold text-[#1C1C1E] truncate">
+                          <span className="text-xs sm:text-sm font-bold text-ink truncate">
                             {dept.departmentName}
                           </span>
                         </div>
@@ -863,10 +863,10 @@ export default function DashboardOverviewView() {
                         />
                       </div>
                       <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-                        <span className="text-xs font-extrabold text-[#1C1C1E] min-w-[70px] text-right">
-                          {dept.documentCount} <span className="text-[10px] font-normal text-[#737373]">ສະບັບ</span>
+                        <span className="text-xs font-extrabold text-ink min-w-[70px] text-right">
+                          {dept.documentCount} <span className="text-[10px] font-normal text-ink-muted">ສະບັບ</span>
                         </span>
-                        <span className="text-[11px] font-semibold text-[#185C4D] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 min-w-[50px] text-center">
+                        <span className="text-[11px] font-semibold text-primary bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 min-w-[50px] text-center">
                           {percent}%
                         </span>
                         <button
@@ -877,7 +877,7 @@ export default function DashboardOverviewView() {
                           className={`cursor-pointer text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-all ${
                             isSelected
                               ? 'bg-rose-100 text-rose-700 hover:bg-rose-200'
-                              : 'bg-[#185C4D]/10 text-[#185C4D] hover:bg-[#185C4D] hover:text-white'
+                              : 'bg-primary/10 text-primary hover:bg-primary hover:text-white'
                           }`}
                         >
                           {isSelected ? 'ຍົກເລີກ' : 'ກັ່ນຕອງ'}
@@ -892,7 +892,7 @@ export default function DashboardOverviewView() {
             {filteredDepartments.length > 7 && (
               <button
                 onClick={() => setShowAllDepts(!showAllDepts)}
-                className="cursor-pointer mt-2 py-2.5 px-4 rounded-xl bg-white/60 hover:bg-white text-xs font-semibold text-[#185C4D] border border-white transition-all text-center self-center shadow-xs"
+                className="cursor-pointer mt-2 py-2.5 px-4 rounded-xl bg-white/60 hover:bg-white text-xs font-semibold text-primary border border-white transition-all text-center self-center shadow-xs"
               >
                 {showAllDepts ? 'ສະແດງໜ້ອຍລົງ' : `ສະແດງທັງໝົດອີກ ${filteredDepartments.length - 7} ຝ່າຍ`}
               </button>
@@ -902,7 +902,7 @@ export default function DashboardOverviewView() {
           /* Tab Content: Division View */
           <div className="flex flex-col gap-3">
             {filteredDivisions.length === 0 ? (
-              <div className="p-8 text-center text-xs text-[#737373]">
+              <div className="p-8 text-center text-xs text-ink-muted">
                 {searchQuery ? `ບໍ່ພົບຂໍ້ມູນພະແນກທີ່ກົງກັບ "${searchQuery}"` : 'ບໍ່ມີຂໍ້ມູນເອກະສານຂອງພະແນກ'}
               </div>
             ) : (
@@ -917,12 +917,12 @@ export default function DashboardOverviewView() {
                     className="p-3.5 sm:p-4 rounded-2xl bg-white/70 border border-white shadow-xs hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <span className="w-7 h-7 rounded-xl bg-[#185C4D]/10 text-[#185C4D] flex items-center justify-center text-xs font-bold shrink-0">
+                      <span className="w-7 h-7 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0">
                         {index + 1}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-xs sm:text-sm font-bold text-[#1C1C1E] truncate">
+                          <span className="text-xs sm:text-sm font-bold text-ink truncate">
                             {div.divisionName}
                           </span>
                         </div>
@@ -940,8 +940,8 @@ export default function DashboardOverviewView() {
                         />
                       </div>
                       <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-                        <span className="text-xs font-extrabold text-[#1C1C1E] min-w-[70px] text-right">
-                          {div.documentCount} <span className="text-[10px] font-normal text-[#737373]">ສະບັບ</span>
+                        <span className="text-xs font-extrabold text-ink min-w-[70px] text-right">
+                          {div.documentCount} <span className="text-[10px] font-normal text-ink-muted">ສະບັບ</span>
                         </span>
                         <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-100 min-w-[50px] text-center">
                           {percent}%
@@ -966,17 +966,17 @@ export default function DashboardOverviewView() {
                 <PieChartIcon size={18} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-[#1C1C1E]">
+                <h2 className="text-base font-bold text-ink">
                   ການແຈກຢາຍຕາມປະເພດເອກະສານ
                 </h2>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-ink-muted">
                   Document Types Breakdown ({stats.summary?.documentTypes || 0} ໝວດປະເພດ)
                 </p>
               </div>
             </div>
             <button
               onClick={() => router.push('/dashboard/document-types')}
-              className="cursor-pointer text-xs font-semibold text-[#185C4D] hover:underline flex items-center gap-0.5"
+              className="cursor-pointer text-xs font-semibold text-primary hover:underline flex items-center gap-0.5"
             >
               ຈັດການປະເພດ <ArrowUpRight size={14} />
             </button>
@@ -1003,22 +1003,22 @@ export default function DashboardOverviewView() {
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex items-center justify-center text-xs text-[#737373]">
+                <div className="h-full flex items-center justify-center text-xs text-ink-muted">
                   ບໍ່ມີຂໍ້ມູນປະເພດເອກະສານ
                 </div>
               )}
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-2xl font-black text-[#1C1C1E] leading-none">
+                <span className="text-2xl font-black text-ink leading-none">
                   {stats.summary?.documents || 0}
                 </span>
-                <span className="text-[10px] font-medium text-[#737373] mt-0.5">ເອກະສານລວມ</span>
+                <span className="text-[10px] font-medium text-ink-muted mt-0.5">ເອກະສານລວມ</span>
               </div>
             </ChartBox>
 
             {/* Document Types Legend List */}
             <div className="flex flex-col gap-2.5">
               {docTypeChartData.length === 0 ? (
-                <p className="text-xs text-[#737373] text-center py-4">ບໍ່ພົບປະເພດເອກະສານ</p>
+                <p className="text-xs text-ink-muted text-center py-4">ບໍ່ພົບປະເພດເອກະສານ</p>
               ) : (
                 docTypeChartData.map((item, idx) => (
                   <div
@@ -1027,11 +1027,11 @@ export default function DashboardOverviewView() {
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
-                      <span className="font-semibold text-[#1C1C1E] truncate max-w-[130px]">{item.name}</span>
+                      <span className="font-semibold text-ink truncate max-w-[130px]">{item.name}</span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-extrabold text-[#1C1C1E]">{item.value} ສະບັບ</span>
-                      <span className="text-[10px] font-bold text-[#737373] bg-slate-100 px-1.5 py-0.5 rounded">
+                      <span className="font-extrabold text-ink">{item.value} ສະບັບ</span>
+                      <span className="text-[10px] font-bold text-ink-muted bg-slate-100 px-1.5 py-0.5 rounded">
                         {item.percentage}%
                       </span>
                     </div>
@@ -1041,9 +1041,9 @@ export default function DashboardOverviewView() {
             </div>
           </div>
 
-          <div className="mt-2 pt-3 border-t border-slate-100 text-[11px] text-[#737373] flex justify-between items-center">
+          <div className="mt-2 pt-3 border-t border-slate-100 text-[11px] text-ink-muted flex justify-between items-center">
             <span>ໝວດປະເພດທັງໝົດໃນລະບົບ</span>
-            <span className="font-bold text-[#185C4D]">{stats.summary?.documentTypes || 0} ໝວດປະເພດ</span>
+            <span className="font-bold text-primary">{stats.summary?.documentTypes || 0} ໝວດປະເພດ</span>
           </div>
         </div>
 
@@ -1055,17 +1055,17 @@ export default function DashboardOverviewView() {
                 <ShieldCheck size={18} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-[#1C1C1E]">
+                <h2 className="text-base font-bold text-ink">
                   ສະຖານະອາຍຸການເກັບຮັກສາ ແລະ ຄວາມສ່ຽງ
                 </h2>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-ink-muted">
                   Retention Lifecycle, Compliance & Borrowing Risk
                 </p>
               </div>
             </div>
             <button
               onClick={() => router.push('/dashboard/document-expired')}
-              className="cursor-pointer text-xs font-semibold text-[#185C4D] hover:underline flex items-center gap-0.5"
+              className="cursor-pointer text-xs font-semibold text-primary hover:underline flex items-center gap-0.5"
             >
               ເອກະສານໝົດອາຍຸ <ArrowUpRight size={14} />
             </button>
@@ -1110,12 +1110,12 @@ export default function DashboardOverviewView() {
                 {(stats.borrowAlerts?.overdueCount || 0) > 0 ? <AlertTriangle size={16} /> : <CheckCircle2 size={16} />}
               </div>
               <div>
-                <p className="text-xs font-bold text-[#1C1C1E]">
+                <p className="text-xs font-bold text-ink">
                   {(stats.borrowAlerts?.overdueCount || 0) > 0
                     ? `ພົບເອກະສານກາຍກຳນົດ ${stats.borrowAlerts.overdueCount} ລາຍການ!`
                     : 'ບໍ່ມີເອກະສານກາຍກຳນົດສົ່ງຄືນ'}
                 </p>
-                <p className="text-[11px] text-[#737373]">
+                <p className="text-[11px] text-ink-muted">
                   ໃກ້ຮອດກຳນົດສົ່ງຄືນ: {stats.borrowAlerts?.upcomingDueCount || 0} ລາຍການ
                 </p>
               </div>
@@ -1123,13 +1123,13 @@ export default function DashboardOverviewView() {
 
             <button
               onClick={() => router.push('/dashboard/tracking')}
-              className="cursor-pointer text-xs font-bold text-[#185C4D] bg-[#185C4D]/10 hover:bg-[#185C4D] hover:text-white px-3 py-1.5 rounded-xl transition-all"
+              className="cursor-pointer text-xs font-bold text-primary bg-primary/10 hover:bg-primary hover:text-white px-3 py-1.5 rounded-xl transition-all"
             >
               ກວດສອບ
             </button>
           </div>
 
-          <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] text-[#737373] flex justify-between items-center">
+          <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] text-ink-muted flex justify-between items-center">
             <span>ລະດັບຄວາມປອດໄພ & ຄວາມຖືກຕ້ອງ</span>
             <span className="font-bold text-emerald-700">{activeRetentionRate}% ຖືກຕ້ອງຕາມນະໂຍບາຍ</span>
           </div>
@@ -1143,12 +1143,12 @@ export default function DashboardOverviewView() {
             onClick={() => router.push('/dashboard/documents')}
             className="p-4 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/70 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-[#185C4D]/10 text-[#185C4D] flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
               <FileText size={18} />
             </div>
             <div>
-              <p className="text-xs font-bold text-[#1C1C1E]">ຈັດການເອກະສານ</p>
-              <p className="text-[10px] text-[#737373]">All Documents</p>
+              <p className="text-xs font-bold text-ink">ຈັດການເອກະສານ</p>
+              <p className="text-[10px] text-ink-muted">All Documents</p>
             </div>
           </div>
 
@@ -1156,12 +1156,12 @@ export default function DashboardOverviewView() {
             onClick={() => router.push('/dashboard/scan')}
             className="p-4 rounded-2xl bg-white/40 backdrop-blur-xl border border-white/70 hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer flex items-center gap-3 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-[#25705A] flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-teal-500/10 text-primary-light flex items-center justify-center group-hover:scale-110 transition-transform">
               <QrCode size={18} />
             </div>
             <div>
-              <p className="text-xs font-bold text-[#1C1C1E]">ສະແກນ QR Code</p>
-              <p className="text-[10px] text-[#737373]">Fast Scanner</p>
+              <p className="text-xs font-bold text-ink">ສະແກນ QR Code</p>
+              <p className="text-[10px] text-ink-muted">Fast Scanner</p>
             </div>
           </div>
 
@@ -1173,8 +1173,8 @@ export default function DashboardOverviewView() {
               <Warehouse size={18} />
             </div>
             <div>
-              <p className="text-xs font-bold text-[#1C1C1E]">ຈັດການສາງ & ຕູ້</p>
-              <p className="text-[10px] text-[#737373]">Physical Storage</p>
+              <p className="text-xs font-bold text-ink">ຈັດການສາງ & ຕູ້</p>
+              <p className="text-[10px] text-ink-muted">Physical Storage</p>
             </div>
           </div>
 
@@ -1186,8 +1186,8 @@ export default function DashboardOverviewView() {
               <Clock size={18} />
             </div>
             <div>
-              <p className="text-xs font-bold text-[#1C1C1E]">ຕິດຕາມການຢືມ</p>
-              <p className="text-[10px] text-[#737373]">Tracking & Logs</p>
+              <p className="text-xs font-bold text-ink">ຕິດຕາມການຢືມ</p>
+              <p className="text-[10px] text-ink-muted">Tracking & Logs</p>
             </div>
           </div>
         </div>

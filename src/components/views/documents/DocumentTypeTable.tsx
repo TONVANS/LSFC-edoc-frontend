@@ -39,18 +39,18 @@ export default function DocumentTypeTable({
             onChange={(e) => onSearchChange(e.target.value)}
             size="large"
             allowClear
-            className="flex-1 min-w-[240px] max-w-[320px] rounded-[16px] bg-white/60 border-white/80 hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-[#185C4D] h-[48px]"
+            className="flex-1 min-w-[240px] max-w-[320px] rounded-[16px] bg-white/60 border-white/80 hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-primary h-[48px]"
           />
         </div>
 
-        <div className="flex items-center gap-2 text-[15px] font-bold bg-[#185C4D]/5 px-5 py-3 rounded-[16px] border border-[#185C4D]/10 text-[#185C4D] shrink-0">
+        <div className="flex items-center gap-2 text-[15px] font-bold bg-primary/5 px-5 py-3 rounded-[16px] border border-primary/10 text-primary shrink-0">
           ທັງໝົດ <span className="text-lg font-black mx-0.5">{total}</span> ລາຍການ
         </div>
       </header>
 
       <div className="w-full bg-white/30 backdrop-blur-2xl border border-white/50 p-6 rounded-[32px] shadow-glass overflow-x-auto">
         <div className="min-w-[900px]">
-          <div className="bg-[#185C4D] text-white grid grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
+          <div className="bg-primary text-white grid grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
             <div className="col-span-2">ລະຫັດ</div>
             <div className="col-span-3">ຊື່ປະເພດເອກະສານ</div>
             <div className="col-span-4">ລາຍລະອຽດ</div>
@@ -61,7 +61,7 @@ export default function DocumentTypeTable({
           {isLoading ? (
             <div className="flex justify-center items-center py-20 bg-white/20 rounded-2xl">
               <div className="flex flex-col items-center gap-3">
-                <div className="w-10 h-10 border-4 border-[#185C4D]/20 border-t-[#185C4D] rounded-full animate-spin" />
+                <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
                 <span className="text-slate-500 font-bold">ກຳລັງໂຫຼດຂໍ້ມູນ...</span>
               </div>
             </div>
@@ -87,8 +87,8 @@ export default function DocumentTypeTable({
                     </div>
                     
                     <div className="col-span-3 flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-linear-to-br from-[#185C4D]/10 to-[#25705a]/10 flex items-center justify-center shrink-0 border border-[#185C4D]/10 shadow-sm group-hover:scale-110 transition-transform duration-500">
-                        <FileText className="text-[#185C4D] w-5 h-5" strokeWidth={2.5} />
+                      <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary/10 to-primary-light/10 flex items-center justify-center shrink-0 border border-primary/10 shadow-sm group-hover:scale-110 transition-transform duration-500">
+                        <FileText className="text-primary w-5 h-5" strokeWidth={2.5} />
                       </div>
                       <span className="font-bold text-slate-800 text-[15px] truncate">{item.name}</span>
                     </div>
@@ -127,8 +127,8 @@ export default function DocumentTypeTable({
                       >
                         <Button 
                           type="text" 
-                          className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-[#185C4D]/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-[#185C4D]/30 group/btn"
-                          icon={<MoreVertical size={20} className="text-slate-400 group-hover/btn:text-[#185C4D] transition-colors" />}
+                          className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-primary/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-primary/30 group/btn"
+                          icon={<MoreVertical size={20} className="text-slate-400 group-hover/btn:text-primary transition-colors" />}
                         />
                       </Dropdown>
                     </div>

@@ -91,7 +91,7 @@ export default function BorrowCartDrawer({ isOpen, onClose }: BorrowCartDrawerPr
       <div className="flex flex-col h-full bg-white relative">
         
         {/* Header */}
-        <header className="relative px-8 pt-8 pb-10 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66] shrink-0">
+        <header className="relative px-8 pt-8 pb-10 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light shrink-0">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
           
           <button
@@ -106,7 +106,7 @@ export default function BorrowCartDrawer({ isOpen, onClose }: BorrowCartDrawerPr
             <div className="w-14 h-14 bg-white/10 backdrop-blur-xl rounded-2xl flex items-center justify-center shrink-0 border border-white/20 shadow-xl shadow-black/5 relative">
               <ShoppingCart className="w-7 h-7 text-white" strokeWidth={2.5} />
               {getItemCount() > 0 && (
-                <span className="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-[#1c6958]">
+                <span className="absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-primary-hover">
                   {getItemCount()}
                 </span>
               )}
@@ -192,7 +192,7 @@ export default function BorrowCartDrawer({ isOpen, onClose }: BorrowCartDrawerPr
                 className={cn(
                   "p-3 rounded-2xl border text-center transition-all duration-300 flex flex-col items-center gap-2 cursor-pointer outline-hidden",
                   borrowType === 'INTERNAL'
-                    ? "bg-[#185C4D]/10 border-[#185C4D] text-[#185C4D] shadow-md shadow-[#185C4D]/5"
+                    ? "bg-primary/10 border-primary text-primary shadow-md shadow-primary/5"
                     : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
                 )}
               >
@@ -205,7 +205,7 @@ export default function BorrowCartDrawer({ isOpen, onClose }: BorrowCartDrawerPr
                 className={cn(
                   "p-3 rounded-2xl border text-center transition-all duration-300 flex flex-col items-center gap-2 cursor-pointer outline-hidden",
                   borrowType === 'EXTERNAL'
-                    ? "bg-[#185C4D]/10 border-[#185C4D] text-[#185C4D] shadow-md shadow-[#185C4D]/5"
+                    ? "bg-primary/10 border-primary text-primary shadow-md shadow-primary/5"
                     : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700"
                 )}
               >
@@ -325,7 +325,7 @@ export default function BorrowCartDrawer({ isOpen, onClose }: BorrowCartDrawerPr
             onClick={() => document.getElementById('submit-borrow-form')?.click()}
             loading={isLoading}
             disabled={items.length === 0}
-            className="h-12 px-8 rounded-2xl bg-linear-to-r from-[#185C4D] to-[#206E5B] font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border-none flex items-center gap-2 cursor-pointer text-white disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none"
+            className="h-12 px-8 rounded-2xl bg-linear-to-r from-primary to-primary-light font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border-none flex items-center gap-2 cursor-pointer text-white disabled:opacity-50 disabled:hover:translate-y-0 disabled:shadow-none"
           >
             ບັນທຶກການຢືມ <ArrowRight size={18} strokeWidth={2.5} />
           </Button>

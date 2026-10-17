@@ -213,7 +213,7 @@ export default function FolderDetailPage() {
       size="large" 
       icon={<Plus size={18} strokeWidth={3} className="transition-transform group-hover:rotate-90 duration-300" />}
       onClick={handleOpenCreateDocument}
-      className="group rounded-[16px] bg-linear-to-r from-[#185C4D] to-[#25705a] hover:from-[#0f3d31] hover:to-[#185C4D] border-none shadow-[0_8px_20px_rgba(24,92,77,0.25)] hover:shadow-[0_12px_28px_rgba(24,92,77,0.35)] hover:-translate-y-1 transition-all duration-300 px-6 h-[48px] font-bold text-[15px]"
+      className="group rounded-[16px] bg-linear-to-r from-primary to-primary-light hover:from-primary-dark hover:to-primary border-none shadow-primary-md hover:shadow-primary-lg hover:-translate-y-1 transition-all duration-300 px-6 h-[48px] font-bold text-[15px]"
     >
       ອັບໂຫຼດເອກະສານໃໝ່
     </Button>

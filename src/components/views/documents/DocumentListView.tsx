@@ -414,10 +414,10 @@ export default function DocumentListView() {
       <SlideIn direction="down" duration={0.4}>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-[#1C1C1E] tracking-tight">
+            <h1 className="text-2xl font-bold text-ink tracking-tight">
               {activeTab === 'documents' ? 'ຈັດການເອກະສານ' : 'ຈັດການປະເພດເອກະສານ'}
             </h1>
-            <p className="text-[#737373] text-sm mt-1">
+            <p className="text-ink-muted text-sm mt-1">
               {activeTab === 'documents' 
                 ? 'ຈັດການ, ຄົ້ນຫາ ແລະ ຕິດຕາມເອກະສານທັງໝົດໃນລະບົບ' 
                 : 'ຈັດການໝວດໝູ່ ແລະ ປະເພດຂອງເອກະສານ'}
@@ -429,7 +429,7 @@ export default function DocumentListView() {
                 type="primary" 
                 icon={<Plus size={16} />} 
                 onClick={handleCreateDoc}
-                className="bg-[#185C4D] border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer"
+                className="bg-primary border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer"
               >
                 ເພີ່ມເອກະສານ
               </Button>
@@ -438,7 +438,7 @@ export default function DocumentListView() {
                 type="primary" 
                 icon={<Plus size={16} />} 
                 onClick={handleCreateDocType}
-                className="bg-[#185C4D] border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer"
+                className="bg-primary border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer"
               >
                 ເພີ່ມປະເພດເອກະສານ
               </Button>
@@ -454,7 +454,7 @@ export default function DocumentListView() {
               activeKey={activeTab} 
               onChange={setActiveTab} 
               items={items}
-              className="[&_.ant-tabs-nav]:mb-8 [&_.ant-tabs-nav]:before:border-b-slate-200/50 [&_.ant-tabs-tab]:text-slate-400 [&_.ant-tabs-tab]:font-bold [&_.ant-tabs-tab]:text-base [&_.ant-tabs-tab]:px-6 [&_.ant-tabs-tab]:py-4 [&_.ant-tabs-tab]:transition-all [&_.ant-tabs-tab]:duration-300 [&_.ant-tabs-tab:hover]:text-slate-600 [&_.ant-tabs-tab-active]:text-[#185C4D]! [&_.ant-tabs-ink-bar]:bg-[#185C4D] [&_.ant-tabs-ink-bar]:h-0.75 [&_.ant-tabs-ink-bar]:rounded-t-full"
+              className="[&_.ant-tabs-nav]:mb-8 [&_.ant-tabs-nav]:before:border-b-slate-200/50 [&_.ant-tabs-tab]:text-slate-400 [&_.ant-tabs-tab]:font-bold [&_.ant-tabs-tab]:text-base [&_.ant-tabs-tab]:px-6 [&_.ant-tabs-tab]:py-4 [&_.ant-tabs-tab]:transition-all [&_.ant-tabs-tab]:duration-300 [&_.ant-tabs-tab:hover]:text-slate-600 [&_.ant-tabs-tab-active]:text-primary! [&_.ant-tabs-ink-bar]:bg-primary [&_.ant-tabs-ink-bar]:h-0.75 [&_.ant-tabs-ink-bar]:rounded-t-full"
             />
           </div>
         </StaggerItem>
@@ -512,7 +512,7 @@ export default function DocumentListView() {
         <div className="bg-white/80 backdrop-blur-3xl rounded-4xl p-8 border border-white/60 shadow-glass flex flex-col items-center justify-center text-center">
           <div className="flex justify-between items-center w-full mb-4">
             <span className="text-slate-700 font-bold text-base flex items-center gap-1.5">
-              <QrCode size={18} className="text-[#185C4D]" /> QR Code
+              <QrCode size={18} className="text-primary" /> QR Code
             </span>
             <button 
               onClick={() => setIsQrModalOpen(false)} 
@@ -546,7 +546,7 @@ export default function DocumentListView() {
             type="primary" 
             icon={<Download size={16} />} 
             onClick={downloadQRCode}
-            className="mt-5 bg-[#185C4D] border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer w-full rounded-xl h-11 font-bold"
+            className="mt-5 bg-primary border-none shadow-soft hover:-translate-y-0.5 transition-transform cursor-pointer w-full rounded-xl h-11 font-bold"
           >
             ດາວໂຫຼດ QR Code
           </Button>

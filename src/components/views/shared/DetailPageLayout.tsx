@@ -43,27 +43,27 @@ export default function DetailPageLayout({
 
       {/* Detail Card (Level 1 Glass) */}
       <div className="bg-white/40 backdrop-blur-2xl border border-white/60 p-6 lg:p-8 rounded-[32px] shadow-glass mb-8 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#185C4D]/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
         
         {isLoading ? (
           <div className="flex justify-center items-center py-10">
-            <div className="w-8 h-8 border-4 border-[#185C4D]/20 border-t-[#185C4D] rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
           </div>
         ) : (
           <div className="flex flex-col gap-6">
             {/* Header: Icon, Title, Status, Action Buttons */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div className="flex items-center gap-5 min-w-0">
-                <div className="w-16 h-16 rounded-[20px] bg-linear-to-br from-white/90 to-white/50 backdrop-blur-2xl shadow-[0_8px_32px_rgba(24,92,77,0.08)] border border-white flex items-center justify-center shrink-0 transition-all hover:scale-105 hover:rotate-3 duration-500 ease-out relative group">
-                  <div className="absolute inset-0 bg-[#185C4D]/5 rounded-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="text-[#185C4D] [&>svg]:w-8 [&>svg]:h-8 relative z-10">
+                <div className="w-16 h-16 rounded-[20px] bg-linear-to-br from-white/90 to-white/50 backdrop-blur-2xl shadow-primary-sm border border-white flex items-center justify-center shrink-0 transition-all hover:scale-105 hover:rotate-3 duration-500 ease-out relative group">
+                  <div className="absolute inset-0 bg-primary/5 rounded-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="text-primary [&>svg]:w-8 [&>svg]:h-8 relative z-10">
                     {icon}
                   </div>
                 </div>
                 <div className="flex flex-col justify-center min-w-0">
                   <div className="flex items-center gap-3">
                     {entityCode && (
-                      <span className="font-mono bg-white/80 text-[#185C4D] px-2.5 py-1 rounded-xl text-[14px] border border-[#185C4D]/20 shadow-sm font-bold tracking-wider">
+                      <span className="font-mono bg-white/80 text-primary px-2.5 py-1 rounded-xl text-[14px] border border-primary/20 shadow-sm font-bold tracking-wider">
                         {entityCode}
                       </span>
                     )}
@@ -109,7 +109,7 @@ export default function DetailPageLayout({
 
       {/* Child Table Section (Level 2 Glass) */}
       <div className="bg-white/40 backdrop-blur-3xl rounded-[24px] p-6 lg:p-8 border border-white/60 shadow-[0_8px_40px_rgba(0,0,0,0.03)] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#185C4D]/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
         
         {/* Header and Filter */}
         <div className="flex flex-col gap-6 mb-6">

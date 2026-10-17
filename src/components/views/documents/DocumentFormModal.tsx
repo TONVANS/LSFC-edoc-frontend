@@ -219,7 +219,7 @@ export default function DocumentFormModal({
   };
 
   const inputCls =
-    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-[#185C4D]/50 focus:bg-white focus:border-[#185C4D] focus:shadow-[0_0_0_4px_rgba(24,92,77,0.1)] text-slate-800 font-medium px-5 h-12 w-full';
+    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-primary/50 focus:bg-white focus:border-primary focus:shadow-primary-sm text-slate-800 font-medium px-5 h-12 w-full';
 
   return (
     <Modal
@@ -243,7 +243,7 @@ export default function DocumentFormModal({
       <div className="bg-white/70 backdrop-blur-3xl rounded-4xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.12)] border border-white/60 relative flex flex-col max-h-[90vh]">
 
         {/* ══ HEADER ══════════════════════════════════════════ */}
-        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66] shrink-0">
+        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light shrink-0">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-pulse" />
 
@@ -282,7 +282,7 @@ export default function DocumentFormModal({
           >
             {/* ── Section 1: Basic Information ── */}
             <div>
-              <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
+              <h3 className="flex items-center gap-2 text-primary font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
                 <Info size={16} /> ຂໍ້ມູນທົ່ວໄປຂອງເອກະສານ
               </h3>
 
@@ -379,7 +379,7 @@ export default function DocumentFormModal({
                           type="dashed"
                           onClick={() => add()}
                           icon={<Plus size={16} />}
-                          className="w-full h-12 rounded-2xl border-slate-300 hover:border-[#185C4D] hover:text-[#185C4D] font-bold text-slate-600 flex items-center justify-center gap-2 transition-all bg-white/30 cursor-pointer"
+                          className="w-full h-12 rounded-2xl border-slate-300 hover:border-primary hover:text-primary font-bold text-slate-600 flex items-center justify-center gap-2 transition-all bg-white/30 cursor-pointer"
                         >
                           ເພີ່ມເອກະສານຍ່ອຍ
                         </Button>
@@ -400,7 +400,7 @@ export default function DocumentFormModal({
 
             {/* ── Section 2: Source Department ── */}
             <div>
-              <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
+              <h3 className="flex items-center gap-2 text-primary font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
                 <Building2 size={16} /> ມາຈາກພາກສ່ວນ
               </h3>
 
@@ -424,7 +424,7 @@ export default function DocumentFormModal({
 
             {/* ── Section 3: Document Classification ── */}
             <div>
-              <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
+              <h3 className="flex items-center gap-2 text-primary font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
                 <Layers size={16} /> ໝວດໝູ່ເອກະສານ
               </h3>
 
@@ -460,10 +460,10 @@ export default function DocumentFormModal({
                   name="isContractBound"
                 >
                   <Radio.Group className="w-full flex bg-white/40 p-1 rounded-2xl shadow-xs border border-white/60" optionType="button">
-                    <Radio.Button value={true} className="flex-1 text-center h-10 leading-9.5 rounded-xl border-none before:hidden [&.ant-radio-button-wrapper-checked]:bg-[#185C4D] [&.ant-radio-button-wrapper-checked]:text-white transition-all font-bold text-[13px] text-slate-500 shadow-none">
+                    <Radio.Button value={true} className="flex-1 text-center h-10 leading-9.5 rounded-xl border-none before:hidden [&.ant-radio-button-wrapper-checked]:bg-primary [&.ant-radio-button-wrapper-checked]:text-white transition-all font-bold text-[13px] text-slate-500 shadow-none">
                       ບໍ່ສາມາດທຳລາຍໄດ້
                     </Radio.Button>
-                    <Radio.Button value={false} className="flex-1 text-center h-10 leading-9.5 rounded-xl border-none before:hidden [&.ant-radio-button-wrapper-checked]:bg-[#185C4D] [&.ant-radio-button-wrapper-checked]:text-white transition-all font-bold text-[13px] text-slate-500 shadow-none">
+                    <Radio.Button value={false} className="flex-1 text-center h-10 leading-9.5 rounded-xl border-none before:hidden [&.ant-radio-button-wrapper-checked]:bg-primary [&.ant-radio-button-wrapper-checked]:text-white transition-all font-bold text-[13px] text-slate-500 shadow-none">
                       ສາມາດທຳລາຍໄດ້
                     </Radio.Button>
                   </Radio.Group>
@@ -473,7 +473,7 @@ export default function DocumentFormModal({
 
             {/* ── Section 4: Storage Location ── */}
             <div>
-              <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
+              <h3 className="flex items-center gap-2 text-primary font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
                 <FolderOpen size={16} /> ສະຖານທີ່ຈັດເກັບ
               </h3>
 
@@ -484,7 +484,7 @@ export default function DocumentFormModal({
 
             {/* ── Section 5: Attachments ── */}
             <div>
-              <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
+              <h3 className="flex items-center gap-2 text-primary font-bold text-[15px] mb-4 border-b border-slate-100 pb-2">
                 <Paperclip size={16} /> ໄຟລ໌ເອກະສານຄັດຕິດ
               </h3>
 
@@ -508,7 +508,7 @@ export default function DocumentFormModal({
                           <Button
                             type="text"
                             size="small"
-                            icon={<Download size={14} className="text-[#185C4D]" />}
+                            icon={<Download size={14} className="text-primary" />}
                             href={getAttachmentDownloadUrl(att.id)}
                             target="_blank"
                             className="hover:bg-slate-100"
@@ -553,7 +553,7 @@ export default function DocumentFormModal({
                   type="primary"
                   htmlType="submit"
                   loading={isLoading}
-                  className="h-12 px-10 rounded-2xl bg-linear-to-r from-[#185C4D] to-[#206E5B] font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2 cursor-pointer"
+                  className="h-12 px-10 rounded-2xl bg-linear-to-r from-primary to-primary-light font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2 cursor-pointer"
                 >
                   ບັນທຶກຂໍ້ມູນ <ArrowRight size={18} strokeWidth={2.5} />
                 </Button>

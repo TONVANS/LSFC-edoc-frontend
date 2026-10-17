@@ -152,7 +152,7 @@ export default function DocumentDetailModal({
       <div className="bg-white/75 backdrop-blur-3xl rounded-[32px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.12)] border border-white/60 relative flex flex-col max-h-[90vh]">
 
         {/* ══ HEADER ══════════════════════════════════════════ */}
-        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66] shrink-0">
+        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light shrink-0">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
 
           <button
@@ -185,7 +185,7 @@ export default function DocumentDetailModal({
             {/* Left Column: Metadata details (2 cols) */}
             <div className="md:col-span-2 space-y-6">
               <div>
-                <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[14px] mb-3 border-b border-slate-100 pb-1.5">
+                <h3 className="flex items-center gap-2 text-primary font-bold text-[14px] mb-3 border-b border-slate-100 pb-1.5">
                   <Info size={15} /> ລາຍລະອຽດເອກະສານ
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
@@ -224,14 +224,14 @@ export default function DocumentDetailModal({
               </div>
 
               <div>
-                <h3 className="flex items-center gap-2 text-[#185C4D] font-bold text-[14px] mb-3 border-b border-slate-100 pb-1.5">
+                <h3 className="flex items-center gap-2 text-primary font-bold text-[14px] mb-3 border-b border-slate-100 pb-1.5">
                   <FolderOpen size={15} /> ໝວດໝູ່ ແລະ ບ່ອນຈັດເກັບ
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <span className="text-[11px] font-bold text-slate-400 block uppercase">ພາກສ່ວນ/ກົມ</span>
                     <span className="text-slate-700 font-bold text-[14px] flex items-center gap-1.5 mt-1">
-                      <Briefcase size={14} className="text-[#185C4D]" /> {departmentName}
+                      <Briefcase size={14} className="text-primary" /> {departmentName}
                     </span>
                   </div>
                   <div>
@@ -243,25 +243,25 @@ export default function DocumentDetailModal({
                   <div>
                     <span className="text-[11px] font-bold text-slate-400 block uppercase">ຜູ້ສ້າງເອກະສານ</span>
                     <span className="text-slate-700 font-bold text-[14px] flex items-center gap-1.5 mt-1">
-                      <User size={14} className="text-[#185C4D]" /> {creatorName}
+                      <User size={14} className="text-primary" /> {creatorName}
                     </span>
                   </div>
                   <div>
                     <span className="text-[11px] font-bold text-slate-400 block uppercase">ປະເພດເອກະສານ</span>
                     <span className="text-slate-700 font-bold text-[14px] flex items-center gap-1.5 mt-1">
-                      <Layers size={14} className="text-[#185C4D]" /> {docTypeName}
+                      <Layers size={14} className="text-primary" /> {docTypeName}
                     </span>
                   </div>
                   <div className="col-span-2">
                     <span className="text-[11px] font-bold text-slate-400 block uppercase">ສະຖານທີ່ຈັດເກັບ (ສາງ/ຕູ້/ຊັ້ນ)</span>
                     <span className="text-slate-700 font-bold text-[14px] flex items-center gap-1.5 mt-1">
-                      <MapPin size={14} className="text-[#185C4D]" /> {storageLocation}
+                      <MapPin size={14} className="text-primary" /> {storageLocation}
                     </span>
                   </div>
                   <div>
                     <span className="text-[11px] font-bold text-slate-400 block uppercase">ແຟ້ມເອກະສານຈັດເກັບ</span>
                     <span className="text-slate-700 font-bold text-[14px] flex items-center gap-1.5 mt-1">
-                      <FolderOpen size={14} className="text-[#185C4D]" /> {folderName}
+                      <FolderOpen size={14} className="text-primary" /> {folderName}
                     </span>
                   </div>
                   <div>
@@ -300,7 +300,7 @@ export default function DocumentDetailModal({
               {/* Sub-documents list */}
               <div>
                 <div className="flex items-center justify-between mb-2.5">
-                  <h4 className="text-[13px] font-bold text-[#185C4D] flex items-center gap-1.5">
+                  <h4 className="text-[13px] font-bold text-primary flex items-center gap-1.5">
                     <Layers size={14} /> ເອກະສານຍ່ອຍ ({subDocuments?.length || 0})
                   </h4>
                   <button
@@ -308,7 +308,7 @@ export default function DocumentDetailModal({
                       if (showAddSubDoc) subDocForm.resetFields();
                       setShowAddSubDoc(!showAddSubDoc);
                     }}
-                    className="p-1 rounded-md text-[#185C4D] hover:bg-[#185C4D]/10 transition-colors flex items-center gap-1 text-[11px] font-bold cursor-pointer"
+                    className="p-1 rounded-md text-primary hover:bg-primary/10 transition-colors flex items-center gap-1 text-[11px] font-bold cursor-pointer"
                   >
                     <FilePlus size={14} /> ເພີ່ມ
                   </button>
@@ -328,7 +328,7 @@ export default function DocumentDetailModal({
                           subDocForm.resetFields();
                           setShowAddSubDoc(false);
                         }}>ຍົກເລີກ</Button>
-                        <Button size="small" type="primary" htmlType="submit" className="bg-[#185C4D]">ບັນທຶກ</Button>
+                        <Button size="small" type="primary" htmlType="submit" className="bg-primary">ບັນທຶກ</Button>
                       </div>
                     </Form>
                   </div>
@@ -366,7 +366,7 @@ export default function DocumentDetailModal({
 
               {/* Attachments list */}
               <div>
-                <h4 className="text-[13px] font-bold text-[#185C4D] flex items-center gap-1.5 mb-2.5">
+                <h4 className="text-[13px] font-bold text-primary flex items-center gap-1.5 mb-2.5">
                   <Paperclip size={14} /> ເອກະສານຄັດຕິດ ({doc.attachments?.length || 0})
                 </h4>
 
@@ -375,10 +375,10 @@ export default function DocumentDetailModal({
                     {doc.attachments.map(att => (
                       <div
                         key={att.id}
-                        className="flex items-center justify-between bg-white/70 hover:bg-white border border-slate-100 hover:border-[#185C4D]/30 p-2.5 rounded-xl shadow-xs transition-all text-slate-600 group"
+                        className="flex items-center justify-between bg-white/70 hover:bg-white border border-slate-100 hover:border-primary/30 p-2.5 rounded-xl shadow-xs transition-all text-slate-600 group"
                       >
                         <div className="flex items-center gap-2 overflow-hidden min-w-0">
-                          <FileText size={15} className="text-slate-400 group-hover:text-[#185C4D]" />
+                          <FileText size={15} className="text-slate-400 group-hover:text-primary" />
                           <span className="text-[12px] font-semibold truncate" title={att.fileName}>
                             {att.fileName}
                           </span>
@@ -395,7 +395,7 @@ export default function DocumentDetailModal({
                           <button
                             onClick={() => handleDownload(att.id, att.fileName)}
                             disabled={loadingDownloadId === att.id}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-[#185C4D] hover:bg-[#185C4D]/10 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                             title="ດາວໂຫຼດ"
                           >
                             {loadingDownloadId === att.id ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
@@ -420,7 +420,7 @@ export default function DocumentDetailModal({
             <Button
               type="primary"
               onClick={onClose}
-              className="h-11 px-8 rounded-2xl bg-linear-to-r from-[#185C4D] to-[#206E5B] border-none font-bold text-white shadow-md hover:shadow-lg transition-all cursor-pointer"
+              className="h-11 px-8 rounded-2xl bg-linear-to-r from-primary to-primary-light border-none font-bold text-white shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               ປິດໜ້າຕ່າງ
             </Button>

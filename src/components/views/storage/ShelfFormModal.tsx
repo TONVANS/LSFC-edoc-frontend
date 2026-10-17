@@ -165,7 +165,7 @@ export default function ShelfFormModal({
   };
 
   const inputCls =
-    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-[#185C4D]/50 focus:bg-white focus:border-[#185C4D] focus:shadow-[0_0_0_4px_rgba(24,92,77,0.1)] text-slate-800 font-medium px-5 h-12 w-full';
+    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-primary/50 focus:bg-white focus:border-primary focus:shadow-primary-sm text-slate-800 font-medium px-5 h-12 w-full';
 
   const selectCls = cn(
     '[&_.ant-select-selector]:rounded-2xl! [&_.ant-select-selector]:bg-white/40! [&_.ant-select-selector]:backdrop-blur-md! [&_.ant-select-selector]:border-white/60! [&_.ant-select-selector]:shadow-sm! [&_.ant-select-selector]:h-12! [&_.ant-select-selection-item]:leading-[46px]! [&_.ant-select-selection-placeholder]:leading-[46px]! text-slate-800 font-medium w-full'
@@ -193,7 +193,7 @@ export default function ShelfFormModal({
       <div className="bg-white/70 backdrop-blur-3xl rounded-4xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.12)] border border-white/60 relative flex flex-col">
         
         {/* ══ HEADER ══════════════════════════════════════════ */}
-        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66]">
+        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
           
           <button
@@ -232,8 +232,8 @@ export default function ShelfFormModal({
             {/* 📍 SECTION 1: Location Settings */}
             <div className="space-y-4">
               <div className="flex items-center gap-3 ml-1">
-                <div className="w-10 h-10 rounded-[14px] bg-linear-to-br from-[#185C4D]/10 to-[#185C4D]/5 flex items-center justify-center border border-[#185C4D]/10 shadow-sm">
-                  <WarehouseIcon size={18} className="text-[#185C4D]" />
+                <div className="w-10 h-10 rounded-[14px] bg-linear-to-br from-primary/10 to-primary/5 flex items-center justify-center border border-primary/10 shadow-sm">
+                  <WarehouseIcon size={18} className="text-primary" />
                 </div>
                 <div>
                   <h3 className="text-[16px] font-black text-slate-800 leading-tight tracking-tight">ສະຖານທີ່ຕັ້ງຊັ້ນວາງ</h3>
@@ -246,7 +246,7 @@ export default function ShelfFormModal({
                 
                 <div className="space-y-5 relative z-10">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <Form.Item className="mb-0" label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><Building2 size={14} className="text-[#185C4D]" /> ເລືອກຝ່າຍ (Department)</span>}>
+                    <Form.Item className="mb-0" label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><Building2 size={14} className="text-primary" /> ເລືອກຝ່າຍ (Department)</span>}>
                       <Select
                         placeholder="ເລືອກຝ່າຍ (ຖ້າມີ)"
                         className={selectCls}
@@ -258,7 +258,7 @@ export default function ShelfFormModal({
                       />
                     </Form.Item>
 
-                    <Form.Item className="mb-0" label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><GitBranch size={14} className="text-[#185C4D]" /> ເລືອກພະແນກ (Division)</span>}>
+                    <Form.Item className="mb-0" label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><GitBranch size={14} className="text-primary" /> ເລືອກພະແນກ (Division)</span>}>
                       <Select
                         placeholder="ເລືອກພະແນກ (ຖ້າມີ)"
                         className={selectCls}
@@ -273,7 +273,7 @@ export default function ShelfFormModal({
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <Form.Item className="mb-0" label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><WarehouseIcon size={14} className="text-[#185C4D]" /> ເລືອກສາງ (Warehouse)</span>}>
+                    <Form.Item className="mb-0" label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><WarehouseIcon size={14} className="text-primary" /> ເລືອກສາງ (Warehouse)</span>}>
                       <Select
                         placeholder="ເລືອກສາງທີ່ລັອກເກີຕັ້ງຢູ່ (ຖ້າມີ)"
                         className={selectCls}
@@ -288,7 +288,7 @@ export default function ShelfFormModal({
 
                     <Form.Item
                       className="mb-0"
-                      label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><LockerIcon size={14} className="text-[#185C4D]" /> ເລືອກຕູ້ (Locker) <span className="text-rose-500">*</span></span>}
+                      label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><LockerIcon size={14} className="text-primary" /> ເລືອກຕູ້ (Locker) <span className="text-rose-500">*</span></span>}
                       name="lockerId"
                       rules={[{ required: true, message: 'ກະລຸນາເລືອກຕູ້!' }]}
                     >
@@ -308,8 +308,8 @@ export default function ShelfFormModal({
             {/* 📚 SECTION 2: Shelf Information */}
             <div className="space-y-4">
               <div className="flex items-center gap-3 ml-1">
-                <div className="w-10 h-10 rounded-[14px] bg-linear-to-br from-[#185C4D]/10 to-[#185C4D]/5 flex items-center justify-center border border-[#185C4D]/10 shadow-sm">
-                  <ShelfIcon size={18} className="text-[#185C4D]" />
+                <div className="w-10 h-10 rounded-[14px] bg-linear-to-br from-primary/10 to-primary/5 flex items-center justify-center border border-primary/10 shadow-sm">
+                  <ShelfIcon size={18} className="text-primary" />
                 </div>
                 <div>
                   <h3 className="text-[16px] font-black text-slate-800 leading-tight tracking-tight">ລາຍລະອຽດຊັ້ນວາງ</h3>
@@ -325,9 +325,9 @@ export default function ShelfFormModal({
                       {fields.map((field, index) => {
                         const { key, ...restField } = field;
                         return (
-                        <div key={key} className="p-6 bg-white/60 backdrop-blur-xl rounded-3xl border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative group transition-all duration-300 hover:shadow-[0_8px_30px_rgba(24,92,77,0.06)] hover:border-white">
+                        <div key={key} className="p-6 bg-white/60 backdrop-blur-xl rounded-3xl border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative group transition-all duration-300 hover:shadow-primary-sm hover:border-white">
                           <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100/80">
-                            <h4 className="text-[14px] font-black text-[#185C4D] flex items-center gap-2.5 bg-[#185C4D]/5 px-3 py-1.5 rounded-lg">
+                            <h4 className="text-[14px] font-black text-primary flex items-center gap-2.5 bg-primary/5 px-3 py-1.5 rounded-lg">
                               <ShelfIcon size={16} />
                               ຂໍ້ມູນຊັ້ນວາງ {fields.length > 1 ? `#${index + 1}` : ''}
                             </h4>
@@ -370,7 +370,7 @@ export default function ShelfFormModal({
                               <Form.Item
                                 {...restField}
                                 className="mb-0"
-                                label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><Binary size={14} className="text-[#185C4D]" /> ຄວາມຈຸສູງສຸດ <span className="text-rose-500">*</span></span>}
+                                label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><Binary size={14} className="text-primary" /> ຄວາມຈຸສູງສຸດ <span className="text-rose-500">*</span></span>}
                                 name={[field.name, 'maxQty']}
                                 rules={[{ required: true, message: 'ກະລຸນາປ້ອນຈຳນວນແຟ້ມສູງສຸດ!' }]}
                               >
@@ -381,7 +381,7 @@ export default function ShelfFormModal({
                             <Form.Item
                               {...restField}
                               className="mb-0"
-                              label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><FileText size={14} className="text-[#185C4D]" /> ລາຍລະອຽດເພີ່ມເຕີມ</span>}
+                              label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><FileText size={14} className="text-primary" /> ລາຍລະອຽດເພີ່ມເຕີມ</span>}
                               name={[field.name, 'description']}
                             >
                               <Input.TextArea placeholder="ໝາຍເຫດ ຫຼື ລາຍລະອຽດຂອງຊັ້ນວາງ..." rows={2} className={cn(inputCls, 'h-auto py-3 resize-none')} />
@@ -396,7 +396,7 @@ export default function ShelfFormModal({
                           onClick={() => add({ maxQty: 30 })}
                           block
                           icon={<Plus size={18} strokeWidth={2.5} />}
-                          className="h-14 rounded-3xl border-2 border-dashed border-[#185C4D]/30 text-[#185C4D] hover:text-[#185C4D] hover:border-[#185C4D] hover:bg-[#185C4D]/5 transition-all duration-300 font-bold flex items-center justify-center gap-2 mt-4 shadow-sm"
+                          className="h-14 rounded-3xl border-2 border-dashed border-primary/30 text-primary hover:text-primary hover:border-primary hover:bg-primary/5 transition-all duration-300 font-bold flex items-center justify-center gap-2 mt-4 shadow-sm"
                         >
                           ເພີ່ມຊັ້ນວາງໃໝ່
                         </Button>
@@ -413,7 +413,7 @@ export default function ShelfFormModal({
                   className="mb-0 p-5 bg-white/60 backdrop-blur-xl rounded-3xl border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
                   name="isActive"
                   valuePropName="checked"
-                  label={<span className="flex items-center gap-1.5 text-[14px] font-black text-slate-700 ml-1"><Sparkles size={16} className="text-[#185C4D]" /> ສະຖານະການນຳໃຊ້ (Status)</span>}
+                  label={<span className="flex items-center gap-1.5 text-[14px] font-black text-slate-700 ml-1"><Sparkles size={16} className="text-primary" /> ສະຖານະການນຳໃຊ້ (Status)</span>}
                 >
                   <Switch checkedChildren="Active" unCheckedChildren="Inactive" className="ml-auto" />
                 </Form.Item>
@@ -428,7 +428,7 @@ export default function ShelfFormModal({
                 type="primary"
                 htmlType="submit"
                 loading={isLoading}
-                className="h-12 px-10 rounded-[20px] bg-linear-to-r from-[#185C4D] to-[#206E5B] font-black shadow-[0_8px_20px_rgba(24,92,77,0.25)] hover:shadow-[0_12px_28px_rgba(24,92,77,0.35)] transition-all hover:-translate-y-0.5 border-none flex items-center gap-2"
+                className="h-12 px-10 rounded-[20px] bg-linear-to-r from-primary to-primary-light font-black shadow-primary-md hover:shadow-primary-lg transition-all hover:-translate-y-0.5 border-none flex items-center gap-2"
               >
                 ບັນທຶກຂໍ້ມູນ <ArrowRight size={18} strokeWidth={2.5} />
               </Button>

@@ -80,7 +80,7 @@ export default function DepartmentsPage() {
         <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-white/60 backdrop-blur-md shadow-sm border border-white/80 flex items-center justify-center shrink-0">
-              <Building2 className="text-[#185C4D] w-6 h-6" />
+              <Building2 className="text-primary w-6 h-6" />
             </div>
             <div>
               <h1 className="text-2xl font-bold text-slate-800 tracking-tight">ຂໍ້ມູນຝ່າຍ (HRM)</h1>
@@ -105,7 +105,7 @@ export default function DepartmentsPage() {
                 icon={<RefreshCw size={18} className={isSyncing ? "animate-spin" : ""} strokeWidth={2.5} />}
                 onClick={handleSync}
                 loading={isSyncing}
-                className="rounded-xl bg-[#185C4D] hover:bg-[#0f3d31] border-none shadow-sm hover:shadow-md transition-all px-6 font-medium h-11"
+                className="rounded-xl bg-primary hover:bg-primary-dark border-none shadow-sm hover:shadow-md transition-all px-6 font-medium h-11"
               >
                 ດຶງຂໍ້ມູນຫຼ້າສຸດ (Sync)
               </Button>

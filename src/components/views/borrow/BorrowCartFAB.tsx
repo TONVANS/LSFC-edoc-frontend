@@ -28,7 +28,7 @@ export default function BorrowCartFAB() {
         <Badge count={itemCount} offset={[-4, 4]} color="#f43f5e">
           <button
             onClick={() => setIsDrawerOpen(true)}
-            className="w-16 h-16 bg-linear-to-r from-[#185C4D] to-[#206E5B] rounded-full flex items-center justify-center text-white shadow-xl shadow-[#185C4D]/30 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer border-none outline-none group"
+            className="w-16 h-16 bg-linear-to-r from-primary to-primary-light rounded-full flex items-center justify-center text-white shadow-xl shadow-primary/30 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer border-none outline-none group"
             aria-label="Open Borrow Cart"
           >
             <ShoppingCart size={28} className="group-hover:scale-110 transition-transform duration-300" />

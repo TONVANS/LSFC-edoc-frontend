@@ -41,8 +41,8 @@ export default function UserListView() {
     <div className="w-full flex flex-col gap-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#1C1C1E] tracking-tight">ຄຸ້ມຄອງຜູ້ໃຊ້</h1>
-          <p className="text-[#737373] text-sm mt-1">ຄຸ້ມຄອງຂໍ້ມູນຜູ້ໃຊ້, ສິດທິການນຳໃຊ້ ແລະ ສະຖານະ.</p>
+          <h1 className="text-2xl font-bold text-ink tracking-tight">ຄຸ້ມຄອງຜູ້ໃຊ້</h1>
+          <p className="text-ink-muted text-sm mt-1">ຄຸ້ມຄອງຂໍ້ມູນຜູ້ໃຊ້, ສິດທິການນຳໃຊ້ ແລະ ສະຖານະ.</p>
         </div>
         <div className="flex items-center gap-3">
           <Button 
@@ -60,7 +60,7 @@ export default function UserListView() {
       <div className="bg-[rgba(255,255,255,0.7)] backdrop-blur-lg border border-white/60 p-4 rounded-2xl shadow-soft flex flex-wrap gap-4 items-center">
         <Input 
           placeholder="ຄົ້ນຫາດ້ວຍຊື່, ລະຫັດພະນັກງານ..." 
-          prefix={<Search size={16} className="text-[#737373]" />}
+          prefix={<Search size={16} className="text-ink-muted" />}
           className="max-w-xs rounded-xl bg-white/70 hover:bg-white focus:bg-white border-white/80"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -95,7 +95,7 @@ export default function UserListView() {
       <div className="w-full bg-[rgba(255,255,255,0.7)] backdrop-blur-lg border border-white/60 p-6 rounded-2xl shadow-soft overflow-x-auto">
         <div className="min-w-[800px]">
           {/* Header */}
-          <div className="bg-linear-to-r from-[#185C4D] to-[#398270] text-white grid grid-cols-12 gap-4 py-4 px-6 rounded-2xl shadow-sm mb-4 text-sm font-medium tracking-wide">
+          <div className="bg-linear-to-r from-primary to-primary-light text-white grid grid-cols-12 gap-4 py-4 px-6 rounded-2xl shadow-sm mb-4 text-sm font-medium tracking-wide">
             <div className="col-span-3">ຊື່ພະນັກງານ</div>
             <div className="col-span-2">ລະຫັດພະນັກງານ</div>
             <div className="col-span-3">ພະແນກ / ຝ່າຍ</div>
@@ -125,19 +125,19 @@ export default function UserListView() {
                     style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}
                   >
                     <div className="col-span-3 flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-[#185C4D] font-bold shadow-sm">
+                      <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-primary font-bold shadow-sm">
                         {user.firstNameLa?.charAt(0) || 'U'}
                       </div>
-                      <span className="font-semibold text-[#1C1C1E] truncate">{fullName}</span>
+                      <span className="font-semibold text-ink truncate">{fullName}</span>
                     </div>
-                    <div className="col-span-2 text-[#737373] font-medium">{user.empCode}</div>
+                    <div className="col-span-2 text-ink-muted font-medium">{user.empCode}</div>
                     <div className="col-span-3 flex flex-col">
-                      <span className="text-sm text-[#1C1C1E]">{user.departmentData?.name || '—'}</span>
-                      <span className="text-xs text-[#737373]">{user.divisions?.[0]?.name || '—'}</span>
+                      <span className="text-sm text-ink">{user.departmentData?.name || '—'}</span>
+                      <span className="text-xs text-ink-muted">{user.divisions?.[0]?.name || '—'}</span>
                     </div>
                     <div className="col-span-2 flex items-center gap-1.5">
-                      {user.role === 'SUPER_ADMIN' ? <Shield size={14} className="text-[#B83131]" /> : <UserCog size={14} className="text-[#737373]" />}
-                      <span className="text-sm font-medium text-[#1C1C1E]">{user.role}</span>
+                      {user.role === 'SUPER_ADMIN' ? <Shield size={14} className="text-status-danger-fg" /> : <UserCog size={14} className="text-ink-muted" />}
+                      <span className="text-sm font-medium text-ink">{user.role}</span>
                     </div>
                     <div className="col-span-1 text-center">
                       <div 
@@ -167,8 +167,8 @@ export default function UserListView() {
                             },
                             isPending ? {
                               key: 'approve',
-                              icon: <CheckCircle size={16} className="text-[#1A7A44]" />,
-                              label: <span className="font-medium text-[#1A7A44]">ອະນຸມັດຜູ້ໃຊ້</span>,
+                              icon: <CheckCircle size={16} className="text-status-success-fg" />,
+                              label: <span className="font-medium text-status-success-fg">ອະນຸມັດຜູ້ໃຊ້</span>,
                               onClick: () => {
                                 setSelectedUser(user);
                                 setModalAction('approve');
@@ -176,8 +176,8 @@ export default function UserListView() {
                             } : null,
                             {
                               key: 'update-role',
-                              icon: <Edit size={16} className="text-[#185C4D]" />,
-                              label: <span className="font-medium text-[#185C4D]">ປ່ຽນສິດທິຜູ້ໃຊ້</span>,
+                              icon: <Edit size={16} className="text-primary" />,
+                              label: <span className="font-medium text-primary">ປ່ຽນສິດທິຜູ້ໃຊ້</span>,
                               onClick: () => {
                                 setSelectedUser(user);
                                 setModalAction('updateRole');
@@ -194,8 +194,8 @@ export default function UserListView() {
                             },
                             {
                               key: 'reset-password',
-                              icon: <Key size={16} className="text-[#9B7016]" />,
-                              label: <span className="font-medium text-[#9B7016]">ຣີເຊັດລະຫັດຜ່ານ</span>,
+                              icon: <Key size={16} className="text-status-warning-fg" />,
+                              label: <span className="font-medium text-status-warning-fg">ຣີເຊັດລະຫັດຜ່ານ</span>,
                               onClick: () => {
                                 setSelectedUser(user);
                                 setModalAction('resetPassword');

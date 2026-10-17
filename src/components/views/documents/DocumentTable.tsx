@@ -276,7 +276,7 @@ export default function DocumentTable({
             onChange={(e) => onSearchChange(e.target.value)}
             size="large"
             allowClear
-            className="w-full sm:w-70 rounded-[16px] bg-white/60 border-white/80 hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-[#185C4D] h-11"
+            className="w-full sm:w-70 rounded-[16px] bg-white/60 border-white/80 hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-primary h-11"
           />
 
           {/* Document Type Filter */}
@@ -405,10 +405,10 @@ export default function DocumentTable({
           >
             <Button
               type="default"
-              icon={<Filter size={18} className={hasAdvancedFilters ? "text-[#185C4D]" : "text-slate-500"} />}
+              icon={<Filter size={18} className={hasAdvancedFilters ? "text-primary" : "text-slate-500"} />}
               className={`relative h-11 px-5 rounded-3xl bg-white/60 border hover:bg-white shadow-sm transition-all duration-300 flex items-center gap-2 font-semibold ${hasAdvancedFilters
-                  ? 'border-[#185C4D]/30 text-[#185C4D]'
-                  : 'border-white/80 text-slate-600 focus-within:bg-white focus-within:border-[#185C4D]'
+                  ? 'border-primary/30 text-primary'
+                  : 'border-white/80 text-slate-600 focus-within:bg-white focus-within:border-primary'
                 }`}
             >
               ຕົວກອງເພີ່ມເຕີມ
@@ -423,7 +423,7 @@ export default function DocumentTable({
         </div>
 
         {/* Total Items count badge */}
-        <div className="flex items-center gap-2 text-[14px] font-bold bg-[#185C4D]/5 px-5 py-2.5 rounded-[16px] border border-[#185C4D]/10 text-[#185C4D] shrink-0">
+        <div className="flex items-center gap-2 text-[14px] font-bold bg-primary/5 px-5 py-2.5 rounded-[16px] border border-primary/10 text-primary shrink-0">
           ທັງໝົດ <span className="text-base font-black mx-0.5">{total}</span> ລາຍການ
         </div>
       </header>
@@ -432,7 +432,7 @@ export default function DocumentTable({
       <div className="w-full bg-white/30 backdrop-blur-2xl border border-white/50 p-6 rounded-4xl shadow-glass overflow-x-auto">
         <div className="min-w-275">
           {/* Custom Header Grid */}
-          <div className="bg-[#185C4D] text-white grid grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center">
+          <div className="bg-primary text-white grid grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center">
             <div className="col-span-2 flex items-center gap-1.5"><Tag size={14} /> ເລກທີເອກະສານ</div>
             <div className="col-span-4">ຫົວຂໍ້ & ລາຍລະອຽດ</div>
             <div className="col-span-2 flex items-center gap-1.5"><FolderOpen size={14} /> ບ່ອນເກັບ / ປະເພດ</div>
@@ -445,7 +445,7 @@ export default function DocumentTable({
           {isLoading ? (
             <div className="flex justify-center items-center py-24 bg-white/20 rounded-2xl border border-white/30">
               <div className="flex flex-col items-center gap-3">
-                <div className="w-10 h-10 border-4 border-[#185C4D]/20 border-t-[#185C4D] rounded-full animate-spin" />
+                <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
                 <span className="text-slate-500 font-bold">ກຳລັງໂຫຼດຂໍ້ມູນເອກະສານ...</span>
               </div>
             </div>
@@ -538,7 +538,7 @@ export default function DocumentTable({
                             },
                             {
                               key: 'move',
-                              icon: <ArrowRightLeft size={16} className="text-[#185C4D]" />,
+                              icon: <ArrowRightLeft size={16} className="text-primary" />,
                               label: <span className="text-slate-700 font-medium text-[13px]">ຍ້າຍແຟ້ມ</span>,
                               onClick: () => onMove?.(item),
                             },
@@ -571,8 +571,8 @@ export default function DocumentTable({
                       >
                         <Button
                           type="text"
-                          className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[#185C4D]/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-[#185C4D]/30 group/btn"
-                          icon={<MoreVertical size={18} className="text-slate-400 group-hover/btn:text-[#185C4D] transition-colors" />}
+                          className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-primary/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-primary/30 group/btn"
+                          icon={<MoreVertical size={18} className="text-slate-400 group-hover/btn:text-primary transition-colors" />}
                         />
                       </Dropdown>
                     </div>

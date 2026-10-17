@@ -11,9 +11,9 @@ interface StatusBadgeProps {
 
 export default function StatusBadge({ status, children, className }: StatusBadgeProps) {
   const styles = {
-    danger: 'bg-[#FCE4E4] text-[#B83131] border-[#F8CACA]',
-    warning: 'bg-[#FDF0D5] text-[#9B7016] border-[#FBE1A9]',
-    success: 'bg-[#E1F2E8] text-[#1A7A44] border-[#BEE4CE]',
+    danger: 'bg-status-danger-bg text-status-danger-fg border-status-danger-border',
+    warning: 'bg-status-warning-bg text-status-warning-fg border-status-warning-border',
+    success: 'bg-status-success-bg text-status-success-fg border-status-success-border',
   };
 
   return (

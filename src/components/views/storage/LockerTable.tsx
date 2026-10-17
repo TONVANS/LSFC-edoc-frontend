@@ -62,7 +62,7 @@ export default function LockerTable({
             onChange={(e) => onSearchChange(e.target.value)}
             size="large"
             allowClear
-            className="w-full md:flex-1 min-w-[240px] md:max-w-[320px] rounded-[16px] bg-white/60 border-white/80 hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-[#185C4D] h-[48px]"
+            className="w-full md:flex-1 min-w-[240px] md:max-w-[320px] rounded-[16px] bg-white/60 border-white/80 hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-primary h-[48px]"
           />
 
           {!hideFilters && (
@@ -95,7 +95,7 @@ export default function LockerTable({
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-[15px] font-bold bg-[#185C4D]/5 px-5 py-3 rounded-[16px] border border-[#185C4D]/10 text-[#185C4D] shrink-0">
+        <div className="flex items-center gap-2 text-[15px] font-bold bg-primary/5 px-5 py-3 rounded-[16px] border border-primary/10 text-primary shrink-0">
           ທັງໝົດ <span className="text-lg font-black mx-0.5">{total}</span> ລາຍການ
         </div>
       </header>
@@ -113,7 +113,7 @@ export default function LockerTable({
           {isLoading ? (
             <div className="flex justify-center items-center py-20 bg-white/20 rounded-2xl">
               <div className="flex flex-col items-center gap-3">
-                <div className="w-10 h-10 border-4 border-[#185C4D]/20 border-t-[#185C4D] rounded-full animate-spin" />
+                <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
                 <span className="text-slate-500 font-bold">ກຳລັງໂຫຼດຂໍ້ມູນ...</span>
               </div>
             </div>
@@ -162,14 +162,14 @@ export default function LockerTable({
                         items: [
                           {
                             key: 'manage',
-                            icon: <ChevronRight size={18} className="text-[#185C4D]" />,
-                            label: <span className="text-[#185C4D] font-bold text-[15px]">ຈັດການຊັ້ນວາງ</span>,
+                            icon: <ChevronRight size={18} className="text-primary" />,
+                            label: <span className="text-primary font-bold text-[15px]">ຈັດການຊັ້ນວາງ</span>,
                             onClick: () => onManage?.(item),
                           },
                           {
                             key: 'move',
-                            icon: <ArrowRightLeft size={18} className="text-[#185C4D]" />,
-                            label: <span className="text-[#185C4D] font-bold text-[15px]">ຍ້າຍສາງ</span>,
+                            icon: <ArrowRightLeft size={18} className="text-primary" />,
+                            label: <span className="text-primary font-bold text-[15px]">ຍ້າຍສາງ</span>,
                             onClick: () => onMove?.(item),
                           },
                           {
@@ -196,8 +196,8 @@ export default function LockerTable({
                     >
                       <Button
                         type="text"
-                        className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-[#185C4D]/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-[#185C4D]/30 group/btn"
-                        icon={<MoreVertical size={20} className="text-slate-400 group-hover/btn:text-[#185C4D] transition-colors" />}
+                        className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-primary/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-primary/30 group/btn"
+                        icon={<MoreVertical size={20} className="text-slate-400 group-hover/btn:text-primary transition-colors" />}
                       />
                     </Dropdown>
                   </div>

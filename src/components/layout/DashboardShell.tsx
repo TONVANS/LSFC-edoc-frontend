@@ -38,7 +38,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen selection:bg-[#185C4D] selection:text-white font-lao">
+    <div className="flex min-h-screen selection:bg-primary selection:text-white font-lao">
       <Sidebar />
 
       {mounted && (

@@ -29,7 +29,7 @@ export default function UserDetailModal({ user, open, onClose }: UserDetailModal
     >
       <div className="flex flex-col gap-5 mt-2 font-lao">
         <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
-          <div className="w-14 h-14 rounded-full bg-linear-to-br from-teal-100 to-emerald-100 text-[#185C4D] flex items-center justify-center text-2xl font-extrabold shadow-sm ring-4 ring-white">
+          <div className="w-14 h-14 rounded-full bg-linear-to-br from-teal-100 to-emerald-100 text-primary flex items-center justify-center text-2xl font-extrabold shadow-sm ring-4 ring-white">
             {user.firstNameLa?.charAt(0) || 'U'}
           </div>
           <div>

@@ -118,7 +118,7 @@ export default function DivisionFormModal({
           <Button onClick={onClose} disabled={isLoading}>
             ຍົກເລີກ
           </Button>
-          <Button type="primary" htmlType="submit" loading={isLoading} className="bg-[#185C4D]">
+          <Button type="primary" htmlType="submit" loading={isLoading} className="bg-primary">
             ບັນທຶກ
           </Button>
         </div>

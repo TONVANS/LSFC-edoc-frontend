@@ -257,7 +257,7 @@ export default function MoveFormModal({
       <div className="bg-white/70 backdrop-blur-3xl rounded-[32px] overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.12)] border border-white/60 relative flex flex-col">
         
         {/* ══ HEADER ══════════════════════════════════════════ */}
-        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-[#185C4D] via-[#1c6958] to-[#257c66]">
+        <header className="relative px-10 pt-10 pb-14 overflow-hidden bg-linear-to-br from-primary via-primary-hover to-primary-light">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
           
           <button
@@ -295,7 +295,7 @@ export default function MoveFormModal({
           >
             {/* Step 1: Warehouse */}
             <Form.Item
-              label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><WarehouseIcon size={14} className="text-[#185C4D]" /> ເລືອກສາງ (Warehouse) <span className="text-rose-500">*</span></span>}
+              label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><WarehouseIcon size={14} className="text-primary" /> ເລືອກສາງ (Warehouse) <span className="text-rose-500">*</span></span>}
               name="warehouseId"
               rules={[{ required: true, message: 'ກະລຸນາເລືອກສາງ!' }]}
             >
@@ -312,7 +312,7 @@ export default function MoveFormModal({
             {/* Step 2: Locker (For Folder and Document) */}
             {(type === 'folder' || type === 'document') && (
               <Form.Item
-                label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><LockerIcon size={14} className="text-[#185C4D]" /> ເລືອກລັອກເກີ (Locker) <span className="text-rose-500">*</span></span>}
+                label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><LockerIcon size={14} className="text-primary" /> ເລືອກລັອກເກີ (Locker) <span className="text-rose-500">*</span></span>}
                 name="lockerId"
                 rules={[{ required: true, message: 'ກະລຸນາເລືອກລັອກເກີ!' }]}
               >
@@ -330,7 +330,7 @@ export default function MoveFormModal({
             {/* Step 3: Shelf (For Folder and Document) */}
             {(type === 'folder' || type === 'document') && (
               <Form.Item
-                label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><ShelfIcon size={14} className="text-[#185C4D]" /> ເລືອກຊັ້ນວາງ (Shelf) <span className="text-rose-500">*</span></span>}
+                label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><ShelfIcon size={14} className="text-primary" /> ເລືອກຊັ້ນວາງ (Shelf) <span className="text-rose-500">*</span></span>}
                 name="shelfId"
                 rules={[{ required: type === 'folder', message: 'ກະລຸນາເລືອກຊັ້ນວາງ!' }]}
               >
@@ -348,7 +348,7 @@ export default function MoveFormModal({
             {/* Step 4: Folder (For Document Only) */}
             {type === 'document' && (
               <Form.Item
-                label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><FolderIcon size={14} className="text-[#185C4D]" /> ເລືອກແຟ້ມ (Folder) <span className="text-rose-500">*</span></span>}
+                label={<span className="flex items-center gap-1.5 text-[13px] font-bold text-slate-700 ml-1"><FolderIcon size={14} className="text-primary" /> ເລືອກແຟ້ມ (Folder) <span className="text-rose-500">*</span></span>}
                 name="folderId"
                 rules={[{ required: true, message: 'ກະລຸນາເລືອກແຟ້ມເອກະສານ!' }]}
               >
@@ -375,7 +375,7 @@ export default function MoveFormModal({
                 type="primary"
                 htmlType="submit"
                 loading={isSubmitting}
-                className="h-12 px-10 rounded-2xl bg-linear-to-r from-[#185C4D] to-[#206E5B] font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2 cursor-pointer text-white"
+                className="h-12 px-10 rounded-2xl bg-linear-to-r from-primary to-primary-light font-black shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 border-none flex items-center gap-2 cursor-pointer text-white"
               >
                 ຢືນຢັນການຍ້າຍ <ArrowRight size={18} strokeWidth={2.5} />
               </Button>

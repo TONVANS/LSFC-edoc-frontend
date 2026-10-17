@@ -41,7 +41,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
   };
 
   const inputCls =
-    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-[#185C4D]/50 focus:bg-white focus:border-[#185C4D] focus:shadow-[0_0_0_4px_rgba(24,92,77,0.1)] text-slate-800 font-medium px-5 h-12 w-full';
+    'rounded-2xl bg-white/40 backdrop-blur-md border-white/60 shadow-sm transition-all duration-300 hover:bg-white/60 hover:border-primary/50 focus:bg-white focus:border-primary focus:shadow-primary-sm text-slate-800 font-medium px-5 h-12 w-full';
 
   return (
     <Modal

@@ -20,11 +20,11 @@ export default function KonoListView() {
       {/* Top Header / Actions */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#1C1C1E] tracking-tight">Kono Management</h1>
-          <p className="text-[#737373] text-sm mt-1">Manage physical document boxes (Konos) and generate QR codes.</p>
+          <h1 className="text-2xl font-bold text-ink tracking-tight">Kono Management</h1>
+          <p className="text-ink-muted text-sm mt-1">Manage physical document boxes (Konos) and generate QR codes.</p>
         </div>
         <div className="flex items-center gap-3">
-          <Button icon={<QrCode size={16} />} className="rounded-xl bg-white/60 border-white/80 shadow-soft text-[#1C1C1E]">
+          <Button icon={<QrCode size={16} />} className="rounded-xl bg-white/60 border-white/80 shadow-soft text-ink">
             Bulk Print QR
           </Button>
           <Button type="primary" icon={<Plus size={16} />} className="shadow-soft hover:-translate-y-0.5 transition-transform">
@@ -37,7 +37,7 @@ export default function KonoListView() {
       <div className="bg-white/40 backdrop-blur-2xl border border-white/60 p-4 rounded-2xl shadow-[0_8px_32px_rgba(31,38,135,0.04)] flex flex-wrap gap-4 items-center">
         <Input 
           placeholder="Search Kono ID or Location..." 
-          prefix={<Search size={16} className="text-[#737373]" />}
+          prefix={<Search size={16} className="text-ink-muted" />}
           className="max-w-xs rounded-xl bg-white/70 hover:bg-white focus:bg-white border-white/80"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -59,7 +59,7 @@ export default function KonoListView() {
             { value: 'full', label: 'Full' },
           ]}
         />
-        <Button icon={<Filter size={16} />} className="ml-auto rounded-xl bg-white/60 border-white/80 text-[#1C1C1E]">
+        <Button icon={<Filter size={16} />} className="ml-auto rounded-xl bg-white/60 border-white/80 text-ink">
           More Filters
         </Button>
       </div>
@@ -71,18 +71,18 @@ export default function KonoListView() {
           <div key={kono.id} className="bg-white/40 backdrop-blur-2xl border border-white/60 p-4 rounded-[24px] shadow-[0_8px_32px_rgba(31,38,135,0.04)] transition-all duration-300 hover:bg-white/60 hover:-translate-y-1">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-white/60 rounded-xl text-[#185C4D]">
+                <div className="p-2 bg-white/60 rounded-xl text-primary">
                   <Inbox size={20} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#1C1C1E]">{kono.name}</h3>
-                  <p className="text-xs text-[#737373] truncate w-32" title={kono.location}>{kono.location}</p>
+                  <h3 className="font-bold text-ink">{kono.name}</h3>
+                  <p className="text-xs text-ink-muted truncate w-32" title={kono.location}>{kono.location}</p>
                 </div>
               </div>
               {kono.isLocked && (
                 <Tooltip title={`Locked: In use by ${kono.lockedBy}`}>
-                  <div className="w-8 h-8 rounded-full bg-[#FDF0D5] flex items-center justify-center">
-                    <Lock size={14} className="text-[#9B7016]" />
+                  <div className="w-8 h-8 rounded-full bg-status-warning-bg flex items-center justify-center">
+                    <Lock size={14} className="text-status-warning-fg" />
                   </div>
                 </Tooltip>
               )}
@@ -91,21 +91,21 @@ export default function KonoListView() {
             {/* Inner Details - Level 2 Glass */}
             <div className="bg-white/60 backdrop-blur-lg border border-white/80 p-3 rounded-2xl shadow-sm mt-4">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-xs font-semibold text-[#737373]">Capacity</span>
-                <span className="text-xs font-bold text-[#1C1C1E]">{kono.docCount} / {kono.maxCount} Docs</span>
+                <span className="text-xs font-semibold text-ink-muted">Capacity</span>
+                <span className="text-xs font-bold text-ink">{kono.docCount} / {kono.maxCount} Docs</span>
               </div>
-              <div className="w-full bg-[#E2D3B8]/30 rounded-full h-1.5 mb-3">
+              <div className="w-full bg-app-bg/30 rounded-full h-1.5 mb-3">
                 <div 
-                  className={`h-1.5 rounded-full ${kono.status === 'Full' ? 'bg-[#B83131]' : 'bg-[#185C4D]'}`} 
+                  className={`h-1.5 rounded-full ${kono.status === 'Full' ? 'bg-status-danger-fg' : 'bg-primary'}`} 
                   style={{ width: `${(kono.docCount / kono.maxCount) * 100}%` }}
                 ></div>
               </div>
               <div className="flex justify-between items-center">
                 <Badge 
                   status={kono.status === 'Available' ? 'success' : kono.status === 'In Use' ? 'warning' : 'error'} 
-                  text={<span className="text-xs font-medium text-[#1C1C1E]">{kono.status}</span>} 
+                  text={<span className="text-xs font-medium text-ink">{kono.status}</span>} 
                 />
-                <Button type="link" size="small" icon={<QrCode size={14} />} className="text-[#185C4D] p-0 font-medium text-xs">Print</Button>
+                <Button type="link" size="small" icon={<QrCode size={14} />} className="text-primary p-0 font-medium text-xs">Print</Button>
               </div>
             </div>
           </div>
