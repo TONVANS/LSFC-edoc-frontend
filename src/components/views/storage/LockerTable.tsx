@@ -100,9 +100,9 @@ export default function LockerTable({
         </div>
       </header>
 
-      <div className="w-full p-6 overflow-x-auto surface-card">
-        <div className="min-w-[1000px]">
-          <div className="bg-table-header text-white grid grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
+      <div className="@container w-full p-3 sm:p-6 surface-card">
+        <div>
+          <div className="hidden @min-[780px]:grid bg-table-header text-white grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
             <div className="col-span-2">ລະຫັດລັອກເກີ</div>
             <div className="col-span-3">ຊື່ລັອກເກີ</div>
             <div className="col-span-2">ສາງທີ່ຕັ້ງຢູ່</div>
@@ -129,10 +129,10 @@ export default function LockerTable({
               {data.map(item => (
                 <div
                   key={item.id}
-                  className="group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer surface-card"
+                  className="group relative flex flex-col gap-2.5 p-4 @min-[780px]:grid @min-[780px]:grid-cols-12 @min-[780px]:gap-4 @min-[780px]:items-center @min-[780px]:py-5 @min-[780px]:px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer surface-card"
                   onClick={() => onManage?.(item)}
                 >
-                  <div className="col-span-2">
+                  <div className="col-span-2 min-h-10 flex items-center pr-14 @min-[780px]:min-h-0 @min-[780px]:pr-0">
                     <span className="inline-flex items-center font-mono font-bold text-[13px] text-slate-600 bg-white/60 border border-slate-200/50 px-3 py-1.5 rounded-xl shadow-sm">
                       {item.code}
                     </span>
@@ -142,7 +142,7 @@ export default function LockerTable({
                     <div className="w-10 h-10 rounded-xl bg-linear-to-br from-teal-500/10 to-emerald-600/10 flex items-center justify-center shrink-0 border border-teal-200/30 shadow-sm group-hover:scale-110 transition-transform duration-500">
                       <LockerIcon className="text-teal-600 w-5 h-5" strokeWidth={2.5} />
                     </div>
-                    <span className="font-bold text-slate-800 text-[15px] truncate">{item.name || 'ບໍ່ມີຊື່'}</span>
+                    <span className="font-bold text-slate-800 text-[15px] break-words min-w-0 @min-[780px]:truncate">{item.name || 'ບໍ່ມີຊື່'}</span>
                   </div>
 
                   <div className="col-span-2 flex flex-col items-start gap-1">
@@ -152,11 +152,11 @@ export default function LockerTable({
 
                   </div>
 
-                  <div className="col-span-4 pr-4">
+                  <div className="col-span-4 @min-[780px]:pr-4">
                     <span className="text-slate-500 text-[14px] font-medium line-clamp-2 leading-relaxed">{item.description || 'ບໍ່ມີລາຍລະອຽດ'}</span>
                   </div>
 
-                  <div className="col-span-1 flex justify-center" onClick={(e) => e.stopPropagation()}>
+                  <div className="absolute top-3 right-3 @min-[780px]:static col-span-1 flex justify-center" onClick={(e) => e.stopPropagation()}>
                     <Dropdown
                       menu={{
                         items: [
