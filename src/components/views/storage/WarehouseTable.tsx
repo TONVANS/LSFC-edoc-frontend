@@ -93,9 +93,9 @@ export default function WarehouseTable({
         </div>
       </header>
 
-      <div className="w-full bg-white/30 backdrop-blur-2xl border border-white/50 p-6 rounded-4xl shadow-glass overflow-x-auto">
-        <div className="min-w-250">
-          <div className="bg-table-header text-white grid grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
+      <div className="@container w-full p-3 sm:p-6 surface-card">
+        <div>
+          <div className="hidden @min-[780px]:grid bg-table-header text-white grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
             <div className="col-span-1">ລະຫັດສາງ</div>
             <div className="col-span-3">ຊື່ສາງເກັບມ້ຽນ</div>
             <div className="col-span-3">ທີ່ຕັ້ງ</div>
@@ -123,10 +123,10 @@ export default function WarehouseTable({
                 return (
                   <div
                     key={item.id}
-                    className="group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer surface-card"
+                    className="group relative flex flex-col gap-2.5 p-4 @min-[780px]:grid @min-[780px]:grid-cols-12 @min-[780px]:gap-4 @min-[780px]:items-center @min-[780px]:py-5 @min-[780px]:px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer surface-card"
                     onClick={() => onManage?.(item)}
                   >
-                    <div className="col-span-1 min-w-0 flex items-center">
+                    <div className="col-span-1 min-w-0 min-h-10 flex items-center pr-14 @min-[780px]:min-h-0 @min-[780px]:pr-0">
                       <span className="inline-flex items-center font-mono font-bold text-[13px] text-slate-600 bg-white/60 border border-slate-200/50 px-3 py-1.5 rounded-xl shadow-sm max-w-full" title={item.code}>
                         <span className="truncate">{item.code}</span>
                       </span>
@@ -136,14 +136,14 @@ export default function WarehouseTable({
                       <div className="w-10 h-10 rounded-xl bg-linear-to-br from-blue-500/10 to-indigo-600/10 flex items-center justify-center shrink-0 border border-blue-200/30 shadow-sm group-hover:scale-110 transition-transform duration-500">
                         <WarehouseIcon className="text-blue-600 w-5 h-5" strokeWidth={2.5} />
                       </div>
-                      <span className="font-bold text-slate-800 text-[15px] truncate flex-1 min-w-0" title={item.name}>{item.name}</span>
+                      <span className="font-bold text-slate-800 text-[15px] break-words @min-[780px]:truncate flex-1 min-w-0" title={item.name}>{item.name}</span>
                     </div>
 
                     <div className="col-span-3 flex items-center gap-2 min-w-0">
                       {item.department?.name ? (
                         <>
                           <Building2 size={16} className="text-slate-400 shrink-0" />
-                          <span className="text-slate-700 text-[14px] font-medium truncate flex-1 min-w-0" title={item.department.name}>
+                          <span className="text-slate-700 text-[14px] font-medium break-words @min-[780px]:truncate flex-1 min-w-0" title={item.department.name}>
                             {item.department.name} {item.division?.name ? `> ${item.division.name}` : ''}
                           </span>
                         </>
@@ -152,11 +152,11 @@ export default function WarehouseTable({
                       )}
                     </div>
 
-                    <div className="col-span-4 pr-4 min-w-0">
+                    <div className="col-span-4 @min-[780px]:pr-4 min-w-0">
                       <span className="text-slate-500 text-[14px] font-medium line-clamp-2 leading-relaxed" title={item.description || ''}>{item.description || 'ບໍ່ມີລາຍລະອຽດ'}</span>
                     </div>
 
-                    <div className="col-span-1 flex justify-center" onClick={(e) => e.stopPropagation()}>
+                    <div className="absolute top-3 right-3 @min-[780px]:static col-span-1 flex justify-center" onClick={(e) => e.stopPropagation()}>
                       <Dropdown
                         menu={{
                           items: [
