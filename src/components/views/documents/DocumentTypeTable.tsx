@@ -39,7 +39,7 @@ export default function DocumentTypeTable({
             onChange={(e) => onSearchChange(e.target.value)}
             size="large"
             allowClear
-            className="flex-1 min-w-[240px] max-w-[320px] rounded-[16px] bg-white/60 border-white/80 hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-primary h-[48px]"
+            className="w-full sm:flex-1 sm:min-w-[240px] sm:max-w-[320px] rounded-[16px] bg-white/60 border-white/80 hover:bg-white focus-within:bg-white shadow-sm transition-all duration-300 focus-within:border-primary h-[48px]"
           />
         </div>
 
@@ -48,9 +48,9 @@ export default function DocumentTypeTable({
         </div>
       </header>
 
-      <div className="w-full p-6 overflow-x-auto surface-card">
-        <div className="min-w-[900px]">
-          <div className="bg-primary text-white grid grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
+      <div className="@container w-full p-3 sm:p-6 surface-card">
+        <div>
+          <div className="hidden @min-[900px]:grid bg-primary text-white grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
             <div className="col-span-2">ລະຫັດ</div>
             <div className="col-span-3">ຊື່ປະເພດເອກະສານ</div>
             <div className="col-span-4">ລາຍລະອຽດ</div>
@@ -78,7 +78,7 @@ export default function DocumentTypeTable({
                 return (
                   <div 
                     key={item.id} 
-                    className="group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass surface-card"
+                    className="group relative flex flex-col gap-2.5 p-4 pr-16 @min-[900px]:grid @min-[900px]:grid-cols-12 @min-[900px]:gap-4 @min-[900px]:items-center @min-[900px]:py-5 @min-[900px]:px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass surface-card"
                   >
                     <div className="col-span-2">
                       <span className="inline-flex items-center font-mono font-bold text-[13px] text-slate-600 bg-white/60 border border-slate-200/50 px-3 py-1.5 rounded-xl shadow-sm">
@@ -90,11 +90,11 @@ export default function DocumentTypeTable({
                       <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary/10 to-primary-light/10 flex items-center justify-center shrink-0 border border-primary/10 shadow-sm group-hover:scale-110 transition-transform duration-500">
                         <FileText className="text-primary w-5 h-5" strokeWidth={2.5} />
                       </div>
-                      <span className="font-bold text-slate-800 text-[15px] truncate">{item.name}</span>
+                      <span className="font-bold text-slate-800 text-[15px] break-words @min-[900px]:truncate">{item.name}</span>
                     </div>
 
-                    <div className="col-span-4 pr-4">
-                      <span className="text-slate-500 text-[14px] font-medium line-clamp-1 leading-relaxed">{item.description || 'ບໍ່ມີລາຍລະອຽດ'}</span>
+                    <div className="col-span-4 @min-[900px]:pr-4">
+                      <span className="text-slate-500 text-[14px] font-medium line-clamp-2 @min-[900px]:line-clamp-1 leading-relaxed">{item.description || 'ບໍ່ມີລາຍລະອຽດ'}</span>
                     </div>
 
                     <div className="col-span-2">
@@ -103,7 +103,7 @@ export default function DocumentTypeTable({
                       </span>
                     </div>
 
-                    <div className="col-span-1 flex justify-center">
+                    <div className="absolute top-3 right-3 @min-[900px]:static col-span-1 flex justify-center">
                       <Dropdown 
                         menu={{ 
                           items: [
