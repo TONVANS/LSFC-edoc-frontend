@@ -429,10 +429,10 @@ export default function DocumentTable({
       </header>
 
       {/* ── Table Container ── */}
-      <div className="w-full bg-white/30 backdrop-blur-2xl border border-white/50 p-6 rounded-4xl shadow-glass overflow-x-auto">
-        <div className="min-w-275">
+      <div className="@container w-full p-3 sm:p-6 surface-card">
+        <div>
           {/* Custom Header Grid */}
-          <div className="bg-primary text-white grid grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center">
+          <div className="hidden @min-[1100px]:grid bg-primary text-white grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center">
             <div className="col-span-2 flex items-center gap-1.5"><Tag size={14} /> ເລກທີເອກະສານ</div>
             <div className="col-span-4">ຫົວຂໍ້ & ລາຍລະອຽດ</div>
             <div className="col-span-2 flex items-center gap-1.5"><FolderOpen size={14} /> ບ່ອນເກັບ / ປະເພດ</div>
@@ -465,7 +465,7 @@ export default function DocumentTable({
                 return (
                   <div
                     key={item.id}
-                    className="group grid grid-cols-12 gap-4 items-center py-4.5 px-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass surface-card"
+                    className="group relative flex flex-col gap-2 p-4 pr-16 @min-[1100px]:grid @min-[1100px]:grid-cols-12 @min-[1100px]:gap-4 @min-[1100px]:items-center @min-[1100px]:py-4.5 @min-[1100px]:px-6 @min-[1100px]:pr-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass surface-card"
                   >
                     {/* Column 1: Document Number */}
                     <div className="col-span-2">
@@ -475,12 +475,12 @@ export default function DocumentTable({
                     </div>
 
                     {/* Column 2: Title and Description */}
-                    <div className="col-span-4 flex flex-col justify-center min-w-0 pr-4">
-                      <span className="font-bold text-slate-800 text-[15px] truncate leading-normal" title={item.title}>
+                    <div className="col-span-4 flex flex-col justify-center min-w-0 @min-[1100px]:pr-4">
+                      <span className="font-bold text-slate-800 text-[15px] break-words @min-[1100px]:truncate leading-normal" title={item.title}>
                         {item.title}
                       </span>
                       {item.description && (
-                        <span className="text-slate-400 text-[12px] font-medium truncate mt-0.5" title={item.description}>
+                        <span className="text-slate-400 text-[12px] font-medium line-clamp-2 @min-[1100px]:line-clamp-1 mt-0.5" title={item.description}>
                           {item.description}
                         </span>
                       )}
@@ -497,7 +497,7 @@ export default function DocumentTable({
                     </div>
 
                     {/* Column 4: Retention and Contract Status */}
-                    <div className="col-span-2 flex flex-col gap-1 items-start">
+                    <div className="col-span-2 flex flex-wrap gap-1 items-start @min-[1100px]:flex-col">
                       {getRetentionBadge(item.retentionStatus)}
                       {getContractBadge(item.isContractBound)}
                     </div>
@@ -520,7 +520,7 @@ export default function DocumentTable({
 
 
                     {/* Column 7: Actions */}
-                    <div className="col-span-0.5 flex justify-end">
+                    <div className="absolute top-3 right-3 @min-[1100px]:static col-span-0.5 flex justify-end">
                       <Dropdown
                         menu={{
                           items: [
@@ -571,7 +571,7 @@ export default function DocumentTable({
                       >
                         <Button
                           type="text"
-                          className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-primary/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-primary/30 group/btn"
+                          className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-primary/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-primary/30 group/btn"
                           icon={<MoreVertical size={18} className="text-slate-400 group-hover/btn:text-primary transition-colors" />}
                         />
                       </Dropdown>

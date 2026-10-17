@@ -56,6 +56,20 @@ body {
   box-shadow: var(--shadow-surface);
 }
 
+/* Touch-friendly antd pagination on phones and touch tablets (min 40px tap targets) */
+@media (max-width: 767px), (pointer: coarse) {
+  main .ant-pagination .ant-pagination-item,
+  main .ant-pagination .ant-pagination-prev,
+  main .ant-pagination .ant-pagination-next,
+  main .ant-pagination .ant-pagination-jump-prev,
+  main .ant-pagination .ant-pagination-jump-next,
+  main .ant-pagination .ant-pagination-item-link {
+    min-width: 40px;
+    height: 40px;
+    line-height: 38px;
+  }
+}
+
 .glass-panel {
   background-color: rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(16px);
