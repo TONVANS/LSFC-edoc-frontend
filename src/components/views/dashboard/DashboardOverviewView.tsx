@@ -339,7 +339,7 @@ export default function DashboardOverviewView() {
                 <Clock size={14} className="text-primary" />
                 <span className="font-medium">{currentTime || '00:00:00'}</span>
                 {lastFetchedAt && (
-                  <span className="text-[10px] text-ink-muted hidden sm:inline border-l border-slate-200 pl-2">
+                  <span className="text-[11px] text-ink-muted hidden sm:inline border-l border-slate-200 pl-2">
                     ຊິງຄ໌ລ່າສຸດ {lastFetchedAt.toLocaleTimeString('lo-LA', { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 )}
@@ -359,7 +359,7 @@ export default function DashboardOverviewView() {
               {/* Create Doc Quick Button */}
               <button
                 onClick={() => router.push('/dashboard/documents')}
-                className="cursor-pointer font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/25 flex items-center gap-1.5"
+                className="cursor-pointer font-bold text-xs sm:text-sm px-4 py-2.5 min-h-10 sm:min-h-0 rounded-xl bg-primary hover:bg-primary-dark text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/25 flex items-center gap-1.5"
               >
                 <Plus size={16} />
                 <span>ເພີ່ມເອກະສານ</span>
@@ -784,7 +784,7 @@ export default function DashboardOverviewView() {
             <div className="flex bg-white/70 p-1 rounded-xl border border-white/90 shadow-xs">
               <button
                 onClick={() => setDistTab('department')}
-                className={`cursor-pointer px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`cursor-pointer px-3.5 py-1.5 rounded-lg text-xs font-medium min-h-10 sm:min-h-0 transition-all ${
                   distTab === 'department'
                     ? 'bg-primary text-white shadow-xs'
                     : 'text-ink-muted hover:text-ink'
@@ -794,7 +794,7 @@ export default function DashboardOverviewView() {
               </button>
               <button
                 onClick={() => setDistTab('division')}
-                className={`cursor-pointer px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`cursor-pointer px-3.5 py-1.5 rounded-lg text-xs font-medium min-h-10 sm:min-h-0 transition-all ${
                   distTab === 'division'
                     ? 'bg-primary text-white shadow-xs'
                     : 'text-ink-muted hover:text-ink'
@@ -865,7 +865,7 @@ export default function DashboardOverviewView() {
                       </div>
                       <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
                         <span className="text-xs font-extrabold text-ink min-w-[70px] text-right">
-                          {dept.documentCount} <span className="text-[10px] font-normal text-ink-muted">ສະບັບ</span>
+                          {dept.documentCount} <span className="text-[11px] font-normal text-ink-muted">ສະບັບ</span>
                         </span>
                         <span className="text-[11px] font-semibold text-primary bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 min-w-[50px] text-center">
                           {percent}%
@@ -875,7 +875,7 @@ export default function DashboardOverviewView() {
                             e.stopPropagation();
                             handleDepartmentChange(isSelected ? 'ALL' : String(dept.departmentId));
                           }}
-                          className={`cursor-pointer text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-all ${
+                          className={`cursor-pointer text-[11px] font-semibold px-2.5 py-1 rounded-lg min-h-10 sm:min-h-0 transition-all ${
                             isSelected
                               ? 'bg-rose-100 text-rose-700 hover:bg-rose-200'
                               : 'bg-primary/10 text-primary hover:bg-primary hover:text-white'
@@ -893,7 +893,7 @@ export default function DashboardOverviewView() {
             {filteredDepartments.length > 7 && (
               <button
                 onClick={() => setShowAllDepts(!showAllDepts)}
-                className="cursor-pointer mt-2 py-2.5 px-4 rounded-xl bg-white/60 hover:bg-white text-xs font-semibold text-primary border border-white transition-all text-center self-center shadow-xs"
+                className="cursor-pointer mt-2 py-2.5 px-4 min-h-10 rounded-xl bg-white/60 hover:bg-white text-xs font-semibold text-primary border border-white transition-all text-center self-center shadow-xs"
               >
                 {showAllDepts ? 'ສະແດງໜ້ອຍລົງ' : `ສະແດງທັງໝົດອີກ ${filteredDepartments.length - 7} ຝ່າຍ`}
               </button>
@@ -942,7 +942,7 @@ export default function DashboardOverviewView() {
                       </div>
                       <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
                         <span className="text-xs font-extrabold text-ink min-w-[70px] text-right">
-                          {div.documentCount} <span className="text-[10px] font-normal text-ink-muted">ສະບັບ</span>
+                          {div.documentCount} <span className="text-[11px] font-normal text-ink-muted">ສະບັບ</span>
                         </span>
                         <span className="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-100 min-w-[50px] text-center">
                           {percent}%
@@ -977,7 +977,7 @@ export default function DashboardOverviewView() {
             </div>
             <button
               onClick={() => router.push('/dashboard/document-types')}
-              className="cursor-pointer text-xs font-semibold text-primary hover:underline flex items-center gap-0.5"
+              className="cursor-pointer text-xs font-semibold text-primary hover:underline flex min-h-10 sm:min-h-0 items-center gap-0.5"
             >
               ຈັດການປະເພດ <ArrowUpRight size={14} />
             </button>
@@ -1012,7 +1012,7 @@ export default function DashboardOverviewView() {
                 <span className="text-2xl font-black text-ink leading-none">
                   {stats.summary?.documents || 0}
                 </span>
-                <span className="text-[10px] font-medium text-ink-muted mt-0.5">ເອກະສານລວມ</span>
+                <span className="text-[11px] font-medium text-ink-muted mt-0.5">ເອກະສານລວມ</span>
               </div>
             </ChartBox>
 
@@ -1032,7 +1032,7 @@ export default function DashboardOverviewView() {
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <span className="font-extrabold text-ink">{item.value} ສະບັບ</span>
-                      <span className="text-[10px] font-bold text-ink-muted bg-slate-100 px-1.5 py-0.5 rounded">
+                      <span className="text-[11px] font-bold text-ink-muted bg-slate-100 px-1.5 py-0.5 rounded">
                         {item.percentage}%
                       </span>
                     </div>
@@ -1066,7 +1066,7 @@ export default function DashboardOverviewView() {
             </div>
             <button
               onClick={() => router.push('/dashboard/document-expired')}
-              className="cursor-pointer text-xs font-semibold text-primary hover:underline flex items-center gap-0.5"
+              className="cursor-pointer text-xs font-semibold text-primary hover:underline flex min-h-10 sm:min-h-0 items-center gap-0.5"
             >
               ເອກະສານໝົດອາຍຸ <ArrowUpRight size={14} />
             </button>
@@ -1076,29 +1076,29 @@ export default function DashboardOverviewView() {
           <div className="grid grid-cols-3 gap-2.5 mb-4">
             {/* Active */}
             <div className="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-100 flex flex-col items-center text-center">
-              <span className="text-[10px] font-semibold text-emerald-700 uppercase">ເກັບຮັກສາ</span>
+              <span className="text-[11px] font-semibold text-emerald-700 uppercase">ເກັບຮັກສາ</span>
               <span className="text-xl sm:text-2xl font-black text-emerald-900 mt-0.5">
                 {stats.retentionStatus?.activeCount || 0}
               </span>
-              <span className="text-[10px] text-emerald-600 mt-0.5">{activeRetentionRate}% ປົກກະຕິ</span>
+              <span className="text-[11px] text-emerald-600 mt-0.5">{activeRetentionRate}% ປົກກະຕິ</span>
             </div>
 
             {/* Contract Bound */}
             <div className="p-3 rounded-2xl bg-blue-50/80 border border-blue-100 flex flex-col items-center text-center">
-              <span className="text-[10px] font-semibold text-blue-700 uppercase">ຫ້າມທຳລາຍ</span>
+              <span className="text-[11px] font-semibold text-blue-700 uppercase">ຫ້າມທຳລາຍ</span>
               <span className="text-xl sm:text-2xl font-black text-blue-900 mt-0.5">
                 {stats.retentionStatus?.contractBoundCount || 0}
               </span>
-              <span className="text-[10px] text-blue-600 mt-0.5">Hold Contract</span>
+              <span className="text-[11px] text-blue-600 mt-0.5">Hold Contract</span>
             </div>
 
             {/* Expired */}
             <div className="p-3 rounded-2xl bg-rose-50/80 border border-rose-100 flex flex-col items-center text-center">
-              <span className="text-[10px] font-semibold text-rose-700 uppercase">ໝົດອາຍຸ / ລໍທຳລາຍ</span>
+              <span className="text-[11px] font-semibold text-rose-700 uppercase">ໝົດອາຍຸ / ລໍທຳລາຍ</span>
               <span className="text-xl sm:text-2xl font-black text-rose-900 mt-0.5">
                 {stats.retentionStatus?.expiredCount || 0}
               </span>
-              <span className="text-[10px] text-rose-600 mt-0.5">Ready to Dispose</span>
+              <span className="text-[11px] text-rose-600 mt-0.5">Ready to Dispose</span>
             </div>
           </div>
 
@@ -1149,7 +1149,7 @@ export default function DashboardOverviewView() {
             </div>
             <div>
               <p className="text-xs font-bold text-ink">ຈັດການເອກະສານ</p>
-              <p className="text-[10px] text-ink-muted">All Documents</p>
+              <p className="text-[11px] text-ink-muted">All Documents</p>
             </div>
           </div>
 
@@ -1162,7 +1162,7 @@ export default function DashboardOverviewView() {
             </div>
             <div>
               <p className="text-xs font-bold text-ink">ສະແກນ QR Code</p>
-              <p className="text-[10px] text-ink-muted">Fast Scanner</p>
+              <p className="text-[11px] text-ink-muted">Fast Scanner</p>
             </div>
           </div>
 
@@ -1175,7 +1175,7 @@ export default function DashboardOverviewView() {
             </div>
             <div>
               <p className="text-xs font-bold text-ink">ຈັດການສາງ & ຕູ້</p>
-              <p className="text-[10px] text-ink-muted">Physical Storage</p>
+              <p className="text-[11px] text-ink-muted">Physical Storage</p>
             </div>
           </div>
 
@@ -1188,7 +1188,7 @@ export default function DashboardOverviewView() {
             </div>
             <div>
               <p className="text-xs font-bold text-ink">ຕິດຕາມການຢືມ</p>
-              <p className="text-[10px] text-ink-muted">Tracking & Logs</p>
+              <p className="text-[11px] text-ink-muted">Tracking & Logs</p>
             </div>
           </div>
         </div>

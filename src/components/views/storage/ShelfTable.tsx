@@ -225,8 +225,7 @@ export default function ShelfTable({
                       >
                         <Button
                           type="text"
-                          size="small"
-                          className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/80 shadow-sm border border-transparent hover:border-slate-200/30 transition-all"
+                          className="w-10! h-10! rounded-full flex items-center justify-center hover:bg-white/80 shadow-sm border border-transparent hover:border-slate-200/30 transition-all"
                           icon={<MoreVertical size={16} className="text-ink-muted" />}
                         />
                       </Dropdown>
@@ -250,7 +249,7 @@ export default function ShelfTable({
                         status={item.status === 'A' ? 'success' : 'error'}
                         text={<span className="text-xs font-medium text-ink">{item.status === 'A' ? 'Active' : 'Inactive'}</span>}
                       />
-                      <Button type="link" size="small" icon={<ChevronRight size={14} />} className="text-primary p-0 font-medium text-xs">ເປີດຊັ້ນວາງ</Button>
+                      <Button type="link" size="small" icon={<ChevronRight size={14} />} className="text-primary p-0 h-10! font-medium text-xs">ເປີດຊັ້ນວາງ</Button>
                     </div>
                   </div>
                 </div>

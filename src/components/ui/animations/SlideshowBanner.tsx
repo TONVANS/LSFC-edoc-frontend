@@ -143,7 +143,7 @@ export default function SlideshowBanner({
                 {currentSlide.onAction && currentSlide.actionText && (
                   <button
                     onClick={currentSlide.onAction}
-                    className="cursor-pointer font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl bg-primary text-white hover:bg-primary-dark transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/20 self-end sm:self-center"
+                    className="cursor-pointer font-bold text-xs sm:text-sm px-5 py-2.5 min-h-10 sm:min-h-0 rounded-xl bg-primary text-white hover:bg-primary-dark transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/20 self-end sm:self-center"
                   >
                     {currentSlide.actionText}
                   </button>
@@ -157,13 +157,13 @@ export default function SlideshowBanner({
       {/* Controls & Pagination Indicators */}
       {slides.length > 1 && (
         <div className="px-6 pb-4 flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-4 sm:gap-1.5">
             {slides.map((_, index) => (
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
                 aria-label={`Go to slide ${index + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                className={`relative h-2 rounded-full transition-all duration-300 cursor-pointer after:absolute after:-top-4 after:-bottom-4 after:-left-2 after:-right-2 sm:after:-left-[3px] sm:after:-right-[3px] ${
                   index === activeIndex
                     ? 'w-6 bg-primary'
                     : 'w-2 bg-slate-300 hover:bg-slate-400'
@@ -176,21 +176,21 @@ export default function SlideshowBanner({
             <button
               onClick={() => setIsPlaying(!isPlaying)}
               aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
-              className="p-1.5 rounded-lg bg-white/60 hover:bg-white text-slate-600 hover:text-slate-900 transition-all cursor-pointer shadow-xs"
+              className="p-1.5 min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded-lg bg-white/60 hover:bg-white text-slate-600 hover:text-slate-900 transition-all cursor-pointer shadow-xs"
             >
               {isPlaying ? <Pause size={14} /> : <Play size={14} />}
             </button>
             <button
               onClick={() => paginate(-1)}
               aria-label="Previous slide"
-              className="p-1.5 rounded-lg bg-white/60 hover:bg-white text-slate-600 hover:text-slate-900 transition-all cursor-pointer shadow-xs"
+              className="p-1.5 min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded-lg bg-white/60 hover:bg-white text-slate-600 hover:text-slate-900 transition-all cursor-pointer shadow-xs"
             >
               <ChevronLeft size={16} />
             </button>
             <button
               onClick={() => paginate(1)}
               aria-label="Next slide"
-              className="p-1.5 rounded-lg bg-white/60 hover:bg-white text-slate-600 hover:text-slate-900 transition-all cursor-pointer shadow-xs"
+              className="p-1.5 min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded-lg bg-white/60 hover:bg-white text-slate-600 hover:text-slate-900 transition-all cursor-pointer shadow-xs"
             >
               <ChevronRight size={16} />
             </button>
