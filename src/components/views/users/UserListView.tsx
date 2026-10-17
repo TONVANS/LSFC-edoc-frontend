@@ -6,6 +6,7 @@ import { useUserStore } from '@/store/useUserStore';
 import CreateUserModal from './CreateUserModal';
 import UserDetailModal from './UserDetailModal';
 import UserActionModals from './UserActionModals';
+import { tokens } from '@/lib/theme-tokens';
 
 export default function UserListView() {
   const { users, total, fetchUsers, isLoading } = useUserStore();
@@ -142,9 +143,9 @@ export default function UserListView() {
                     <div className="col-span-1 text-center">
                       <div 
                         style={{ 
-                          backgroundColor: isActive ? '#E1F2E8' : isPending ? '#FFF3CD' : '#FCE4E4', 
-                          color: isActive ? '#1A7A44' : isPending ? '#856404' : '#B83131', 
-                          borderColor: isActive ? '#BEE4CE' : isPending ? '#FFEEBA' : '#F8CACA',
+                          backgroundColor: isActive ? tokens.status.success.bg : isPending ? tokens.status.warning.bg : tokens.status.danger.bg, 
+                          color: isActive ? tokens.status.success.fg : isPending ? tokens.status.warning.fg : tokens.status.danger.fg, 
+                          borderColor: isActive ? tokens.status.success.border : isPending ? tokens.status.warning.border : tokens.status.danger.border,
                           borderRadius: '6px' 
                         }} 
                         className="px-2 py-1 text-xs font-medium border inline-block"

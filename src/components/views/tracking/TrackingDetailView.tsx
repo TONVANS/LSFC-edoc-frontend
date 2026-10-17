@@ -13,6 +13,7 @@ import api from '@/lib/api';
 import StatusBadge from '@/components/dashboard/StatusBadge';
 import { cn } from '@/lib/utils';
 import { QRCodeSVG } from 'qrcode.react';
+import { tokens } from '@/lib/theme-tokens';
 
 export default function TrackingDetailView() {
   const params = useParams();
@@ -257,7 +258,7 @@ export default function TrackingDetailView() {
                     value={typeof window !== 'undefined' ? `${window.location.origin}/dashboard/tracking/${log.id}` : `${process.env.NEXT_PUBLIC_BASE_URL || ''}/dashboard/tracking/${log.id}`}
                     size={130}
                     bgColor="#ffffff"
-                    fgColor="#185C4D"
+                    fgColor={tokens.ink}
                     level="Q"
                   />
                 </div>

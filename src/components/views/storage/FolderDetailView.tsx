@@ -15,6 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Folder } from '@/types/prisma-mapped';
 import { useRouter } from 'next/navigation';
+import { tokens } from '@/lib/theme-tokens';
 
 interface FolderDetailViewProps {
   folder: any | null; // Using any to accommodate the nested shelf->locker->warehouse->address structure from backend
@@ -145,7 +146,7 @@ export default function FolderDetailView({
                     value={qrUrl}
                     size={110} 
                     bgColor="#ffffff"
-                    fgColor="#185C4D"
+                    fgColor={tokens.ink}
                     level="Q"
                   />
                 </div>

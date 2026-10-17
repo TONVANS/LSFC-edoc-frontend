@@ -7,11 +7,10 @@ export default function DocumentTable({ documents }: { documents: DocumentItem[]
   return (
     <div>
       <div className="flex items-center justify-between mb-4 px-1">
-        <h2 className="text-[15px] font-semibold" style={{ color: '#1C1C1E' }}>Recent Documents</h2>
+        <h2 className="text-[15px] font-semibold text-ink">Recent Documents</h2>
         <Button
           type="link"
-          className="flex items-center gap-1.5 p-0! text-[13px] font-medium"
-          style={{ color: '#185C4D' }}
+          className="flex items-center gap-1.5 p-0! text-[13px] font-medium text-primary!"
         >
           View All <ArrowRight size={14} />
         </Button>
@@ -23,8 +22,7 @@ export default function DocumentTable({ documents }: { documents: DocumentItem[]
 
           {/* Header */}
           <div
-            className="grid grid-cols-12 gap-3 py-3.5 px-5 rounded-[14px] mb-3 text-[12px] font-medium tracking-wide text-white"
-            style={{ background: 'linear-gradient(90deg, #185C4D 0%, #30836B 100%)' }}
+            className="grid grid-cols-12 gap-3 py-3.5 px-5 rounded-[14px] mb-3 text-[12px] font-medium tracking-wide text-white bg-table-header"
           >
             <div className="col-span-4">Folder Name</div>
             <div className="col-span-2">Document Type</div>

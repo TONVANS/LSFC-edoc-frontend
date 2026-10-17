@@ -31,6 +31,7 @@ import {
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { DatePicker, Input, Form, message, Popconfirm } from 'antd';
+import { tokens } from '@/lib/theme-tokens';
 
 interface DocumentDetailModalProps {
   isOpen: boolean;
@@ -288,7 +289,7 @@ export default function DocumentDetailModal({
                     value={typeof window !== 'undefined' ? `${window.location.origin}/dashboard/scan?code=${encodeURIComponent(doc.qrCode || `EDOC-DOC-${doc.id}`)}` : `${process.env.NEXT_PUBLIC_BASE_URL || ''}/dashboard/scan?code=${encodeURIComponent(doc.qrCode || `EDOC-DOC-${doc.id}`)}`}
                     size={110}
                     bgColor="#ffffff"
-                    fgColor="#185C4D"
+                    fgColor={tokens.ink}
                     level="Q"
                   />
                 </div>

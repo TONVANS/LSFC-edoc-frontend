@@ -18,8 +18,8 @@ export default function StatCard({ stat }: { stat: StatItem }) {
         <StatusBadge status={stat.badge.status}>{stat.badge.text}</StatusBadge>
       </div>
       <div>
-        <p className="text-[12px] font-medium mb-1" style={{ color: '#737373' }}>{stat.label}</p>
-        <p className="text-[32px] sm:text-[36px] font-bold tracking-tight leading-none" style={{ color: '#1C1C1E' }}>{stat.value}</p>
+        <p className="text-[12px] font-medium mb-1 text-ink-muted">{stat.label}</p>
+        <p className="text-[32px] sm:text-[36px] font-bold tracking-tight leading-none text-ink">{stat.value}</p>
       </div>
     </div>
   );

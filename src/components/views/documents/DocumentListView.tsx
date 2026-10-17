@@ -20,6 +20,7 @@ import { useDocumentTypeStore } from '@/store/useDocumentTypeStore';
 import { useDocumentStore } from '@/store/useDocumentStore';
 import { useAuthStore } from '@/store/useAuthStore';
 import { DocumentType, CreateDocumentTypePayload, Document } from '@/types/prisma-mapped';
+import { tokens } from '@/lib/theme-tokens';
 
 export default function DocumentListView() {
   const { user } = useAuthStore();
@@ -529,7 +530,7 @@ export default function DocumentListView() {
                 value={typeof window !== 'undefined' ? `${window.location.origin}/dashboard/scan?code=${encodeURIComponent(qrDoc.qrCode || `EDOC-DOC-${qrDoc.id}`)}` : `${process.env.NEXT_PUBLIC_BASE_URL || ''}/dashboard/scan?code=${encodeURIComponent(qrDoc.qrCode || `EDOC-DOC-${qrDoc.id}`)}`} 
                 size={180} 
                 bgColor="#ffffff"
-                fgColor="#185C4D"
+                fgColor={tokens.ink}
                 level="Q"
               />
             )}

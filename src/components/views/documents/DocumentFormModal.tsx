@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
+import { tokens } from '@/lib/theme-tokens';
 
 interface DocumentFormModalProps {
   isOpen: boolean;
@@ -544,7 +545,7 @@ export default function DocumentFormModal({
                     <span>ກຳລັງອັບໂຫຼດໄຟລ໌...</span>
                     <span>{uploadProgress}%</span>
                   </div>
-                  <Progress percent={uploadProgress} showInfo={false} strokeColor="#185C4D" railColor="#e2e8f0" status={uploadProgress === 100 ? "success" : "active"} />
+                  <Progress percent={uploadProgress} showInfo={false} strokeColor={tokens.primary} railColor="#e2e8f0" status={uploadProgress === 100 ? "success" : "active"} />
                 </div>
               )}
               <div className="flex items-center justify-end gap-4">

@@ -32,6 +32,7 @@ import {
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { DatePicker, Input, Form, message, Popconfirm } from 'antd';
+import { tokens } from '@/lib/theme-tokens';
 
 interface DocumentDetailViewProps {
   document: Document | null;
@@ -284,7 +285,7 @@ export default function DocumentDetailView({
                     value={qrUrl}
                     size={110} 
                     bgColor="#ffffff"
-                    fgColor="#185C4D"
+                    fgColor={tokens.ink}
                     level="Q"
                   />
                 </div>

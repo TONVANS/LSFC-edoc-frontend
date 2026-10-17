@@ -3,13 +3,14 @@ import React, { useState } from 'react';
 import { Tree, Progress, Button, Badge } from 'antd';
 import { Folder, Inbox, MapPin, Archive, Search, MoreHorizontal, Plus } from 'lucide-react';
 import type { TreeDataNode } from 'antd';
+import { tokens } from '@/lib/theme-tokens';
 
 const mockStorageData: TreeDataNode[] = [
   {
     title: (
       <div className="flex items-center justify-between w-full pr-4">
         <span className="font-semibold text-ink">HQ - Vientiane (Main)</span>
-        <Badge count="90%" color="#1A7A44" />
+        <Badge count="90%" color={tokens.status.success.fg} />
       </div>
     ),
     key: 'hq',
@@ -32,7 +33,7 @@ const mockStorageData: TreeDataNode[] = [
                   <span className="text-sm font-medium text-ink">Cabinet 1 (2024 Vouchers)</span>
                   <span className="text-xs font-semibold text-status-danger-fg">95% Full</span>
                 </div>
-                <Progress percent={95} size="small" status="exception" strokeColor="#B83131" />
+                <Progress percent={95} size="small" status="exception" strokeColor={tokens.status.danger.fg} />
               </div>
             ),
             key: 'hq-wh-a-cab1',
@@ -49,7 +50,7 @@ const mockStorageData: TreeDataNode[] = [
                   <span className="text-sm font-medium text-ink">Cabinet 2 (2023 Vouchers)</span>
                   <span className="text-xs font-semibold text-status-success-fg">40% Full</span>
                 </div>
-                <Progress percent={40} size="small" strokeColor="#1A7A44" />
+                <Progress percent={40} size="small" strokeColor={tokens.status.success.fg} />
               </div>
             ),
             key: 'hq-wh-a-cab2',
@@ -63,7 +64,7 @@ const mockStorageData: TreeDataNode[] = [
     title: (
       <div className="flex items-center justify-between w-full pr-4">
         <span className="font-semibold text-ink">Branch - Luang Prabang</span>
-        <Badge count="20%" color="#1A7A44" />
+        <Badge count="20%" color={tokens.status.success.fg} />
       </div>
     ),
     key: 'lpq',
@@ -148,7 +149,7 @@ export default function StorageTreeView() {
                 <span className="text-2xl font-bold text-status-danger-fg">95%</span>
                 <span className="text-xs font-medium text-ink-muted mb-1">475/500 Konos</span>
               </div>
-              <Progress percent={95} showInfo={false} status="exception" strokeColor="#B83131" />
+              <Progress percent={95} showInfo={false} status="exception" strokeColor={tokens.status.danger.fg} />
               <p className="text-xs text-status-danger-fg mt-2">Warning: Approaching maximum capacity</p>
             </div>
 

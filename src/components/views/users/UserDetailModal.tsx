@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal, Button } from 'antd';
 import { User as UserIcon, Mail, Building2, GitBranch, Users } from 'lucide-react';
 import { User } from '@/types/auth'; // Adjust the import path if necessary
+import { tokens } from '@/lib/theme-tokens';
 
 interface UserDetailModalProps {
   user: any | null; // Using any or specific type if needed
@@ -44,7 +45,7 @@ export default function UserDetailModal({ user, open, onClose }: UserDetailModal
               {user.role}
             </div>
             <div 
-              style={{ backgroundColor: isActive ? '#E1F2E8' : '#FCE4E4', color: isActive ? '#1A7A44' : '#B83131', borderColor: isActive ? '#BEE4CE' : '#F8CACA', borderRadius: '6px' }}
+              style={{ backgroundColor: isActive ? tokens.status.success.bg : tokens.status.danger.bg, color: isActive ? tokens.status.success.fg : tokens.status.danger.fg, borderColor: isActive ? tokens.status.success.border : tokens.status.danger.border, borderRadius: '6px' }}
               className="px-3 py-1 border text-xs font-bold shadow-sm tracking-wide"
             >
               {isActive ? 'ນຳໃຊ້ງານ' : 'ບໍ່ໄດ້ນຳໃຊ້'}

@@ -20,12 +20,3 @@ export const tokens = {
     success: { bg: '#EAF9F1', fg: '#107B35', border: '#C6F6D5' },
   },
 } as const;
-
-export const chartPalette: readonly string[] = [
-  tokens.primary,
-  tokens.secondary,
-  '#94A3B8',
-  '#CBD5E1',
-  tokens.primaryLight,
-  tokens.secondaryLight,
-];

@@ -15,6 +15,7 @@ import { useDocumentStore } from '@/store/useDocumentStore';
 import { QRCodeCanvas } from 'qrcode.react';
 import { useRouter } from 'next/navigation';
 import api from '@/lib/api';
+import { tokens } from '@/lib/theme-tokens';
 
 export default function TrackingLogView() {
   const { borrows, total, fetchBorrows, returnBorrow, isLoading } = useDocumentBorrowStore();
@@ -799,7 +800,7 @@ export default function TrackingLogView() {
                 value={typeof window !== 'undefined' ? `${window.location.origin}/dashboard/tracking/${qrLog.id}` : `${process.env.NEXT_PUBLIC_BASE_URL || ''}/dashboard/tracking/${qrLog.id}`} 
                 size={180} 
                 bgColor="#ffffff"
-                fgColor="#185C4D"
+                fgColor={tokens.ink}
                 level="Q"
               />
             )}

@@ -20,6 +20,7 @@ import { useDepartmentStore } from '@/store/useDepartmentStore';
 import SlideshowBanner, { SlideItem } from '@/components/ui/animations/SlideshowBanner';
 import SlideIn from '@/components/ui/animations/SlideIn';
 import { StaggerContainer, StaggerItem } from '@/components/ui/animations/StaggerContainer';
+import { tokens } from '@/lib/theme-tokens';
 
 // Suppress Recharts width warning
 if (typeof window !== 'undefined') {
@@ -60,10 +61,10 @@ function formatMonthLao(monthStr: string): string {
 }
 
 const PALETTE = [
-  '#185C4D',
+  tokens.primary,
   '#D4AF37',
-  '#25705A',
-  '#30836B',
+  tokens.secondary,
+  tokens.primaryLight,
   '#3B82F6',
   '#8B5CF6',
   '#E5A93B',
@@ -480,8 +481,8 @@ export default function DashboardOverviewView() {
             <div className="mt-3 pt-3 border-t border-slate-100">
               <Progress
                 percent={stats.storageCapacity?.usagePercentage || 0}
-                strokeColor="#185C4D"
-                railColor="#E2D3B8"
+                strokeColor={tokens.primary}
+                railColor="#E2E8F0"
                 size={['100%', 6]}
                 showInfo={false}
               />
@@ -606,8 +607,8 @@ export default function DashboardOverviewView() {
                 <AreaChart data={chartMonthlyData} margin={{ top: 15, right: 15, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorGrowth" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#185C4D" stopOpacity={0.4} />
-                      <stop offset="95%" stopColor="#185C4D" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor={tokens.primary} stopOpacity={0.4} />
+                      <stop offset="95%" stopColor={tokens.primary} stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(0,0,0,0.06)" />
@@ -615,23 +616,23 @@ export default function DashboardOverviewView() {
                     dataKey="month"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fontSize: 11, fill: '#737373' }}
+                    tick={{ fontSize: 11, fill: tokens.inkMuted }}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fontSize: 11, fill: '#737373' }}
+                    tick={{ fontSize: 11, fill: tokens.inkMuted }}
                     allowDecimals={false}
                   />
                   <RechartsTooltip content={<GlassTooltip />} />
                   <Area
                     type="monotone"
                     dataKey="ຈຳນວນເອກະສານ"
-                    stroke="#185C4D"
+                    stroke={tokens.primary}
                     strokeWidth={3}
                     fillOpacity={1}
                     fill="url(#colorGrowth)"
-                    dot={{ r: 4, fill: '#185C4D', strokeWidth: 0 }}
+                    dot={{ r: 4, fill: tokens.primary, strokeWidth: 0 }}
                     activeDot={{ r: 7, stroke: '#FFFFFF', strokeWidth: 2 }}
                   />
                 </AreaChart>
@@ -677,7 +678,7 @@ export default function DashboardOverviewView() {
             </div>
             <Progress
               percent={stats.storageCapacity?.usagePercentage || 0}
-              strokeColor={{ '0%': '#185C4D', '100%': '#30836B' }}
+              strokeColor={{ '0%': tokens.primary, '100%': tokens.primaryLight }}
               railColor="rgba(255,255,255,0.8)"
               size={['100%', 10]}
               showInfo={false}
@@ -856,7 +857,7 @@ export default function DashboardOverviewView() {
                       <div className="flex-1 hidden sm:block">
                         <Progress
                           percent={parseFloat(percent)}
-                          strokeColor={isTop ? '#185C4D' : '#CBD5E1'}
+                          strokeColor={isTop ? tokens.primary : '#CBD5E1'}
                           railColor="rgba(0,0,0,0.05)"
                           size={['100%', 6]}
                           showInfo={false}
@@ -933,7 +934,7 @@ export default function DashboardOverviewView() {
                       <div className="flex-1 hidden sm:block">
                         <Progress
                           percent={parseFloat(percent)}
-                          strokeColor="#30836B"
+                          strokeColor={tokens.primaryLight}
                           railColor="rgba(0,0,0,0.05)"
                           size={['100%', 6]}
                           showInfo={false}

@@ -15,6 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Folder } from '@/types/prisma-mapped';
 import { useRouter } from 'next/navigation';
+import { tokens } from '@/lib/theme-tokens';
 
 interface FolderDetailModalProps {
   isOpen: boolean;
@@ -159,7 +160,7 @@ export default function FolderDetailModal({
                     value={folder.qrCode || `EDOC-FOLDER-${folder.id}`}
                     size={110} 
                     bgColor="#ffffff"
-                    fgColor="#185C4D"
+                    fgColor={tokens.ink}
                     level="Q"
                   />
                 </div>

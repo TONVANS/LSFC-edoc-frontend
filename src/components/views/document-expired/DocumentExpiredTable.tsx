@@ -71,7 +71,7 @@ export default function DocumentExpiredTable() {
       {/* ── Header Area ── */}
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-[24px] font-black tracking-tight" style={{ color: '#185C4D' }}>
+          <h1 className="text-[24px] font-black tracking-tight text-primary">
             ເອກະສານໝົດອາຍຸ
           </h1>
           <p className="text-slate-500 font-medium text-[14px] mt-1">
