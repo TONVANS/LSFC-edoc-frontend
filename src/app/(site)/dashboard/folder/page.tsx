@@ -248,7 +248,7 @@ function FolderPageContent() {
   };
 
   return (
-    <div className="p-4 sm:p-8 lg:p-12 max-w-400 mx-auto min-h-full animate-in fade-in slide-in-from-bottom-8 duration-700 ease-out font-lao">
+    <div className="p-0 sm:p-8 lg:p-12 max-w-400 mx-auto min-h-full animate-in fade-in slide-in-from-bottom-8 duration-700 ease-out font-lao">
       {contextHolder}
       {modalContextHolder}
       
@@ -289,7 +289,7 @@ function FolderPageContent() {
       </div>
 
       {/* Main Content Area */}
-      <div className="p-6 lg:p-8 relative overflow-hidden surface-card">
+      <div className="p-1 sm:p-6 lg:p-8 relative overflow-hidden surface-card">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
 
         <FolderTable 

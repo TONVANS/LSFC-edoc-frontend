@@ -330,10 +330,10 @@ export default function FolderTable({
         </div>
       )}
 
-      <div className="w-full p-6 overflow-x-auto surface-card">
-        <div className="min-w-260">
+      <div className="@container w-full p-3 sm:p-6 surface-card">
+        <div>
           {/* Table Header */}
-          <div className="bg-table-header text-white grid grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase items-center">
+          <div className="hidden @min-[1040px]:grid bg-table-header text-white grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase items-center">
             <div className="col-span-1 flex items-center gap-3">
               <Checkbox
                 checked={isAllSelected}
@@ -366,6 +366,10 @@ export default function FolderTable({
             </div>
           ) : (
             <div className="flex flex-col gap-4">
+              <label className="flex @min-[1040px]:hidden items-center gap-3 px-4 py-3 rounded-2xl bg-primary/5 border border-primary/10 text-primary font-bold text-[13px] cursor-pointer">
+                <Checkbox checked={isAllSelected} indeterminate={isSomeSelected} onChange={(e) => handleSelectAll(e.target.checked)} />
+                ເລືອກທັງໝົດໃນໜ້ານີ້
+              </label>
               {data.map((item) => {
                 const isSelected = selectedIds.includes(item.id);
                 const inPrintCart = isInPrintCart(item.id);
@@ -373,10 +377,10 @@ export default function FolderTable({
                 return (
                   <div
                     key={item.id}
-                    className={`group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${ isSelected ? 'outline-2 outline-primary bg-primary/5' : '' } surface-card`}
+                    className={`group relative flex flex-col gap-2.5 p-4 @min-[1040px]:grid @min-[1040px]:grid-cols-12 @min-[1040px]:gap-4 @min-[1040px]:items-center @min-[1040px]:py-5 @min-[1040px]:px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${ isSelected ? 'outline-2 outline-primary bg-primary/5' : '' } surface-card`}
                     onClick={() => onManage?.(item)}
                   >
-                    <div className="col-span-1 flex items-center" onClick={(e) => e.stopPropagation()}>
+                    <div className="absolute top-5 left-4 @min-[1040px]:static col-span-1 flex items-center" onClick={(e) => e.stopPropagation()}>
                       <Checkbox
                         checked={isSelected}
                         onChange={() => handleToggleSelect(item.id)}
@@ -384,7 +388,7 @@ export default function FolderTable({
                       />
                     </div>
 
-                    <div className="col-span-2">
+                    <div className="col-span-2 min-h-10 flex items-center pl-8 pr-24 @min-[1040px]:min-h-0 @min-[1040px]:p-0">
                       <span className="inline-flex items-center font-mono font-bold text-[13px] text-slate-600 bg-white/60 border border-slate-200/50 px-3 py-1.5 rounded-xl shadow-sm">
                         {item.code}
                       </span>
@@ -394,17 +398,17 @@ export default function FolderTable({
                       <div className="w-10 h-10 rounded-xl bg-linear-to-br from-orange-500/10 to-amber-600/10 flex items-center justify-center shrink-0 border border-orange-200/30 shadow-sm group-hover:scale-110 transition-transform duration-500">
                         <FolderIcon className="text-orange-600 w-5 h-5" strokeWidth={2.5} />
                       </div>
-                      <span className="font-bold text-slate-800 text-[15px] truncate">{item.name}</span>
+                      <span className="font-bold text-slate-800 text-[15px] break-words min-w-0 @min-[1040px]:truncate">{item.name}</span>
                     </div>
 
-                    <div className="col-span-2 flex justify-center">
-                      <div className="inline-flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/50 shadow-inner">
-                        <QrCode className="w-4 h-4 text-primary" strokeWidth={2.5} />
-                        <span className="text-slate-700 text-[13px] font-mono font-bold">{item.qrCode}</span>
+                    <div className="col-span-2 flex @min-[1040px]:justify-center">
+                      <div className="inline-flex max-w-full items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/50 shadow-inner">
+                        <QrCode className="w-4 h-4 shrink-0 text-primary" strokeWidth={2.5} />
+                        <span className="text-slate-700 text-[13px] font-mono font-bold break-all">{item.qrCode}</span>
                       </div>
                     </div>
 
-                    <div className="col-span-3 pr-4">
+                    <div className="col-span-3 @min-[1040px]:pr-4">
                       <div className="flex flex-col gap-1">
                         <span className="text-slate-500 text-[14px] font-medium line-clamp-1 leading-relaxed italic">
                           {item.locationRef || '—'}
@@ -433,7 +437,7 @@ export default function FolderTable({
                       </div>
                     </div>
 
-                    <div className="col-span-1 flex justify-center items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                    <div className="absolute top-3 right-3 @min-[1040px]:static col-span-1 flex justify-center items-center gap-1" onClick={(e) => e.stopPropagation()}>
                       {/* Print Cart Quick Action Icon */}
                       <Tooltip title={inPrintCart ? 'ຢູ່ໃນກະຕ່າພິມ Tag ແລ້ວ (ກົດເພື່ອລຶບออก)' : 'ເພີ່ມໃສ່ກະຕ່າພິມ Tag'}>
                         <Button
@@ -446,7 +450,7 @@ export default function FolderTable({
                               messageApi.info('ລຶບອອກຈາກກະຕ່າພິມ Tag ແລ້ວ');
                             }
                           }}
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
+                          className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition-all ${
                             inPrintCart
                               ? 'bg-teal-500 text-white shadow-xs hover:bg-teal-600!'
                               : 'bg-white/80 text-slate-400 border border-slate-200/40 hover:text-teal-600 hover:bg-teal-50'
@@ -539,7 +543,7 @@ export default function FolderTable({
                       >
                         <Button
                           type="text"
-                          className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-primary/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-primary/30 group/btn"
+                          className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center hover:bg-primary/5 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-primary/30 group/btn"
                           icon={
                             <MoreVertical
                               size={18}
