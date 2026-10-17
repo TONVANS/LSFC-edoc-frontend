@@ -182,7 +182,7 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
             <Button className="flex-1 h-11 rounded-xl text-slate-500 bg-slate-50 border-slate-200 hover:bg-slate-100" onClick={onClose}>
               ຍົກເລີກ
             </Button>
-            <Button type="primary" className="flex-1 h-11 rounded-xl bg-status-success-fg hover:bg-[#125a31] border-none" onClick={handleApprove} loading={loading}>
+            <Button type="primary" className="flex-1 h-11 rounded-xl bg-status-success-fg hover:bg-status-success-fg/90 border-none" onClick={handleApprove} loading={loading}>
               ຢືນຢັນອະນຸມັດ
             </Button>
           </div>
@@ -235,7 +235,7 @@ export default function UserActionModals({ user, action, onClose }: UserActionMo
             <Button className="h-10 px-6 rounded-xl text-slate-500 bg-slate-50 border-slate-200 hover:bg-slate-100" onClick={onClose}>
               ຍົກເລີກ
             </Button>
-            <Button type="primary" className="h-10 px-6 rounded-xl bg-primary hover:bg-[#114237] border-none shadow-soft" onClick={handleUpdateRole} loading={loading}>
+            <Button type="primary" className="h-10 px-6 rounded-xl bg-primary hover:bg-primary-hover border-none shadow-soft" onClick={handleUpdateRole} loading={loading}>
               ບັນທຶກການປ່ຽນແປງ
             </Button>
           </div>

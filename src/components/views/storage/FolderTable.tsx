@@ -373,7 +373,7 @@ export default function FolderTable({
                 return (
                   <div
                     key={item.id}
-                    className={`group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${ isSelected ? 'border-primary bg-teal-50/40' : 'border-white/80' } surface-card`}
+                    className={`group grid grid-cols-12 gap-4 items-center py-5 px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${ isSelected ? 'outline-2 outline-primary bg-primary/5' : '' } surface-card`}
                     onClick={() => onManage?.(item)}
                   >
                     <div className="col-span-1 flex items-center" onClick={(e) => e.stopPropagation()}>

@@ -42,9 +42,9 @@ export default function RootLayout({
         className={`min-h-screen text-ink antialiased flex flex-col font-sans`}
       >
         <AntdRegistry>
-          <App>
-            <ThemeProvider>{children}</ThemeProvider>
-          </App>
+          <ThemeProvider>
+            <App>{children}</App>
+          </ThemeProvider>
         </AntdRegistry>
 
         {/* Master Architect Notes:

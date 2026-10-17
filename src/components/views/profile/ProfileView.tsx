@@ -28,7 +28,7 @@ export default function ProfileView() {
           
           {/* Avatar Section */}
           <div className="flex flex-col items-center gap-4 min-w-[200px]">
-            <div className="w-32 h-32 rounded-[32px] bg-linear-to-br from-primary to-[#114236] flex items-center justify-center text-white text-4xl font-black shadow-xl shadow-primary/20">
+            <div className="w-32 h-32 rounded-[32px] bg-linear-to-br from-primary to-primary-dark flex items-center justify-center text-white text-4xl font-black shadow-xl shadow-primary/20">
               {user.firstNameLa?.charAt(0)}{user.lastNameLa?.charAt(0)}
             </div>
             <div className="text-center">

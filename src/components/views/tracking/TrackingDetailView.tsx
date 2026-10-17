@@ -120,7 +120,7 @@ export default function TrackingDetailView() {
             ? "from-emerald-700 via-emerald-600 to-teal-700"
             : isOverdue
               ? "from-rose-700 via-rose-600 to-red-700 animate-pulse"
-              : "from-primary via-primary-hover to-primary-light"
+              : "from-secondary via-secondary to-secondary-light"
         )}>
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[20px_20px]" />
 

@@ -17,6 +17,9 @@ const HEX_TO_TOKEN = {
   '0F3D31': 'primary-dark',
   '14493D': 'primary-dark',
   '124539': 'primary-dark',
+  '114236': 'primary-dark',
+  '114237': 'primary-dark',
+  '14483C': 'primary-dark',
   '1C1C1E': 'ink',
   '737373': 'ink-muted',
   'B83131': 'status-danger-fg',
@@ -30,7 +33,7 @@ const HEX_TO_TOKEN = {
   'FBE1A9': 'status-warning-border',
   'FAF8F2': 'app-bg',
   'F1EAE0': 'app-bg',
-  'E2D3B8': 'app-bg',
+  'E2D3B8': 'slate-200',
   'C0B8AC': 'slate-300',
 };
 
@@ -67,7 +70,10 @@ function toSurfaceCard(classes) {
   const isCard = parts.some((c) => GLASS_BG.test(c)) && parts.some((c) => BLUR.test(c))
     && parts.some((c) => BIG_RADIUS.test(c));
   if (!isCard) return classes;
-  return [...parts.filter((c) => !CARD_CHROME.some((re) => re.test(c))), 'surface-card'].join(' ');
+  // a conditional border colour (e.g. selected state) still needs the bare `border` width
+  const keepBorder = parts.some((c) => /^['"]?border-(?!white)[a-z]/.test(c));
+  const chrome = keepBorder ? CARD_CHROME.filter((re) => !re.test('border')) : CARD_CHROME;
+  return [...parts.filter((c) => !chrome.some((re) => re.test(c))), 'surface-card'].join(' ');
 }
 
 export function surfaceTransform(source) {

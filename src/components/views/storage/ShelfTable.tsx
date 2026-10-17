@@ -239,7 +239,7 @@ export default function ShelfTable({
                       <span className="text-xs font-semibold text-ink-muted">ຄວາມຈຸສູງສຸດ</span>
                       <span className="text-xs font-bold text-ink">{docCount} / {maxQty} ແຟ້ມ</span>
                     </div>
-                    <div className="w-full bg-app-bg/30 rounded-full h-1.5 mb-3">
+                    <div className="w-full bg-slate-200 rounded-full h-1.5 mb-3">
                       <div
                         className={`h-1.5 rounded-full ${isFull ? 'bg-status-danger-fg' : 'bg-primary'}`}
                         style={{ width: `${Math.min(percentFull, 100)}%` }}

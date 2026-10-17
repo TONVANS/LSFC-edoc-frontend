@@ -94,7 +94,7 @@ export default function KonoListView() {
                 <span className="text-xs font-semibold text-ink-muted">Capacity</span>
                 <span className="text-xs font-bold text-ink">{kono.docCount} / {kono.maxCount} Docs</span>
               </div>
-              <div className="w-full bg-app-bg/30 rounded-full h-1.5 mb-3">
+              <div className="w-full bg-slate-200 rounded-full h-1.5 mb-3">
                 <div 
                   className={`h-1.5 rounded-full ${kono.status === 'Full' ? 'bg-status-danger-fg' : 'bg-primary'}`} 
                   style={{ width: `${(kono.docCount / kono.maxCount) * 100}%` }}
