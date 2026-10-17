@@ -21,6 +21,7 @@ export default function DepartmentListView({ data, isLoading, onEdit, onDelete }
       title: 'ລະຫັດ',
       dataIndex: 'code',
       key: 'code',
+      responsive: ['sm'],
       width: '15%',
       render: (text) => (
         <span className="font-semibold text-slate-700 bg-slate-50 px-2 py-1 rounded-md border border-slate-200">
@@ -45,6 +46,7 @@ export default function DepartmentListView({ data, isLoading, onEdit, onDelete }
       title: 'ເບີໂທລະສັບ',
       dataIndex: 'phone',
       key: 'phone',
+      responsive: ['lg'],
       width: '20%',
       render: (text) => (
         <span className="text-slate-600">{text || '-'}</span>
@@ -54,6 +56,7 @@ export default function DepartmentListView({ data, isLoading, onEdit, onDelete }
       title: 'ອີເມວ',
       dataIndex: 'email',
       key: 'email',
+      responsive: ['lg'],
       width: '20%',
       render: (text) => (
         <span className="text-slate-600">{text || '-'}</span>
@@ -63,6 +66,7 @@ export default function DepartmentListView({ data, isLoading, onEdit, onDelete }
       title: 'ສະຖານະ',
       dataIndex: 'status',
       key: 'status',
+      responsive: ['sm'],
       width: '15%',
       render: (status: string) => {
         const isActive = status === 'A' || status === 'ACTIVE';
@@ -129,7 +133,6 @@ export default function DepartmentListView({ data, isLoading, onEdit, onDelete }
           className: 'px-6',
         }}
         className="[&_.ant-table]:bg-transparent [&_.ant-table-thead_th]:bg-slate-50/50 [&_.ant-table-thead_th]:text-slate-500 [&_.ant-table-thead_th]:font-semibold [&_.ant-table-row:hover>td]:bg-slate-50/80"
-        scroll={{ x: 'max-content' }}
       />
     </div>
   );

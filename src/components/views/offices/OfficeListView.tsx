@@ -18,6 +18,7 @@ export default function OfficeListView({ data, isLoading }: OfficeListViewProps)
       title: 'ລະຫັດ',
       dataIndex: 'code',
       key: 'code',
+      responsive: ['sm'],
       width: '15%',
       render: (text) => (
         <span className="font-semibold text-slate-700 bg-slate-50 px-2 py-1 rounded-md border border-slate-200">
@@ -67,7 +68,6 @@ export default function OfficeListView({ data, isLoading }: OfficeListViewProps)
           className: 'px-6',
         }}
         className="[&_.ant-table]:bg-transparent [&_.ant-table-thead_th]:bg-slate-50/50 [&_.ant-table-thead_th]:text-slate-500 [&_.ant-table-thead_th]:font-semibold [&_.ant-table-row:hover>td]:bg-slate-50/80"
-        scroll={{ x: 'max-content' }}
       />
     </div>
   );

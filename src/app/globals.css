@@ -68,6 +68,19 @@ body {
     height: 40px;
     line-height: 38px;
   }
+
+  main .ant-table .ant-btn.ant-btn-icon-only {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Tighter antd table cells on phones so 3 columns fit without sideways scroll */
+@media (max-width: 639px) {
+  main .ant-table .ant-table-thead > tr > th,
+  main .ant-table .ant-table-tbody > tr > td {
+    padding: 12px 8px;
+  }
 }
 
 .glass-panel {
