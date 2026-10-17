@@ -82,13 +82,13 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
   const currentLabel = ROUTE_LABELS[segments.at(-1) ?? ''] ?? 'Dashboard';
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between h-[72px] px-4 md:px-8 bg-white/40 backdrop-blur-2xl border-b border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.04)]">
+    <header className="sticky top-0 z-30 flex items-center justify-between h-[72px] px-4 md:px-8 bg-white/70 backdrop-blur-[16px] shadow-[0_4px_20px_rgb(200_16_46/0.04)]">
 
       {/* ── Left Section ── */}
       <div className={`flex items-center gap-4 transition-all duration-300 ${searchOpen ? 'opacity-0 w-0 md:opacity-100 md:w-auto overflow-hidden' : 'w-full md:w-auto'}`}>
         <button
           onClick={onMobileMenuToggle}
-          className="md:hidden flex items-center justify-center w-10 h-10 rounded-[14px] bg-white/60 border border-white/80 text-ink-muted hover:text-primary hover:bg-white/80 transition-all shrink-0 active:scale-95 shadow-sm"
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded-[14px] bg-white text-ink-muted hover:text-primary transition-all shrink-0 active:scale-95 shadow-[var(--shadow-surface)]"
         >
           <Menu size={20} />
         </button>
@@ -142,9 +142,9 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
         {/* Action Icons */}
         <div className={`flex items-center gap-2 transition-opacity duration-300 ${searchOpen ? 'hidden md:flex' : 'flex'}`}>
           <Tooltip title="Notifications" placement="bottom">
-            <button className="relative flex items-center justify-center w-10 h-10 rounded-[14px] bg-white/60 border border-white/80 text-ink-muted hover:text-primary hover:bg-white/80 hover:-translate-y-0.5 transition-all shadow-sm active:scale-95">
+            <button className="relative flex items-center justify-center w-10 h-10 rounded-[14px] bg-white text-ink-muted hover:text-primary hover:-translate-y-0.5 transition-all shadow-[var(--shadow-surface)] active:scale-95">
               <Bell size={18} />
-              <span className="absolute rounded-full bg-status-danger-fg border-2 border-white" style={{ width: 10, height: 10, top: 8, right: 8 }}></span>
+              <span className="absolute rounded-full bg-primary border-2 border-white" style={{ width: 10, height: 10, top: 8, right: 8 }}></span>
             </button>
           </Tooltip>
 
@@ -152,10 +152,10 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
 
           {/* User Dropdown */}
           <Dropdown menu={{ items: userMenu, onClick: handleMenuClick }} placement="bottomRight" trigger={['click']}>
-            <div className="flex items-center gap-3 p-1.5 pr-3 rounded-[16px] cursor-pointer bg-white/40 border border-white/50 hover:bg-white/70 hover:border-white/80 shadow-sm transition-all">
+            <div className="flex items-center gap-3 p-1.5 pr-3 rounded-[16px] cursor-pointer bg-white hover:bg-app-bg shadow-[var(--shadow-surface)] transition-all">
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center text-white text-[12px] font-bold shrink-0 shadow-sm"
-                style={{ background: 'linear-gradient(135deg, #185C4D 0%, #30836B 100%)' }}
+                style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%)' }}
               >
                 AU
               </div>

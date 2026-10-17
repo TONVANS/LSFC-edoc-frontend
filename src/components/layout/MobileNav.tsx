@@ -47,7 +47,7 @@ export default function MobileNav({ onMenuClick }: MobileNavProps) {
 
   return (
     <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-2 pointer-events-none font-lao">
-      <div className="mx-auto max-w-md bg-white/70 backdrop-blur-[16px] border border-white/60 shadow-[0_8px_32px_rgba(31,38,135,0.15)] rounded-[20px] px-2 py-2 flex items-center justify-between relative pointer-events-auto">
+      <div className="mx-auto max-w-md bg-white/70 backdrop-blur-[16px] shadow-[0_8px_32px_rgb(200_16_46/0.10)] rounded-[20px] px-2 py-2 flex items-center justify-between relative pointer-events-auto">
         
         {/* Nav Items */}
         {navItems.map((item, index) => {
