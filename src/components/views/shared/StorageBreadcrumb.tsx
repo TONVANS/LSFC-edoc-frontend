@@ -14,7 +14,7 @@ interface StorageBreadcrumbProps {
 
 export default function StorageBreadcrumb({ items }: StorageBreadcrumbProps) {
   return (
-    <nav className="flex items-center gap-2 mb-6 font-lao text-[14px] overflow-x-auto pb-2 w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <nav className="flex flex-wrap lg:flex-nowrap items-center gap-x-2 gap-y-1 mb-4 sm:mb-6 font-lao text-[14px] lg:overflow-x-auto pb-2 w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
       <Link href="/dashboard" className="flex items-center gap-1.5 text-slate-500 hover:text-primary hover:bg-primary/5 px-3 py-1.5 rounded-xl transition-all duration-300 flex-shrink-0">
         <Home size={16} />
         <span className="font-medium">ໜ້າຫຼັກ</span>

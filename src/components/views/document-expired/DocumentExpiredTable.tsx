@@ -112,7 +112,7 @@ export default function DocumentExpiredTable() {
       <div className="@container w-full p-3 sm:p-6 surface-card relative">
         <div>
           {/* Custom Header Grid */}
-          <div className={`bg-linear-to-r ${activeTab === 'DESTROYABLE_HOLD' || activeTab === 'ACTIVE' ? 'from-emerald-600 to-emerald-400' : 'from-rose-600 to-rose-400'} text-white hidden @min-[1000px]:grid grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center`}>
+          <div className={`bg-linear-to-r ${activeTab === 'DESTROYABLE_HOLD' || activeTab === 'ACTIVE' ? 'from-emerald-600 to-emerald-400' : 'from-rose-600 to-rose-400'} text-white hidden @min-[860px]:grid grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center`}>
             {activeTab === 'EXPIRED' && (
               <div className="col-span-1 flex items-center justify-center">
                 <Checkbox 
@@ -147,7 +147,7 @@ export default function DocumentExpiredTable() {
           ) : (
             <div className="flex flex-col gap-4">
               {activeTab === 'EXPIRED' && (
-                <label className="flex @min-[1000px]:hidden items-center gap-3 px-4 py-3 rounded-2xl bg-rose-50 border border-rose-100 text-rose-700 font-bold text-[13px] cursor-pointer">
+                <label className="flex @min-[860px]:hidden items-center gap-3 px-4 py-3 rounded-2xl bg-rose-50 border border-rose-100 text-rose-700 font-bold text-[13px] cursor-pointer">
                   <Checkbox checked={allSelected} indeterminate={someSelected} onChange={(e) => toggleSelectAll(e.target.checked)} />
                   ເລືອກທັງໝົດໃນໜ້ານີ້
                 </label>
@@ -159,11 +159,11 @@ export default function DocumentExpiredTable() {
                 return (
                   <div 
                     key={item.id} 
-                    className={`group relative flex flex-col gap-2.5 p-4 pr-16 ${activeTab === 'EXPIRED' ? 'pl-12' : ''} @min-[1000px]:grid @min-[1000px]:grid-cols-12 @min-[1000px]:gap-4 @min-[1000px]:items-center @min-[1000px]:py-4.5 @min-[1000px]:px-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-md surface-card`}
+                    className={`group relative flex flex-col gap-2.5 p-4 pr-16 ${activeTab === 'EXPIRED' ? 'pl-12' : ''} @min-[860px]:grid @min-[860px]:grid-cols-12 @min-[860px]:gap-4 @min-[860px]:items-center @min-[860px]:py-4.5 @min-[860px]:px-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-md surface-card`}
                   >
                     {/* Column 0: Checkbox */}
                     {activeTab === 'EXPIRED' && (
-                      <div className="absolute top-4.5 left-4 @min-[1000px]:static col-span-1 flex items-center justify-center">
+                      <div className="absolute top-4.5 left-4 @min-[860px]:static col-span-1 flex items-center justify-center">
                         <Checkbox 
                           checked={deleteCart.includes(item.id)}
                           onChange={(e) => {
@@ -185,8 +185,8 @@ export default function DocumentExpiredTable() {
                     </div>
                     
                     {/* Column 2: Title */}
-                    <div className={`flex flex-col justify-center min-w-0 @min-[1000px]:pr-4 ${activeTab === 'EXPIRED' ? 'col-span-3' : 'col-span-4'}`}>
-                      <span className="font-bold text-slate-800 text-[15px] break-words @min-[1000px]:truncate leading-normal" title={item.title}>
+                    <div className={`flex flex-col justify-center min-w-0 @min-[860px]:pr-4 ${activeTab === 'EXPIRED' ? 'col-span-3' : 'col-span-4'}`}>
+                      <span className="font-bold text-slate-800 text-[15px] break-words @min-[860px]:truncate leading-normal" title={item.title}>
                         {item.title}
                       </span>
                     </div>
@@ -209,7 +209,7 @@ export default function DocumentExpiredTable() {
                     </div>
 
                     {/* Column 5: Actions */}
-                    <div className="absolute top-3 right-3 @min-[1000px]:static col-span-1 flex justify-end">
+                    <div className="absolute top-3 right-3 @min-[860px]:static col-span-1 flex justify-end">
                       <Dropdown 
                         menu={{ 
                           items: [
