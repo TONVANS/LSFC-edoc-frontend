@@ -58,6 +58,18 @@ export default function DocumentExpiredTable() {
     ? destroyedDocuments.length
     : total;
 
+  const allSelected = dataSource.length > 0 && dataSource.every(d => deleteCart.includes(d.id));
+  const someSelected = dataSource.some(d => deleteCart.includes(d.id)) && !allSelected;
+  const toggleSelectAll = (checked: boolean) => {
+    if (checked) {
+      const newIds = dataSource.filter(d => !deleteCart.includes(d.id)).map(d => d.id);
+      setDeleteCart([...deleteCart, ...newIds]);
+    } else {
+      const pageIds = dataSource.map(d => d.id);
+      setDeleteCart(deleteCart.filter(id => !pageIds.includes(id)));
+    }
+  };
+
   return (
     <section className="flex flex-col gap-6 relative">
       {contextHolder}
@@ -97,24 +109,16 @@ export default function DocumentExpiredTable() {
       </div>
 
       {/* ── Table Container ── */}
-      <div className="w-full bg-white/30 backdrop-blur-2xl border border-white/50 p-6 rounded-4xl shadow-[0_8px_32px_rgba(31,38,135,0.04)] overflow-x-auto relative">
-        <div className="min-w-250">
+      <div className="@container w-full p-3 sm:p-6 surface-card relative">
+        <div>
           {/* Custom Header Grid */}
-          <div className={`bg-linear-to-r ${activeTab === 'DESTROYABLE_HOLD' || activeTab === 'ACTIVE' ? 'from-emerald-600 to-emerald-400' : 'from-rose-600 to-rose-400'} text-white grid grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center`}>
+          <div className={`bg-linear-to-r ${activeTab === 'DESTROYABLE_HOLD' || activeTab === 'ACTIVE' ? 'from-emerald-600 to-emerald-400' : 'from-rose-600 to-rose-400'} text-white hidden @min-[1000px]:grid grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center`}>
             {activeTab === 'EXPIRED' && (
               <div className="col-span-1 flex items-center justify-center">
                 <Checkbox 
-                  checked={dataSource.length > 0 && dataSource.every(d => deleteCart.includes(d.id))}
-                  indeterminate={dataSource.some(d => deleteCart.includes(d.id)) && !dataSource.every(d => deleteCart.includes(d.id))}
-                  onChange={(e) => {
-                    if (e.target.checked) {
-                      const newIds = dataSource.filter(d => !deleteCart.includes(d.id)).map(d => d.id);
-                      setDeleteCart([...deleteCart, ...newIds]);
-                    } else {
-                      const pageIds = dataSource.map(d => d.id);
-                      setDeleteCart(deleteCart.filter(id => !pageIds.includes(id)));
-                    }
-                  }}
+                  checked={allSelected}
+                  indeterminate={someSelected}
+                  onChange={(e) => toggleSelectAll(e.target.checked)}
                 />
               </div>
             )}
@@ -142,6 +146,12 @@ export default function DocumentExpiredTable() {
             </div>
           ) : (
             <div className="flex flex-col gap-4">
+              {activeTab === 'EXPIRED' && (
+                <label className="flex @min-[1000px]:hidden items-center gap-3 px-4 py-3 rounded-2xl bg-rose-50 border border-rose-100 text-rose-700 font-bold text-[13px] cursor-pointer">
+                  <Checkbox checked={allSelected} indeterminate={someSelected} onChange={(e) => toggleSelectAll(e.target.checked)} />
+                  ເລືອກທັງໝົດໃນໜ້ານີ້
+                </label>
+              )}
               {dataSource.map(item => {
                 const docTypeName = item.documentType?.name || 'ບໍ່ລະບຸ';
                 const folderName = item.folder?.name || item.folder?.code || 'ບໍ່ລະບຸ';
@@ -149,11 +159,11 @@ export default function DocumentExpiredTable() {
                 return (
                   <div 
                     key={item.id} 
-                    className="group grid grid-cols-12 gap-4 items-center py-4.5 px-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-md surface-card"
+                    className={`group relative flex flex-col gap-2.5 p-4 pr-16 ${activeTab === 'EXPIRED' ? 'pl-12' : ''} @min-[1000px]:grid @min-[1000px]:grid-cols-12 @min-[1000px]:gap-4 @min-[1000px]:items-center @min-[1000px]:py-4.5 @min-[1000px]:px-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-md surface-card`}
                   >
                     {/* Column 0: Checkbox */}
                     {activeTab === 'EXPIRED' && (
-                      <div className="col-span-1 flex items-center justify-center">
+                      <div className="absolute top-4.5 left-4 @min-[1000px]:static col-span-1 flex items-center justify-center">
                         <Checkbox 
                           checked={deleteCart.includes(item.id)}
                           onChange={(e) => {
@@ -175,8 +185,8 @@ export default function DocumentExpiredTable() {
                     </div>
                     
                     {/* Column 2: Title */}
-                    <div className={`flex flex-col justify-center min-w-0 pr-4 ${activeTab === 'EXPIRED' ? 'col-span-3' : 'col-span-4'}`}>
-                      <span className="font-bold text-slate-800 text-[15px] truncate leading-normal" title={item.title}>
+                    <div className={`flex flex-col justify-center min-w-0 @min-[1000px]:pr-4 ${activeTab === 'EXPIRED' ? 'col-span-3' : 'col-span-4'}`}>
+                      <span className="font-bold text-slate-800 text-[15px] break-words @min-[1000px]:truncate leading-normal" title={item.title}>
                         {item.title}
                       </span>
                     </div>
@@ -199,7 +209,7 @@ export default function DocumentExpiredTable() {
                     </div>
 
                     {/* Column 5: Actions */}
-                    <div className="col-span-1 flex justify-end">
+                    <div className="absolute top-3 right-3 @min-[1000px]:static col-span-1 flex justify-end">
                       <Dropdown 
                         menu={{ 
                           items: [
@@ -255,7 +265,7 @@ export default function DocumentExpiredTable() {
                       >
                         <Button 
                           type="text" 
-                          className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-rose-500/10 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-rose-500/30 group/btn"
+                          className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-rose-500/10 transition-all duration-300 shadow-sm border border-slate-200/30 bg-white/80 hover:border-rose-500/30 group/btn"
                           icon={<MoreVertical size={18} className="text-slate-400 group-hover/btn:text-rose-500 transition-colors" />}
                         />
                       </Dropdown>
@@ -268,7 +278,7 @@ export default function DocumentExpiredTable() {
 
           {/* Pagination Area */}
           {!isLoading && dataSource.length > 0 && (
-            <div className="flex justify-between items-center mt-6">
+            <div className="flex flex-col sm:flex-row gap-3 justify-between items-center mt-6">
               <span className="text-slate-500 text-sm font-medium">
                 ສະແດງ {dataSource.length} ຈາກທັງໝົດ {currentTotal} ລາຍການ
               </span>
