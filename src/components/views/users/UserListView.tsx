@@ -93,10 +93,10 @@ export default function UserListView() {
       </div>
 
       {/* Layer 1 Glass Container */}
-      <div className="w-full bg-[rgba(255,255,255,0.7)] backdrop-blur-lg border border-white/60 p-6 rounded-2xl shadow-soft overflow-x-auto">
-        <div className="min-w-[800px]">
+      <div className="@container w-full p-3 sm:p-6 surface-card">
+        <div>
           {/* Header */}
-          <div className="bg-linear-to-r from-primary to-primary-light text-white grid grid-cols-12 gap-4 py-4 px-6 rounded-2xl shadow-sm mb-4 text-sm font-medium tracking-wide">
+          <div className="hidden @min-[760px]:grid bg-linear-to-r from-primary to-primary-light text-white grid-cols-12 gap-4 py-4 px-6 rounded-2xl shadow-sm mb-4 text-sm font-medium tracking-wide">
             <div className="col-span-3">ຊື່ພະນັກງານ</div>
             <div className="col-span-2">ລະຫັດພະນັກງານ</div>
             <div className="col-span-3">ພະແນກ / ຝ່າຍ</div>
@@ -122,14 +122,14 @@ export default function UserListView() {
                 return (
                   <div 
                     key={user.id} 
-                    className={`bg-white border-0 grid grid-cols-12 gap-4 items-center py-4 px-6 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${isPending ? 'opacity-60' : ''}`}
+                    className={`relative bg-white border-0 flex flex-col gap-2 p-4 @min-[760px]:grid @min-[760px]:grid-cols-12 @min-[760px]:gap-4 @min-[760px]:items-center @min-[760px]:py-4 @min-[760px]:px-6 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${isPending ? 'opacity-60' : ''}`}
                     style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}
                   >
-                    <div className="col-span-3 flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-primary font-bold shadow-sm">
+                    <div className="col-span-3 flex items-center gap-3 pr-12 @min-[760px]:pr-0 min-w-0">
+                      <div className="w-9 h-9 shrink-0 rounded-full bg-white flex items-center justify-center text-primary font-bold shadow-sm">
                         {user.firstNameLa?.charAt(0) || 'U'}
                       </div>
-                      <span className="font-semibold text-ink truncate">{fullName}</span>
+                      <span className="font-semibold text-ink break-words @min-[760px]:truncate min-w-0">{fullName}</span>
                     </div>
                     <div className="col-span-2 text-ink-muted font-medium">{user.empCode}</div>
                     <div className="col-span-3 flex flex-col">
@@ -140,7 +140,7 @@ export default function UserListView() {
                       {user.role === 'SUPER_ADMIN' ? <Shield size={14} className="text-status-danger-fg" /> : <UserCog size={14} className="text-ink-muted" />}
                       <span className="text-sm font-medium text-ink">{user.role}</span>
                     </div>
-                    <div className="col-span-1 text-center">
+                    <div className="col-span-1 @min-[760px]:text-center">
                       <div 
                         style={{ 
                           backgroundColor: isActive ? tokens.status.success.bg : isPending ? tokens.status.warning.bg : tokens.status.danger.bg, 
@@ -153,7 +153,7 @@ export default function UserListView() {
                         {isActive ? 'ນຳໃຊ້ງານ' : isPending ? 'ລໍຖ້າອະນຸມັດ' : 'ບໍ່ໄດ້ນຳໃຊ້'}
                       </div>
                     </div>
-                    <div className="col-span-1 flex justify-end font-lao" onClick={(e) => e.stopPropagation()}>
+                    <div className="absolute top-3 right-3 @min-[760px]:static col-span-1 flex justify-end font-lao" onClick={(e) => e.stopPropagation()}>
                       <Dropdown
                         menu={{
                           items: [
@@ -207,7 +207,7 @@ export default function UserListView() {
                         trigger={['click']}
                         placement="bottomRight"
                       >
-                        <Button type="text" icon={<MoreVertical size={18} className="text-slate-400" />} className="hover:bg-slate-100 rounded-lg" />
+                        <Button type="text" icon={<MoreVertical size={18} className="text-slate-400" />} className="w-10! h-10! hover:bg-slate-100 rounded-lg" />
                       </Dropdown>
                     </div>
                   </div>
