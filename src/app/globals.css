@@ -1,19 +1,49 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
+/* Design.md color tokens. Keep in sync with src/lib/theme-tokens.ts */
+@theme {
+  --color-primary: #C8102E;
+  --color-primary-light: #E02947;
+  --color-primary-hover: #A50D26;
+  --color-primary-dark: #8E0B21;
+  --color-secondary: #1B4294;
+  --color-secondary-light: #2D5CBA;
+  --color-app-bg: #F4F6FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1E293B;
+  --color-ink-muted: #64748B;
+  --color-tooltip: #0F172A;
+
+  --color-status-danger-bg: #FDF2F2;
+  --color-status-danger-fg: #B81D24;
+  --color-status-danger-border: #FCD3D3;
+  --color-status-warning-bg: #FEF9EB;
+  --color-status-warning-fg: #8F6206;
+  --color-status-warning-border: #FEEB97;
+  --color-status-success-bg: #EAF9F1;
+  --color-status-success-fg: #107B35;
+  --color-status-success-border: #C6F6D5;
+
+  --shadow-primary-sm: 0 4px 20px rgb(200 16 46 / 0.08);
+  --shadow-primary-md: 0 4px 20px rgb(200 16 46 / 0.25);
+  --shadow-primary-lg: 0 6px 28px rgb(200 16 46 / 0.35);
+  --shadow-surface: 0 2px 12px rgb(200 16 46 / 0.03);
+}
+
 :root {
-  --foreground: #1C1C1E;
+  --foreground: var(--color-ink);
 }
 
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans), var(--font-noto-sans-lao), "Phetsarath OT", sans-serif;
   --font-lao: var(--font-noto-sans-lao), "Phetsarath OT", sans-serif;
-  --background-image-app-gradient: linear-gradient(135deg, #FAF8F2 0%, #F1EAE0 50%, #E2D3B8 100%);
-  --background-image-table-header: linear-gradient(90deg, #185C4D 0%, #30836B 100%);
+  --background-image-app-gradient: linear-gradient(var(--color-app-bg), var(--color-app-bg));
+  --background-image-table-header: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
 }
 
 body {
-  background: linear-gradient(135deg, #FAF8F2 0%, #F1EAE0 50%, #E2D3B8 100%);
+  background: var(--color-app-bg);
   color: var(--foreground);
   font-family: var(--font-plus-jakarta-sans), var(--font-noto-sans-lao), "Phetsarath OT", sans-serif;
   min-height: 100vh;
@@ -31,7 +61,7 @@ body {
 }
 
 .custom-glass-table .ant-table-thead>tr>th {
-  background: linear-gradient(90deg, #185C4D 0%, #25705a 100%) !important;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%) !important;
   color: white !important;
   border-bottom: none !important;
   font-weight: 500;
@@ -50,19 +80,19 @@ body {
 }
 
 .custom-glass-table .ant-table-tbody>tr>td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
-  background: rgba(255, 255, 255, 0.3); /* โปร่งแสง */
+  border-bottom: 1px solid rgb(30 41 59 / 0.06) !important;
+  background: var(--color-surface);
 }
 
 /* Hover Effect สำหรับแถวในตาราง */
 .custom-glass-table .ant-table-tbody>tr:hover>td {
-  background: rgba(255, 255, 255, 0.8) !important;
+  background: rgb(200 16 46 / 0.03) !important;
 }
 
 /* Custom Pagination ให้ดูเข้ากับ Theme */
 .custom-glass-table .ant-pagination-item-active {
-  border-color: #185C4D !important;
-  background: #185C4D !important;
+  border-color: var(--color-primary) !important;
+  background: var(--color-primary) !important;
 }
 
 .custom-glass-table .ant-pagination-item-active a {

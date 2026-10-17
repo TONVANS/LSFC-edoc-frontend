@@ -8,16 +8,8 @@ const config: Config = {
   theme: {  
     extend: {  
       colors: {  
-        primary: "#185C4D",  
-        // Removed solid surface, we will use Tailwind's bg-white/60 utilities for glass  
+        // Legacy override: bare `slate` = main text. Removed by the theme codemod (Task 2).
         slate: "#1C1C1E",  
-        muted: "#737373",  
-        // Status Colors (Soft background, dark text)  
-        status: {  
-          success: { bg: '#E1F2E8', text: '#1A7A44', border: '#BEE4CE' },  
-          warning: { bg: '#FDF0D5', text: '#9B7016', border: '#FBE1A9' },  
-          danger:  { bg: '#FCE4E4', text: '#B83131', border: '#F8CACA' },  
-        }  
       },  
       backgroundImage: {  
         'app-gradient': 'linear-gradient(135deg, #FAF8F2 0%, #F1EAE0 50%, #E2D3B8 100%)',  

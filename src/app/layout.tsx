@@ -39,7 +39,7 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{ __html: SIDEBAR_MENU_STYLES }} />
       </head>
       <body
-        className={`min-h-screen text-[#1C1C1E] antialiased flex flex-col font-sans`}
+        className={`min-h-screen text-ink antialiased flex flex-col font-sans`}
       >
         <AntdRegistry>
           <App>
@@ -70,22 +70,22 @@ export default function RootLayout({
               toast: "group", // อนุญาตให้ใช้ Hover states กับ element ลูกได้
               // Status: Success (Green)
               success:
-                "!border-[#BEE4CE] !bg-[rgba(225,242,232,0.85)] !text-[#1A7A44] [&_[data-icon]]:!text-[#1A7A44]",
+                "!border-status-success-border !bg-status-success-bg/85 !text-status-success-fg [&_[data-icon]]:!text-status-success-fg",
               // Status: Error/Danger (Red)
               error:
-                "!border-[#F8CACA] !bg-[rgba(252,228,228,0.85)] !text-[#B83131] [&_[data-icon]]:!text-[#B83131]",
+                "!border-status-danger-border !bg-status-danger-bg/85 !text-status-danger-fg [&_[data-icon]]:!text-status-danger-fg",
               // Status: Warning (Yellow)
               warning:
-                "!border-[#FBE1A9] !bg-[rgba(253,240,213,0.85)] !text-[#9B7016] [&_[data-icon]]:!text-[#9B7016]",
-              // Status: Info/Default (Primary Forest Green)
+                "!border-status-warning-border !bg-status-warning-bg/85 !text-status-warning-fg [&_[data-icon]]:!text-status-warning-fg",
+              // Status: Info/Default (Secondary Royal Blue)
               info:
-                "!border-[#185C4D]/30 !bg-[rgba(255,255,255,0.85)] !text-[#185C4D] [&_[data-icon]]:!text-[#185C4D]",
+                "!border-secondary/30 !bg-[rgba(255,255,255,0.85)] !text-secondary [&_[data-icon]]:!text-secondary",
               // Title & Description Typography adjustments
               title: "font-semibold text-sm tracking-tight",
               description: "font-medium text-xs opacity-90",
               // Close Button Styling (Layer 3 Interactive)
               closeButton:
-                "!bg-white/50 !border-white/60 hover:!bg-white/90 hover:shadow-sm !text-[#1C1C1E] transition-all duration-300",
+                "!bg-white/50 !border-white/60 hover:!bg-white/90 hover:shadow-sm !text-ink transition-all duration-300",
             },
           }}
         />
