@@ -266,7 +266,7 @@ export default function DocumentTable({
     <section className="w-full flex flex-col gap-6" aria-label="ຕາຕະລາງຂໍ້ມູນເອກະສານ">
       {contextHolder}
       {/* ── Filter / Search Bar ── */}
-      <header className="flex flex-wrap items-center justify-between gap-4 p-5 surface-card">
+      <header className="flex flex-wrap items-center justify-between gap-4 p-5 bg-white/40 backdrop-blur-xl rounded-[20px] shadow-glass border border-white/60">
         <div className="flex flex-wrap items-center gap-4 flex-1 min-w-0">
           {/* Search */}
           <Input
@@ -429,7 +429,7 @@ export default function DocumentTable({
       </header>
 
       {/* ── Table Container ── */}
-      <div className="@container w-full p-3 sm:p-6 surface-card">
+      <div className="@container w-full p-3 sm:p-6 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-2xl sm:rounded-3xl shadow-glass">
         <div>
           {/* Custom Header Grid */}
           <div className="hidden @min-[860px]:grid bg-primary text-white grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center">
@@ -465,7 +465,7 @@ export default function DocumentTable({
                 return (
                   <div
                     key={item.id}
-                    className="group relative flex flex-col gap-2 p-4 pr-16 @min-[860px]:grid @min-[860px]:grid-cols-12 @min-[860px]:gap-4 @min-[860px]:items-center @min-[860px]:py-4.5 @min-[860px]:px-6 @min-[860px]:pr-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass surface-card"
+                    className="group relative flex flex-col gap-2 p-4 pr-16 @min-[860px]:grid @min-[860px]:grid-cols-12 @min-[860px]:gap-4 @min-[860px]:items-center @min-[860px]:py-4.5 @min-[860px]:px-6 @min-[860px]:pr-6 transition-all duration-300 bg-white/50 backdrop-blur-lg border border-white/80 rounded-[20px] shadow-sm hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass"
                   >
                     {/* Column 1: Document Number */}
                     <div className="col-span-2">

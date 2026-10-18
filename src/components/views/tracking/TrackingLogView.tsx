@@ -214,7 +214,7 @@ export default function TrackingLogView() {
       </div>
 
       {/* Filter / Search Bar */}
-      <div className="p-4 sm:p-5 flex flex-col sm:flex-row flex-wrap gap-4 items-center justify-between surface-card">
+      <div className="p-4 sm:p-5 flex flex-col sm:flex-row flex-wrap gap-4 items-center justify-between bg-white/40 backdrop-blur-xl rounded-[20px] shadow-glass border border-white/60">
         <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-center w-full">
           <Input 
             placeholder="ຄົ້ນຫາລະຫັດເອກະສານ, ຜູ້ຢືມ..." 
@@ -276,7 +276,7 @@ export default function TrackingLogView() {
       </div>
 
       {/* Layer 1 Glass Container */}
-      <div className="w-full p-4 sm:p-6 surface-card">
+      <div className="w-full p-4 sm:p-6 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-2xl sm:rounded-3xl shadow-glass">
         <div>
           {/* Desktop Header */}
           <div className="hidden xl:grid bg-table-header text-white grid-cols-12 gap-4 py-4 px-6 rounded-2xl shadow-sm mb-4 text-sm font-medium tracking-wide">

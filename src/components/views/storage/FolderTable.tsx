@@ -22,7 +22,10 @@ import { useBorrowCartStore } from '@/store/useBorrowCartStore';
 import { useAddToCart } from '@/components/views/borrow/useAddToCart';
 import { useShelfStore } from '@/store/useShelfStore';
 import { useFolderPrintCartStore } from '@/store/useFolderPrintCartStore';
-import FolderPrintCartDrawer from '@/components/views/storage/FolderPrintCartDrawer';
+import dynamic from 'next/dynamic';
+
+// Print drawer (react-to-print + tag template) loads only when first opened.
+const FolderPrintCartDrawer = dynamic(() => import('@/components/views/storage/FolderPrintCartDrawer'), { ssr: false });
 
 interface FolderTableProps {
   data: Folder[];
@@ -103,6 +106,8 @@ export default function FolderTable({
   // Multi-select state
   const [selectedIds, setSelectedIds] = useState<(string | number)[]>([]);
   const [isPrintCartDrawerOpen, setIsPrintCartDrawerOpen] = useState(false);
+  const [printDrawerMounted, setPrintDrawerMounted] = useState(false);
+  if (isPrintCartDrawerOpen && !printDrawerMounted) setPrintDrawerMounted(true);
   const [messageApi, messageContextHolder] = message.useMessage();
 
   React.useEffect(() => {
@@ -183,7 +188,7 @@ export default function FolderTable({
       {contextHolder}
       {messageContextHolder}
 
-      <header className="flex flex-col gap-5 p-5 surface-card">
+      <header className="flex flex-col gap-5 p-5 bg-white/40 backdrop-blur-xl rounded-[20px] shadow-glass border border-white/60">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Input
             prefix={<Search size={18} className="text-slate-400 mr-1" />}
@@ -330,7 +335,7 @@ export default function FolderTable({
         </div>
       )}
 
-      <div className="@container w-full p-3 sm:p-6 surface-card">
+      <div className="@container w-full p-3 sm:p-6 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-2xl sm:rounded-3xl shadow-glass">
         <div>
           {/* Table Header */}
           <div className="hidden @min-[820px]:grid bg-table-header text-white grid-cols-[72px_minmax(0,2fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,3fr)_96px] gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase items-center">
@@ -377,7 +382,7 @@ export default function FolderTable({
                 return (
                   <div
                     key={item.id}
-                    className={`group relative flex flex-col gap-2.5 p-4 @min-[820px]:grid @min-[820px]:grid-cols-[72px_minmax(0,2fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,3fr)_96px] @min-[820px]:gap-4 @min-[820px]:items-center @min-[820px]:py-5 @min-[820px]:px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${ isSelected ? 'outline-2 outline-primary bg-primary/5' : '' } surface-card`}
+                    className={`group relative flex flex-col gap-2.5 p-4 @min-[820px]:grid @min-[820px]:grid-cols-[72px_minmax(0,2fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,3fr)_96px] @min-[820px]:gap-4 @min-[820px]:items-center @min-[820px]:py-5 @min-[820px]:px-8 transition-all duration-300 bg-white/50 backdrop-blur-lg border border-white/80 rounded-[20px] shadow-sm hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer ${ isSelected ? 'outline-2 outline-primary bg-primary/10' : '' }`}
                     onClick={() => onManage?.(item)}
                   >
                     <div className="absolute top-5 left-4 @min-[820px]:static flex items-center" onClick={(e) => e.stopPropagation()}>
@@ -575,10 +580,12 @@ export default function FolderTable({
       </div>
 
       {/* Tag Print Cart Drawer Component */}
-      <FolderPrintCartDrawer
-        isOpen={isPrintCartDrawerOpen}
-        onClose={() => setIsPrintCartDrawerOpen(false)}
-      />
+      {printDrawerMounted && (
+        <FolderPrintCartDrawer
+          isOpen={isPrintCartDrawerOpen}
+          onClose={() => setIsPrintCartDrawerOpen(false)}
+        />
+      )}
     </section>
   );
 }

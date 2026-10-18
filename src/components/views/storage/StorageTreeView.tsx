@@ -106,14 +106,14 @@ export default function StorageTreeView() {
         {/* Left Col: Tree View */}
         <div className="lg:col-span-2">
           {/* LEVEL 1 GLASS: Main Container */}
-          <div className="p-6 h-full min-h-[600px] surface-card">
+          <div className="p-6 h-full min-h-[600px] bg-white/40 backdrop-blur-3xl rounded-[24px] border border-white/60 shadow-glass">
             <div className="mb-6 flex justify-between items-center">
               <h2 className="text-lg font-bold text-ink">Organization Structure</h2>
               <Button icon={<Search size={16} />} type="text" className="text-ink-muted" />
             </div>
 
             {/* Level 2 Glass background for the tree */}
-            <div className="p-4 surface-card">
+            <div className="p-4 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-2xl shadow-sm">
               <Tree
                 showIcon
                 defaultExpandAll
@@ -131,7 +131,7 @@ export default function StorageTreeView() {
         {/* Right Col: Detail View */}
         <div className="lg:col-span-1">
           {/* LEVEL 1 GLASS */}
-          <div className="p-6 h-full sticky top-6 surface-card">
+          <div className="p-6 h-full sticky top-6 bg-white/40 backdrop-blur-3xl rounded-[24px] border border-white/60 shadow-glass">
             <div className="flex justify-between items-start mb-6">
               <div>
                 <h2 className="text-lg font-bold text-ink mb-1">Cabinet 1 (2024)</h2>
@@ -143,7 +143,7 @@ export default function StorageTreeView() {
             </div>
 
             {/* Level 2 Glass Cards for details */}
-            <div className="p-4 mb-4 surface-card">
+            <div className="p-4 mb-4 bg-white/50 backdrop-blur-md rounded-2xl border border-white/80 shadow-sm">
               <p className="text-sm font-semibold text-ink mb-2">Capacity Utilization</p>
               <div className="flex items-end justify-between mb-1">
                 <span className="text-2xl font-bold text-status-danger-fg">95%</span>
@@ -153,7 +153,7 @@ export default function StorageTreeView() {
               <p className="text-xs text-status-danger-fg mt-2">Warning: Approaching maximum capacity</p>
             </div>
 
-            <div className="p-4 surface-card">
+            <div className="p-4 bg-white/50 backdrop-blur-md rounded-2xl border border-white/80 shadow-sm">
               <p className="text-sm font-semibold text-ink mb-3">Recent Activity</p>
               <div className="flex flex-col gap-3">
                 <div className="flex gap-3 text-sm">

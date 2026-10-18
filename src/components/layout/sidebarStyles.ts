@@ -1,10 +1,22 @@
 // src/components/layout/sidebarStyles.ts
 
-// Light glass sidebar menu (Design.md: Sider theme="light" + RULE_GLASSMORPHISM).
-// Colors come from the @theme tokens in src/app/globals.css.
+// Menu styles for the crimson gradient Sidebar (white text on primary → primary-dark)
 export const SIDEBAR_MENU_STYLES = `
   .sidebar-menu.ant-menu { background: transparent !important; border: none !important; }
 
+  /* Thin translucent scrollbar that blends into the crimson gradient */
+  @supports not selector(::-webkit-scrollbar) {
+    .sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.25) transparent; }
+  }
+  .sidebar-scroll::-webkit-scrollbar { width: 6px; }
+  .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+  .sidebar-scroll::-webkit-scrollbar-button { display: none; height: 0; }
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+  .sidebar-scroll:hover::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); }
+  
   .sidebar-menu .ant-menu-item {
     border-radius: 12px !important;
     margin: 4px 12px !important;
@@ -14,37 +26,35 @@ export const SIDEBAR_MENU_STYLES = `
     line-height: 1.4 !important;
     font-size: 13.5px !important;
     font-weight: 500 !important;
-    color: var(--color-ink-muted) !important;
+    color: rgba(255, 255, 255, 0.65) !important;
     display: flex !important;
     align-items: center !important;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
   }
-
+  
   .sidebar-menu .ant-menu-item a { color: inherit !important; }
 
   .sidebar-menu .ant-menu-item:hover {
-    background: rgb(200 16 46 / 0.05) !important;
-    color: var(--color-primary) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
     transform: translateX(4px);
   }
-
+  
   .sidebar-menu .ant-menu-item-selected {
-    background: rgb(200 16 46 / 0.10) !important;
-    color: var(--color-primary) !important;
-    font-weight: 600 !important;
-    border: none !important;
-    box-shadow: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   }
-
+  
   .sidebar-menu .ant-menu-item-selected::after { display: none !important; }
-
+  
   .sidebar-menu .ant-menu-item-group-title {
     font-size: 10px !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.1em !important;
-    color: var(--color-ink-muted) !important;
-    opacity: 0.7;
+    color: rgba(255, 255, 255, 0.4) !important;
     padding: 16px 16px 8px !important;
   }
 `;

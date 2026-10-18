@@ -30,7 +30,7 @@ export default function DocumentTypeTable({
 
   return (
     <section className="w-full flex flex-col gap-6" aria-label="ຕາຕະລາງຂໍ້ມູນປະເພດເອກະສານ">
-      <header className="flex flex-wrap items-center justify-between gap-4 p-5 surface-card">
+      <header className="flex flex-wrap items-center justify-between gap-4 p-5 bg-white/40 backdrop-blur-xl rounded-[20px] shadow-glass border border-white/60">
         <div className="flex flex-wrap items-center gap-4 flex-1 min-w-0">
           <Input
             prefix={<Search size={18} className="text-slate-400 mr-1" />}
@@ -48,7 +48,7 @@ export default function DocumentTypeTable({
         </div>
       </header>
 
-      <div className="@container w-full p-3 sm:p-6 surface-card">
+      <div className="@container w-full p-3 sm:p-6 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-2xl sm:rounded-3xl shadow-glass">
         <div>
           <div className="hidden @min-[760px]:grid bg-primary text-white grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
             <div className="col-span-2">ລະຫັດ</div>
@@ -78,7 +78,7 @@ export default function DocumentTypeTable({
                 return (
                   <div 
                     key={item.id} 
-                    className="group relative flex flex-col gap-2.5 p-4 pr-16 @min-[760px]:grid @min-[760px]:grid-cols-12 @min-[760px]:gap-4 @min-[760px]:items-center @min-[760px]:py-5 @min-[760px]:px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass surface-card"
+                    className="group relative flex flex-col gap-2.5 p-4 pr-16 @min-[760px]:grid @min-[760px]:grid-cols-12 @min-[760px]:gap-4 @min-[760px]:items-center @min-[760px]:py-5 @min-[760px]:px-8 transition-all duration-300 bg-white/50 backdrop-blur-lg border border-white/80 rounded-[20px] shadow-sm hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass"
                   >
                     <div className="col-span-2">
                       <span className="inline-flex items-center font-mono font-bold text-[13px] text-slate-600 bg-white/60 border border-slate-200/50 px-3 py-1.5 rounded-xl shadow-sm">

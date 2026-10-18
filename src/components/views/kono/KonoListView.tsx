@@ -34,7 +34,7 @@ export default function KonoListView() {
       </div>
 
       {/* Filter / Search Bar - Level 1 Glass */}
-      <div className="p-4 flex flex-wrap gap-4 items-center surface-card">
+      <div className="p-4 flex flex-wrap gap-4 items-center bg-white/40 backdrop-blur-xl rounded-[20px] shadow-glass border border-white/60">
         <Input 
           placeholder="Search Kono ID or Location..." 
           prefix={<Search size={16} className="text-ink-muted" />}
@@ -68,7 +68,7 @@ export default function KonoListView() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {mockKonos.filter(k => k.name.toLowerCase().includes(searchTerm.toLowerCase())).map(kono => (
           /* Level 1 Glass Wrapper for Card */
-          <div key={kono.id} className="p-4 transition-all duration-300 hover:bg-white/60 hover:-translate-y-1 surface-card">
+          <div key={kono.id} className="bg-white/50 backdrop-blur-lg border border-white/80 p-4 rounded-3xl shadow-sm transition-all duration-300 hover:bg-white/70 hover:-translate-y-1">
             <div className="flex justify-between items-start mb-3">
               <div className="flex items-center gap-2">
                 <div className="p-2 bg-white/60 rounded-xl text-primary">
@@ -89,7 +89,7 @@ export default function KonoListView() {
             </div>
             
             {/* Inner Details - Level 2 Glass */}
-            <div className="p-3 mt-4 surface-card">
+            <div className="bg-white/60 backdrop-blur-sm border border-white/70 p-3 rounded-2xl shadow-sm mt-4">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-xs font-semibold text-ink-muted">Capacity</span>
                 <span className="text-xs font-bold text-ink">{kono.docCount} / {kono.maxCount} Docs</span>

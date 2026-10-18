@@ -450,7 +450,8 @@ export default function DocumentListView() {
 
       <StaggerContainer staggerDelay={0.1} delayChildren={0.2}>
         <StaggerItem>
-          <div className="p-6 lg:p-8 relative overflow-hidden surface-card">
+          <div className="p-4 sm:p-6 lg:p-8 relative overflow-hidden bg-white/40 backdrop-blur-3xl rounded-[24px] border border-white/60 shadow-glass">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
             <Tabs 
               activeKey={activeTab} 
               onChange={setActiveTab} 

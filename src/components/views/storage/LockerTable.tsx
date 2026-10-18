@@ -53,7 +53,7 @@ export default function LockerTable({
 
   return (
     <section className="w-full flex flex-col gap-6 font-lao" aria-label="ຕາຕະລາງຂໍ້ມູນລັອກເກີ">
-      <header className="flex flex-wrap items-center justify-between gap-4 p-5 surface-card">
+      <header className="flex flex-wrap items-center justify-between gap-4 p-5 bg-white/40 backdrop-blur-xl rounded-[20px] shadow-glass border border-white/60">
         <div className="flex flex-wrap items-center gap-4 flex-1 min-w-0">
           <Input
             prefix={<Search size={18} className="text-slate-400 mr-1" />}
@@ -100,7 +100,7 @@ export default function LockerTable({
         </div>
       </header>
 
-      <div className="@container w-full p-3 sm:p-6 surface-card">
+      <div className="@container w-full p-3 sm:p-6 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-2xl sm:rounded-3xl shadow-glass">
         <div>
           <div className="hidden @min-[780px]:grid bg-table-header text-white grid-cols-12 gap-4 py-5 px-8 rounded-2xl shadow-md mb-5 text-[14px] font-bold tracking-wider uppercase">
             <div className="col-span-2">ລະຫັດລັອກເກີ</div>
@@ -129,7 +129,7 @@ export default function LockerTable({
               {data.map(item => (
                 <div
                   key={item.id}
-                  className="group relative flex flex-col gap-2.5 p-4 @min-[780px]:grid @min-[780px]:grid-cols-12 @min-[780px]:gap-4 @min-[780px]:items-center @min-[780px]:py-5 @min-[780px]:px-8 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer surface-card"
+                  className="group relative flex flex-col gap-2.5 p-4 @min-[780px]:grid @min-[780px]:grid-cols-12 @min-[780px]:gap-4 @min-[780px]:items-center @min-[780px]:py-5 @min-[780px]:px-8 transition-all duration-300 bg-white/50 backdrop-blur-lg border border-white/80 rounded-[20px] shadow-sm hover:bg-white/90 hover:-translate-y-1 hover:shadow-glass cursor-pointer"
                   onClick={() => onManage?.(item)}
                 >
                   <div className="col-span-2 min-h-10 flex items-center pr-14 @min-[780px]:min-h-0 @min-[780px]:pr-0">

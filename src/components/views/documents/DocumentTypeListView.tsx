@@ -127,7 +127,7 @@ export default function DocumentTypeListView() {
       </div>
 
       {/* Table Section */}
-      <div className="p-2 overflow-hidden surface-card">
+      <div className="p-2 sm:p-6 lg:p-8 relative overflow-hidden bg-white/40 backdrop-blur-3xl rounded-[24px] border border-white/60 shadow-glass">
         <DocumentTypeTable 
           data={documentTypes}
           total={total}

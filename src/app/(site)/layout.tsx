@@ -1,5 +1,8 @@
 // src/app/(site)/layout.tsx
 import { Suspense } from 'react';
+import { AntdRegistry } from '@ant-design/nextjs-registry';
+import { App } from 'antd';
+import ThemeProvider from '@/components/ThemeProvider';
 import DashboardShell from '@/components/layout/DashboardShell';
 import RoleGuard from '@/components/auth/RoleGuard';
 import BorrowCartFAB from '@/components/views/borrow/BorrowCartFAB';
@@ -19,13 +22,19 @@ function DashboardLayoutFallback() {
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<DashboardLayoutFallback />}>
-      <RoleGuard>
-        <DashboardShell>{children}</DashboardShell>
-        <FolderPrintCartFAB />
-        <BorrowCartFAB />
-        <DeleteCartFAB />
-      </RoleGuard>
-    </Suspense>
+    <AntdRegistry>
+      <ThemeProvider>
+        <App>
+          <Suspense fallback={<DashboardLayoutFallback />}>
+            <RoleGuard>
+              <DashboardShell>{children}</DashboardShell>
+              <FolderPrintCartFAB />
+              <BorrowCartFAB />
+              <DeleteCartFAB />
+            </RoleGuard>
+          </Suspense>
+        </App>
+      </ThemeProvider>
+    </AntdRegistry>
   );
 }

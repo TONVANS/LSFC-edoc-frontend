@@ -105,7 +105,7 @@ export default function DivisionListView({ data, isLoading, onEdit, onDelete }: 
   ];
 
   return (
-    <div className="overflow-hidden surface-card">
+    <div className="bg-white/40 backdrop-blur-3xl border border-white/60 shadow-glass rounded-[24px] overflow-hidden">
       <Table
         columns={columns}
         dataSource={data}

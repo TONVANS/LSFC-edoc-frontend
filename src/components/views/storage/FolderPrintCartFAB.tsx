@@ -4,13 +4,18 @@ import React, { useState } from 'react';
 import { Printer } from 'lucide-react';
 import { Badge } from 'antd';
 import { useFolderPrintCartStore } from '@/store/useFolderPrintCartStore';
-import FolderPrintCartDrawer from '@/components/views/storage/FolderPrintCartDrawer';
+import dynamic from 'next/dynamic';
 import { cn } from '@/lib/utils';
 import { tokens } from '@/lib/theme-tokens';
+
+// The drawer (forms, pickers, print helpers) is only downloaded when the cart is opened.
+const loadDrawer = () => import('@/components/views/storage/FolderPrintCartDrawer');
+const FolderPrintCartDrawer = dynamic(loadDrawer, { ssr: false });
 
 export default function FolderPrintCartFAB() {
   const { items } = useFolderPrintCartStore();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
 
   const itemCount = items.length;
 
@@ -28,7 +33,9 @@ export default function FolderPrintCartFAB() {
       >
         <Badge count={itemCount} offset={[-4, 4]} color={tokens.secondary}>
           <button
-            onClick={() => setIsDrawerOpen(true)}
+            onClick={() => { setHasOpened(true); setIsDrawerOpen(true); }}
+            onPointerEnter={() => void loadDrawer()}
+            onFocus={() => void loadDrawer()}
             className="w-16 h-16 bg-linear-to-r from-primary to-primary-light rounded-full flex items-center justify-center text-white shadow-xl shadow-primary/30 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer border-none outline-none group"
             aria-label="Open Folder Tag Print Cart"
             title="ກະຕ່າພິມ Tag ແຟ້ມ"
@@ -38,10 +45,12 @@ export default function FolderPrintCartFAB() {
         </Badge>
       </div>
 
-      <FolderPrintCartDrawer
-        isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-      />
+      {hasOpened && (
+        <FolderPrintCartDrawer
+          isOpen={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+        />
+      )}
     </>
   );
 }

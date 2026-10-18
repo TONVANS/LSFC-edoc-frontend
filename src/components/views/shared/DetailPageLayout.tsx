@@ -42,7 +42,7 @@ export default function DetailPageLayout({
       <StorageBreadcrumb items={breadcrumbs} />
 
       {/* Detail Card (Level 1 Glass) */}
-      <div className="p-4 sm:p-6 lg:p-8 mb-6 sm:mb-8 relative overflow-hidden surface-card">
+      <div className="p-4 sm:p-6 lg:p-8 mb-6 sm:mb-8 relative overflow-hidden bg-white/40 backdrop-blur-2xl border border-white/60 rounded-[32px] shadow-glass">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
         
         {isLoading ? (
@@ -91,7 +91,7 @@ export default function DetailPageLayout({
             {parentInfo.length > 0 && (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-2">
                 {parentInfo.map((info, idx) => (
-                  <div key={idx} className="p-3 sm:p-4 flex flex-col gap-1.5 min-w-0 transition-all duration-300 hover:bg-white/70 hover:shadow-md surface-card">
+                  <div key={idx} className="p-3 sm:p-4 flex flex-col gap-1.5 min-w-0 transition-all duration-300 bg-white/50 backdrop-blur-md rounded-2xl border border-white/80 shadow-sm hover:bg-white/70 hover:shadow-md">
                     <div className="flex items-center gap-2 text-slate-500 text-[13px] font-medium tracking-wide">
                       {info.icon && <span className="text-slate-400 [&>svg]:w-4 [&>svg]:h-4">{info.icon}</span>}
                       <span>{info.label}</span>
@@ -108,7 +108,7 @@ export default function DetailPageLayout({
       </div>
 
       {/* Child Table Section (Level 2 Glass) */}
-      <div className="p-2 sm:p-6 lg:p-8 relative overflow-hidden surface-card">
+      <div className="p-2 sm:p-6 lg:p-8 relative overflow-hidden bg-white/40 backdrop-blur-3xl rounded-[24px] border border-white/60 shadow-glass">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
         
         {/* Header and Filter */}

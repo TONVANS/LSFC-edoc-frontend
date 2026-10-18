@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Lao, Plus_Jakarta_Sans } from "next/font/google";
-import { AntdRegistry } from "@ant-design/nextjs-registry";
-import { App } from "antd";
 import { Toaster } from "sonner";
-import ThemeProvider from "@/components/ThemeProvider";
 import { SIDEBAR_MENU_STYLES } from "@/components/layout/sidebarStyles";
 import "./globals.css";
 
@@ -41,11 +38,8 @@ export default function RootLayout({
       <body
         className={`min-h-screen text-ink antialiased flex flex-col font-sans`}
       >
-        <AntdRegistry>
-          <ThemeProvider>
-            <App>{children}</App>
-          </ThemeProvider>
-        </AntdRegistry>
+        {/* antd providers live in (site)/layout.tsx so auth pages don't load antd */}
+        {children}
 
         {/* Master Architect Notes:
           - เอา richColors ออก เพราะเราจะ Custom สีเอง 100% ตาม Design Tokens

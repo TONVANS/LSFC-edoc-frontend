@@ -98,7 +98,7 @@ export default function DocumentExpiredTable() {
       </header>
       
       {/* ── Tabs Area ── */}
-      <div className="px-4 py-2 surface-card">
+      <div className="px-4 py-2 bg-white/40 backdrop-blur-xl rounded-[20px] shadow-glass border border-white/60">
         <Tabs 
           activeKey={activeTab} 
           onChange={handleTabChange} 
@@ -109,7 +109,7 @@ export default function DocumentExpiredTable() {
       </div>
 
       {/* ── Table Container ── */}
-      <div className="@container w-full p-3 sm:p-6 surface-card relative">
+      <div className="@container w-full p-3 sm:p-6 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-2xl sm:rounded-3xl shadow-glass relative">
         <div>
           {/* Custom Header Grid */}
           <div className={`bg-linear-to-r ${activeTab === 'DESTROYABLE_HOLD' || activeTab === 'ACTIVE' ? 'from-emerald-600 to-emerald-400' : 'from-rose-600 to-rose-400'} text-white hidden @min-[860px]:grid grid-cols-12 gap-4 py-4.5 px-6 rounded-2xl shadow-md mb-5 text-[13px] font-bold tracking-wider uppercase items-center`}>
@@ -159,7 +159,7 @@ export default function DocumentExpiredTable() {
                 return (
                   <div 
                     key={item.id} 
-                    className={`group relative flex flex-col gap-2.5 p-4 pr-16 ${activeTab === 'EXPIRED' ? 'pl-12' : ''} @min-[860px]:grid @min-[860px]:grid-cols-12 @min-[860px]:gap-4 @min-[860px]:items-center @min-[860px]:py-4.5 @min-[860px]:px-6 transition-all duration-300 hover:bg-white/90 hover:-translate-y-1 hover:shadow-md surface-card`}
+                    className={`group relative flex flex-col gap-2.5 p-4 pr-16 ${activeTab === 'EXPIRED' ? 'pl-12' : ''} @min-[860px]:grid @min-[860px]:grid-cols-12 @min-[860px]:gap-4 @min-[860px]:items-center @min-[860px]:py-4.5 @min-[860px]:px-6 transition-all duration-300 bg-white/50 backdrop-blur-lg border border-white/80 rounded-[20px] shadow-sm hover:bg-white/90 hover:-translate-y-1 hover:shadow-md`}
                   >
                     {/* Column 0: Checkbox */}
                     {activeTab === 'EXPIRED' && (

@@ -3,10 +3,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
-  ResponsiveContainer, PieChart, Pie, Cell
-} from 'recharts';
+import dynamic from 'next/dynamic';
 import {
   FileText, HardDrive, Clock, Activity, Layers, Warehouse, Package, Inbox,
   AlertTriangle, CheckCircle2, RefreshCw, TrendingUp, PieChart as PieChartIcon,
@@ -21,20 +18,6 @@ import SlideshowBanner, { SlideItem } from '@/components/ui/animations/Slideshow
 import SlideIn from '@/components/ui/animations/SlideIn';
 import { StaggerContainer, StaggerItem } from '@/components/ui/animations/StaggerContainer';
 import { tokens } from '@/lib/theme-tokens';
-
-// Suppress Recharts width warning
-if (typeof window !== 'undefined') {
-  const _consoleWarn = console.warn.bind(console);
-  console.warn = (...args: unknown[]) => {
-    if (
-      typeof args[0] === 'string' &&
-      args[0].includes('width(-1) and height(-1)')
-    ) {
-      return;
-    }
-    _consoleWarn(...args);
-  };
-}
 
 // Lao Month Translation Map
 const LAO_MONTHS: Record<string, string> = {
@@ -73,26 +56,9 @@ const PALETTE = [
   '#F97316',
 ];
 
-/** Custom Glass Tooltip for Charts */
-const GlassTooltip = ({ active, payload, label }: any) => {
-  if (active && payload && payload.length) {
-    return (
-      <div className="bg-white/95 backdrop-blur-md border border-white/80 p-3.5 rounded-2xl shadow-xl font-lao min-w-[150px]">
-        <p className="font-bold text-ink text-xs mb-1.5 pb-1 border-b border-slate-100">{label}</p>
-        {payload.map((entry: any, index: number) => (
-          <div key={index} className="flex items-center justify-between gap-3 text-xs py-0.5">
-            <span className="text-ink-muted flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: entry.color || entry.fill }} />
-              {entry.name}:
-            </span>
-            <span className="font-bold text-ink">{entry.value}</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-  return null;
-};
+// recharts is heavy; load the charts in their own chunk. ChartBox reserves the height, so no layout shift.
+const MonthlyGrowthChart = dynamic(() => import('./DashboardCharts').then(m => m.MonthlyGrowthChart), { ssr: false });
+const DocTypePieChart = dynamic(() => import('./DashboardCharts').then(m => m.DocTypePieChart), { ssr: false });
 
 /** Waits for the client to mount before rendering charts to avoid hydration errors & layout shifts. */
 function ChartBox({
@@ -603,40 +569,7 @@ export default function DashboardOverviewView() {
 
           <ChartBox height={260}>
             {chartMonthlyData.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                <AreaChart data={chartMonthlyData} margin={{ top: 15, right: 15, left: -20, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="colorGrowth" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={tokens.primary} stopOpacity={0.4} />
-                      <stop offset="95%" stopColor={tokens.primary} stopOpacity={0.0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(0,0,0,0.06)" />
-                  <XAxis
-                    dataKey="month"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fontSize: 11, fill: tokens.inkMuted }}
-                  />
-                  <YAxis
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fontSize: 11, fill: tokens.inkMuted }}
-                    allowDecimals={false}
-                  />
-                  <RechartsTooltip content={<GlassTooltip />} />
-                  <Area
-                    type="monotone"
-                    dataKey="ຈຳນວນເອກະສານ"
-                    stroke={tokens.primary}
-                    strokeWidth={3}
-                    fillOpacity={1}
-                    fill="url(#colorGrowth)"
-                    dot={{ r: 4, fill: tokens.primary, strokeWidth: 0 }}
-                    activeDot={{ r: 7, stroke: '#FFFFFF', strokeWidth: 2 }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
+              <MonthlyGrowthChart data={chartMonthlyData} />
             ) : (
               <div className="h-full flex items-center justify-center text-xs text-ink-muted">
                 ບໍ່ມີຂໍ້ມູນການເຕີບໂຕລາຍເດືອນ
@@ -986,23 +919,7 @@ export default function DashboardOverviewView() {
           <div className="grid grid-cols-1 sm:grid-cols-2 items-center gap-4 my-auto py-2">
             <ChartBox height={200} className="relative flex items-center justify-center">
               {docTypeChartData.length > 0 ? (
-                <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-                  <PieChart>
-                    <Pie
-                      data={docTypeChartData}
-                      innerRadius={55}
-                      outerRadius={80}
-                      paddingAngle={4}
-                      dataKey="value"
-                      stroke="none"
-                    >
-                      {docTypeChartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <RechartsTooltip content={<GlassTooltip />} />
-                  </PieChart>
-                </ResponsiveContainer>
+                <DocTypePieChart data={docTypeChartData} />
               ) : (
                 <div className="h-full flex items-center justify-center text-xs text-ink-muted">
                   ບໍ່ມີຂໍ້ມູນປະເພດເອກະສານ

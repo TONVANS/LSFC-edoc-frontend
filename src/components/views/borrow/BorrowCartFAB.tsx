@@ -4,12 +4,17 @@ import React, { useState } from 'react';
 import { ShoppingCart } from 'lucide-react';
 import { Badge } from 'antd';
 import { useBorrowCartStore } from '@/store/useBorrowCartStore';
-import BorrowCartDrawer from '@/components/views/borrow/BorrowCartDrawer';
+import dynamic from 'next/dynamic';
 import { cn } from '@/lib/utils';
+
+// The drawer (forms, pickers, print helpers) is only downloaded when the cart is opened.
+const loadDrawer = () => import('@/components/views/borrow/BorrowCartDrawer');
+const BorrowCartDrawer = dynamic(loadDrawer, { ssr: false });
 
 export default function BorrowCartFAB() {
   const { items } = useBorrowCartStore();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
 
   const itemCount = items.length;
 
@@ -27,7 +32,9 @@ export default function BorrowCartFAB() {
       >
         <Badge count={itemCount} offset={[-4, 4]} color="#f43f5e">
           <button
-            onClick={() => setIsDrawerOpen(true)}
+            onClick={() => { setHasOpened(true); setIsDrawerOpen(true); }}
+            onPointerEnter={() => void loadDrawer()}
+            onFocus={() => void loadDrawer()}
             className="w-16 h-16 bg-linear-to-r from-primary to-primary-light rounded-full flex items-center justify-center text-white shadow-xl shadow-primary/30 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer border-none outline-none group"
             aria-label="Open Borrow Cart"
           >
@@ -36,10 +43,12 @@ export default function BorrowCartFAB() {
         </Badge>
       </div>
 
-      <BorrowCartDrawer 
-        isOpen={isDrawerOpen} 
-        onClose={() => setIsDrawerOpen(false)} 
-      />
+      {hasOpened && (
+        <BorrowCartDrawer
+          isOpen={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+        />
+      )}
     </>
   );
 }

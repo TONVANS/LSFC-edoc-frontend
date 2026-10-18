@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Button } from 'antd';
 import { QrCode, Camera, FileText, ArrowRight, Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { Html5Qrcode } from 'html5-qrcode';
+import type { Html5Qrcode } from 'html5-qrcode';
 import api from '@/lib/api';
 import { toast } from 'sonner';
 import { Document, Folder } from '@/types/prisma-mapped';
@@ -17,9 +17,14 @@ export default function QRScannerView() {
   const scannerRef = useRef<Html5Qrcode | null>(null);
 
   useEffect(() => {
-    if (isScanning) {
+    let cancelled = false;
+
+    const startScanner = async () => {
+      // html5-qrcode is ~390 KB; download it only when the camera is turned on
+      const { Html5Qrcode } = await import('html5-qrcode');
+      if (cancelled) return;
       scannerRef.current = new Html5Qrcode("qr-reader");
-      
+
       scannerRef.current.start(
         { facingMode: "environment" },
         {
@@ -41,9 +46,17 @@ export default function QRScannerView() {
         toast.error("ບໍ່ສາມາດເປີດກ້ອງໄດ້: " + err);
         setIsScanning(false);
       });
+    };
+
+    if (isScanning) {
+      startScanner().catch(err => {
+        toast.error("ບໍ່ສາມາດເປີດກ້ອງໄດ້: " + err);
+        setIsScanning(false);
+      });
     }
 
     return () => {
+      cancelled = true;
       if (scannerRef.current && scannerRef.current.isScanning) {
         scannerRef.current.stop().catch(console.error);
       }
@@ -73,7 +86,7 @@ export default function QRScannerView() {
       </div>
 
       {/* Level 1 Glass - Scanner Container */}
-      <div className="w-full p-8 flex flex-col items-center surface-card">
+      <div className="w-full bg-white/40 backdrop-blur-2xl border border-white/60 p-8 rounded-[32px] shadow-glass flex flex-col items-center">
         
         {/* Scanner Window */}
         <div className="relative w-full max-w-sm aspect-square bg-ink rounded-3xl overflow-hidden shadow-inner mb-8 flex items-center justify-center">
@@ -112,7 +125,7 @@ export default function QRScannerView() {
       </div>
 
       {/* Manual Entry - Level 1 Glass */}
-      <div className="w-full max-w-sm p-6 flex flex-col items-center gap-3 mt-4 surface-card">
+      <div className="w-full max-w-sm bg-white/40 backdrop-blur-2xl border border-white/60 p-6 rounded-[24px] shadow-sm flex flex-col items-center gap-3 mt-4">
         <p className="text-sm font-medium text-ink-muted">ຫຼື ປ້ອນລະຫັດ QR ດ້ວຍຕົນເອງ</p>
         <div className="flex w-full gap-2">
           <input 

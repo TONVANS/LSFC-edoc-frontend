@@ -4,12 +4,17 @@ import React, { useState } from 'react';
 import { Trash2 } from 'lucide-react';
 import { Badge } from 'antd';
 import { useDeleteCartStore } from '@/store/useDeleteCartStore';
-import DeleteCartDrawer from '@/components/views/document-expired/DeleteCartDrawer';
+import dynamic from 'next/dynamic';
 import { cn } from '@/lib/utils';
+
+// The drawer (forms, pickers, print helpers) is only downloaded when the cart is opened.
+const loadDrawer = () => import('@/components/views/document-expired/DeleteCartDrawer');
+const DeleteCartDrawer = dynamic(loadDrawer, { ssr: false });
 
 export default function DeleteCartFAB() {
   const { items } = useDeleteCartStore();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
 
   const itemCount = items.length;
 
@@ -27,7 +32,9 @@ export default function DeleteCartFAB() {
       >
         <Badge count={itemCount} offset={[-4, 4]} color="#f43f5e">
           <button
-            onClick={() => setIsDrawerOpen(true)}
+            onClick={() => { setHasOpened(true); setIsDrawerOpen(true); }}
+            onPointerEnter={() => void loadDrawer()}
+            onFocus={() => void loadDrawer()}
             className="w-16 h-16 bg-linear-to-r from-rose-500 to-rose-600 rounded-full flex items-center justify-center text-white shadow-xl shadow-rose-500/30 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 cursor-pointer border-none outline-none group"
             title="ກະຕ່າລຶບເອກະສານ"
           >
@@ -36,10 +43,12 @@ export default function DeleteCartFAB() {
         </Badge>
       </div>
 
-      <DeleteCartDrawer 
-        isOpen={isDrawerOpen} 
-        onClose={() => setIsDrawerOpen(false)} 
-      />
+      {hasOpened && (
+        <DeleteCartDrawer
+          isOpen={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+        />
+      )}
     </>
   );
 }

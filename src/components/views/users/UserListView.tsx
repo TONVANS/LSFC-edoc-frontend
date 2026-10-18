@@ -93,7 +93,7 @@ export default function UserListView() {
       </div>
 
       {/* Layer 1 Glass Container */}
-      <div className="@container w-full p-3 sm:p-6 surface-card">
+      <div className="@container w-full p-3 sm:p-6 bg-white/30 backdrop-blur-2xl border border-white/50 rounded-2xl sm:rounded-3xl shadow-glass">
         <div>
           {/* Header */}
           <div className="hidden @min-[760px]:grid bg-linear-to-r from-primary to-primary-light text-white grid-cols-12 gap-4 py-4 px-6 rounded-2xl shadow-sm mb-4 text-sm font-medium tracking-wide">
@@ -122,8 +122,7 @@ export default function UserListView() {
                 return (
                   <div 
                     key={user.id} 
-                    className={`relative bg-white border-0 flex flex-col gap-2 p-4 @min-[760px]:grid @min-[760px]:grid-cols-12 @min-[760px]:gap-4 @min-[760px]:items-center @min-[760px]:py-4 @min-[760px]:px-6 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md cursor-pointer ${isPending ? 'opacity-60' : ''}`}
-                    style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.03)' }}
+                    className={`relative bg-white/60 backdrop-blur-md border border-white/80 flex flex-col gap-2 p-4 @min-[760px]:grid @min-[760px]:grid-cols-12 @min-[760px]:gap-4 @min-[760px]:items-center @min-[760px]:py-4 @min-[760px]:px-6 rounded-2xl transition-all duration-300 hover:bg-white/90 hover:-translate-y-0.5 hover:shadow-glass cursor-pointer ${isPending ? 'opacity-60' : ''}`}
                   >
                     <div className="col-span-3 flex items-center gap-3 pr-12 @min-[760px]:pr-0 min-w-0">
                       <div className="w-9 h-9 shrink-0 rounded-full bg-white flex items-center justify-center text-primary font-bold shadow-sm">
