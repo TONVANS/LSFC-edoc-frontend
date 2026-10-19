@@ -99,7 +99,7 @@ export default function DepartmentsPage() {
               >
                 ເພີ່ມຂໍ້ມູນ
               </Button>
-              <Button
+              {/* <Button
                 type="primary"
                 size="large"
                 icon={<RefreshCw size={18} className={isSyncing ? "animate-spin" : ""} strokeWidth={2.5} />}
@@ -108,7 +108,7 @@ export default function DepartmentsPage() {
                 className="rounded-xl bg-primary hover:bg-primary-dark border-none shadow-sm hover:shadow-md transition-all px-6 font-medium h-11"
               >
                 ດຶງຂໍ້ມູນຫຼ້າສຸດ (Sync)
-              </Button>
+              </Button> */}
             </div>
           )}
         </div>

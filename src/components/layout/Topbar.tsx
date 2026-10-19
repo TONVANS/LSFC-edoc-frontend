@@ -62,15 +62,21 @@ export default function Topbar({ onMobileMenuToggle }: { onMobileMenuToggle?: ()
   });
 
   const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
-    if (key === 'logout') {
+    if (key === 'profile') {
+      router.push('/dashboard/profile');
+    } else if (key === 'logout') {
       logout();
       router.push('/login');
     }
   };
 
   const userMenu: MenuProps['items'] = [
-    { key: 'profile', icon: <User size={15} />, label: 'My Profile' },
-    { key: 'settings', icon: <Settings size={15} />, label: 'Settings' },
+    {
+      key: 'profile',
+      icon: <User size={15} />,
+      label: <Link href="/dashboard/profile">My Profile</Link>,
+    },
+    // { key: 'settings', icon: <Settings size={15} />, label: 'Settings' },
     { type: 'divider' },
     {
       key: 'logout',

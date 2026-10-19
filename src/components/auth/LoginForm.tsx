@@ -123,13 +123,13 @@ export default function LoginForm() {
       className="flex flex-col p-6 sm:p-8 md:p-12 h-full justify-center bg-white"
     >
       {/* Top bar */}
-      <motion.div variants={formFieldVariants} className="flex items-center justify-between mb-8">
+      {/* <motion.div variants={formFieldVariants} className="flex items-center justify-between mb-8">
         <div className="ml-auto bg-white rounded-xl px-4 py-2 shadow-[0_4px_20px_rgba(200,16,46,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_24px_rgba(200,16,46,0.14)]">
           <Link href="/register" className="text-xs font-semibold tracking-widest text-[#64748B]! uppercase hover:text-[#C8102E]! transition-colors">
             Register
           </Link>
         </div>
-      </motion.div>
+      </motion.div> */}
 
       {/* Heading */}
       <motion.h2
@@ -202,12 +202,12 @@ export default function LoginForm() {
             <span className="text-sm text-[#64748B] select-none">Save User</span>
           </label>
 
-          <button
+          {/* <button
             type="button"
             className="text-xs font-semibold text-[#C8102E] tracking-widest uppercase hover:text-[#1B4294] transition-colors focus:outline-none cursor-pointer"
           >
             Forget Password?
-          </button>
+          </button> */}
         </motion.div>
 
         {/* Submit */}

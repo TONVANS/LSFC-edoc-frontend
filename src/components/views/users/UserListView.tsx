@@ -45,7 +45,7 @@ export default function UserListView() {
           <h1 className="text-2xl font-bold text-ink tracking-tight">ຄຸ້ມຄອງຜູ້ໃຊ້</h1>
           <p className="text-ink-muted text-sm mt-1">ຄຸ້ມຄອງຂໍ້ມູນຜູ້ໃຊ້, ສິດທິການນຳໃຊ້ ແລະ ສະຖານະ.</p>
         </div>
-        <div className="flex items-center gap-3">
+        {/* <div className="flex items-center gap-3">
           <Button 
             type="primary" 
             icon={<Plus size={16} />} 
@@ -54,7 +54,7 @@ export default function UserListView() {
           >
             ເພີ່ມຜູ້ໃຊ້
           </Button>
-        </div>
+        </div> */}
       </div>
 
       {/* Filter / Search Bar */}
@@ -192,7 +192,7 @@ export default function UserListView() {
                                 setModalAction('updateDivisions');
                               }
                             },
-                            {
+                            /* {
                               key: 'reset-password',
                               icon: <Key size={16} className="text-status-warning-fg" />,
                               label: <span className="font-medium text-status-warning-fg">ຣີເຊັດລະຫັດຜ່ານ</span>,
@@ -200,7 +200,7 @@ export default function UserListView() {
                                 setSelectedUser(user);
                                 setModalAction('resetPassword');
                               }
-                            }
+                            } */
                           ].filter(Boolean) as any[]
                         }}
                         trigger={['click']}

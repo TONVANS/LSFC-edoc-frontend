@@ -7,16 +7,18 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/ap
 
 async function proxyRequest(
   request: NextRequest,
-  { params }: { params: Promise<{ path: string[] }> | { path: string[] } }
+  { params }: { params: Promise<{ path: string[] }> }
 ) {
+  let targetUrl = "";
   try {
     // Next.js 15+ expects `params` and `cookies()` to be awaited
     const resolvedParams = await params;
-    const path = resolvedParams.path.join("/");
+    const path = resolvedParams.path ? resolvedParams.path.join("/") : "";
     
+    const backendBaseUrl = process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api";
+    const cleanBackendUrl = backendBaseUrl.endsWith('/') ? backendBaseUrl.slice(0, -1) : backendBaseUrl;
     const searchParams = request.nextUrl.searchParams.toString();
-    const cleanBackendUrl = BACKEND_URL.endsWith('/') ? BACKEND_URL.slice(0, -1) : BACKEND_URL;
-    const targetUrl = `${cleanBackendUrl}/${path}${searchParams ? `?${searchParams}` : ""}`;
+    targetUrl = `${cleanBackendUrl}/${path}${searchParams ? `?${searchParams}` : ""}`;
 
     const method = request.method;
     // Only read body for methods that support it
@@ -34,21 +36,57 @@ async function proxyRequest(
       headers.set("Content-Type", "application/json"); // Fallback
     }
 
+    const accept = request.headers.get("Accept");
+    if (accept) {
+      headers.set("Accept", accept);
+    }
+
     // Attach the Authorization header securely on the server
     if (token) {
       headers.set("Authorization", `Bearer ${token}`);
+    } else {
+      const authHeader = request.headers.get("Authorization");
+      if (authHeader) {
+        headers.set("Authorization", authHeader);
+      }
     }
 
-    // Forward the request to the real backend
-    const response = await fetch(targetUrl, {
-      method,
-      headers,
-      body,
-      // Disable caching for proxy requests
-      cache: "no-store",
-      // Increase timeout for slow backend requests
-      signal: AbortSignal.timeout(60000),
-    });
+    // Forward the request to the real backend with retry for transient network drops (e.g. Cloudflare tunnel glitches)
+    let response: Response | undefined;
+    let attempts = 0;
+    const maxAttempts = 2;
+
+    while (attempts < maxAttempts) {
+      attempts++;
+      try {
+        response = await fetch(targetUrl, {
+          method,
+          headers,
+          body,
+          cache: "no-store",
+          signal: AbortSignal.timeout(60000),
+        });
+        break;
+      } catch (fetchErr: any) {
+        const isNetworkDrop =
+          fetchErr?.name === "TypeError" ||
+          fetchErr?.cause?.code === "ECONNRESET" ||
+          fetchErr?.cause?.code === "ETIMEDOUT" ||
+          fetchErr?.cause?.code === "UND_ERR_SOCKET" ||
+          fetchErr?.message?.includes("fetch failed");
+
+        if (attempts < maxAttempts && isNetworkDrop) {
+          console.warn(`[API Proxy] Connection to backend (${targetUrl}) dropped on attempt ${attempts}. Retrying once...`);
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          continue;
+        }
+        throw fetchErr;
+      }
+    }
+
+    if (!response) {
+      throw new Error("No response received from upstream server.");
+    }
 
     // Use arrayBuffer to safely forward any content type (JSON, images, PDFs, etc.)
     const responseData = await response.arrayBuffer();
@@ -63,11 +101,32 @@ async function proxyRequest(
       status: response.status,
       headers: responseHeaders,
     });
-  } catch (error) {
-    console.error("API Proxy Error:", error);
+  } catch (error: any) {
+    const errorDetails = error?.cause?.message || error?.cause?.code || error?.message || String(error);
+    console.error(`[API Proxy Error] ${request.method} ${targetUrl} -> ${errorDetails}:`, error);
+
+    const isTimeout = error?.name === "TimeoutError" || error?.name === "AbortError";
+    const isConnRefused = error?.cause?.code === "ECONNREFUSED";
+
+    let message = "ບໍ່ສາມາດເຊື່ອມຕໍ່ Backend API ໄດ້ (Proxy Connection Error)";
+    let statusCode = 502; // Bad Gateway
+
+    if (isTimeout) {
+      message = "Backend API ຕອບສະໜອງຊ້າເກີນກຳນົດ (Gateway Timeout - 60s)";
+      statusCode = 504;
+    } else if (isConnRefused) {
+      message = "ບໍ່ສາມາດເຊື່ອມຕໍ່ Server ປາຍທາງໄດ້ (Connection Refused)";
+    }
+
     return NextResponse.json(
-      { error: { message: "Internal Server Error from Proxy" } },
-      { status: 500 }
+      {
+        error: {
+          message: `${message}: ${errorDetails}`,
+          code: error?.cause?.code || error?.name || "PROXY_ERROR",
+          targetUrl: process.env.NODE_ENV === "development" ? targetUrl : undefined,
+        },
+      },
+      { status: statusCode }
     );
   }
 }

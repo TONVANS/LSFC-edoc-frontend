@@ -47,8 +47,8 @@ const BASE_MENU_ITEMS = [
     children: [
       { key: '/dashboard/departments', icon: <Building2 size={18} />, label: 'ຝ່າຍ', allowedRoles: ['SUPER_ADMIN', 'HQ_ADMIN'] },
       { key: '/dashboard/divisions', icon: <GitBranch size={18} />, label: 'ພະແນກ/ສາຂາ', allowedRoles: ['SUPER_ADMIN', 'HQ_ADMIN'] },
-      { key: '/dashboard/offices', icon: <MapPin size={18} />, label: 'ຫ້ອງການໄຟຟ້າ', allowedRoles: ['SUPER_ADMIN', 'HQ_ADMIN'] },
-      { key: '/dashboard/units', icon: <Users size={18} />, label: 'ໜ່ວຍງານ', allowedRoles: ['SUPER_ADMIN', 'HQ_ADMIN'] },
+      // { key: '/dashboard/offices', icon: <MapPin size={18} />, label: 'ຫ້ອງການໄຟຟ້າ', allowedRoles: ['SUPER_ADMIN', 'HQ_ADMIN'] },
+      // { key: '/dashboard/units', icon: <Users size={18} />, label: 'ໜ່ວຍງານ', allowedRoles: ['SUPER_ADMIN', 'HQ_ADMIN'] },
     ],
   },
 ];

@@ -25,7 +25,7 @@ interface FolderTagPrintProps {
 export default function FolderTagPrint({
   items,
   logoUrl = '/images/logo/logo2.png',
-  companyName = 'Electricite Du Laos',
+  companyName = 'LAO STATE FUEL COMPANY',
   departmentName = '',
   folderName = '',
   qrData = '',
