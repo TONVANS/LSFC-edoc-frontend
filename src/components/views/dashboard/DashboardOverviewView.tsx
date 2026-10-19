@@ -288,7 +288,7 @@ export default function DashboardOverviewView() {
               <div className="flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="text-xs font-semibold text-primary uppercase tracking-wider">
-                  EDL E-Document Live Intelligence
+                  E-Document Live Intelligence
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight mt-1">
