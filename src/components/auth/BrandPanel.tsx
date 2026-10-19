@@ -63,7 +63,7 @@ export default function BrandPanel() {
       >
         <div className="relative w-10 h-10 md:w-14 md:h-14 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center shadow-md overflow-hidden transition-transform duration-300 hover:scale-105 hover:bg-white/30">
           <Image
-            src="/images/logo/logo.png"
+            src="/images/logo/logo2.png"
             alt="E-Document Portal Logo"
             fill
             priority
