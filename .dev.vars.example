@@ -1,0 +1,2 @@
+# Copy to `.dev.vars` (git-ignored) for local `npm run preview` with Wrangler/OpenNext.
+BACKEND_API_URL=https://api.example.com/api/v1/lfsc

@@ -27,7 +27,12 @@ export const useAuthStore = create<AuthState>((set) => ({
       const { accessToken, user } = response.data.data;
 
       // Save accessToken in Cookie with expiration of exactly 8 hours (8/24 days)
-      Cookies.set('accessToken', accessToken, { expires: 8 / 24 });
+      Cookies.set('accessToken', accessToken, {
+        expires: 8 / 24,
+        path: '/',
+        sameSite: 'lax',
+        secure: typeof window !== 'undefined' && window.location.protocol === 'https:',
+      });
 
       // Save the user object in localStorage
       localStorage.setItem('user', JSON.stringify(user));
@@ -41,7 +46,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: () => {
-    Cookies.remove('accessToken');
+    Cookies.remove('accessToken', { path: '/' });
     localStorage.removeItem('user');
     set({ user: null, isAuthenticated: false });
   },
